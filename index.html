@@ -312,6 +312,97 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .wov{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;opacity:0;animation:wfade 1.3s ease-out forwards}@keyframes wfade{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1)}65%{opacity:1}100%{opacity:0;transform:scale(1.05)}}.wov svg{width:86%;height:86%}
 .op.hz{font:900 30px/1 "Noto Sans TC",sans-serif;letter-spacing:2px}
 .pyb{gap:8px;flex-wrap:wrap}
+.blks>.blk.wb.full{width:auto;justify-self:stretch}
+.blk.wb.full{grid-column:1/-1;aspect-ratio:auto;min-height:118px;flex-direction:row;gap:14px}
+.blk.wb.full .gmon{display:flex;gap:2px}
+.blk.wb.full .gmon svg{width:46px;height:46px}
+.mhero{text-align:center;padding:0 16px 4px}
+.mhero svg{width:78px;height:78px;animation:mbob 1.6s ease-in-out infinite}
+.mhero .b2{width:104px;height:104px;animation-delay:.3s}.mhero .b3{animation-delay:.6s}
+.mhero h2{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:26px;margin:2px 0 0}
+.mhero p{margin:4px 0 0;font-weight:700;color:var(--sub);font-size:14px}
+.mset{text-align:left;padding:14px 14px 16px}
+.mset h4{margin:10px 2px 6px;font-size:14px}
+.mset h4:first-child{margin-top:0}
+.mrow{display:flex;flex-wrap:wrap;gap:6px}
+.mrow.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.mch{flex:none;min-height:42px;padding:4px 14px;border-radius:21px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.mch.on{background:var(--sun);color:#2b2140}
+.mgo{width:100%;margin-top:16px;background:var(--t1);font-size:20px;min-height:56px;font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400}
+.mdexb{flex:1}
+.mtop{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+.mpill{border:2.5px solid var(--line);border-radius:16px;padding:2px 10px;font-weight:900;background:var(--card);font-size:15px}
+.mpill.pt{margin-left:auto;color:var(--t1)}
+.mpill small{font-size:11px;margin-left:1px}
+.mhp{display:flex;gap:1px;margin:0 auto}
+.marena{position:relative;height:210px;margin:0 16px;border:3px solid var(--line);border-radius:24px;overflow:hidden}
+.marena.shake{animation:mshake .45s}
+.mscn{position:absolute;inset:0;width:100%;height:100%}
+.mname{position:absolute;left:10px;top:10px;background:#fff;color:#2b2140;border:2.5px solid var(--line);border-radius:12px;padding:1px 8px;font-weight:900;font-size:13px;z-index:2}
+.mname em{font-style:normal;background:var(--t1);color:#fff;border-radius:8px;padding:0 6px;margin-right:5px;font-size:11px}
+.mname em.rare{background:linear-gradient(90deg,#ffae00,#ff4d7d,#4c7dff)}
+.mcombo{position:absolute;right:10px;top:10px;background:var(--sun);color:#2b2140;border:2.5px solid var(--line);border-radius:12px;padding:1px 8px;font-weight:900;font-size:13px;z-index:2}
+.mmon{position:absolute;left:50%;bottom:16px;width:128px;height:128px;margin-left:-64px;animation:mbob 1.4s ease-in-out infinite}
+.mmon.boss{width:168px;height:168px;margin-left:-84px;bottom:8px}
+.mmon svg{width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.mmon.poof{animation:mpoof .9s forwards}
+.mmon.atk{animation:matk .5s}
+.spark{position:absolute;right:-6px;top:-4px;font-size:26px;color:#ffd23f;-webkit-text-stroke:1.5px #2b2140;animation:mtw 1s infinite}
+.mdmg{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-size:30px;color:#ffd23f;-webkit-text-stroke:2px #2b2140;animation:mup .9s forwards;z-index:3}
+.mbarw{display:flex;align-items:center;gap:8px;margin:8px 16px 0;font-size:12px;font-weight:800}
+.mbar{flex:1;height:12px;border:2.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.mbar i{display:block;height:100%;width:100%;background:var(--t3)}
+@keyframes mdrain{0%{width:100%;background:var(--t3)}60%{background:var(--t2)}85%{background:var(--t1)}100%{width:0;background:var(--t1)}}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mpoof{0%{transform:scale(1);filter:brightness(1)}15%{transform:translateX(-8px) scale(.95);filter:brightness(2.2)}30%{transform:translateX(8px)}100%{transform:scale(.2) rotate(30deg);opacity:0}}
+@keyframes matk{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(14px)}100%{transform:scale(1)}}
+@keyframes mshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes mup{0%{transform:translate(-50%,10px);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-30px);opacity:0}}
+@keyframes mtw{50%{transform:scale(1.3) rotate(20deg)}}
+.mcard{margin-top:10px;padding:14px 12px 16px}
+.mq{font-weight:900;font-size:14px;color:var(--sub);margin-bottom:6px}
+.mwd{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.msy{display:flex;flex-direction:column;align-items:center;gap:4px}
+.msy .hz{font-size:44px;font-weight:900;line-height:1.1}
+.mslot{width:62px;height:42px;border:3px dashed #c9bfd9;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.mslot.cur{border:3px solid var(--line)}
+.mslot.t1{background:var(--t1);border:3px solid var(--line)}.mslot.t2{background:var(--t2);border:3px solid var(--line)}.mslot.t3{background:var(--t3);border:3px solid var(--line)}.mslot.t4{background:var(--t4);border:3px solid var(--line)}
+.msy .zy{font-size:14px;color:var(--sub);font-weight:700}
+.mbig{font-size:26px;font-weight:900;margin:6px 0 4px;line-height:1.35}
+.mbig.zy{font-size:30px;letter-spacing:.04em}
+.mspk{width:76px;height:76px;border-radius:50%;border:3px solid var(--line);background:var(--sun);box-shadow:0 4px 0 var(--line);color:#2b2140;display:inline-flex;align-items:center;justify-content:center;margin:2px 0 6px}
+.mspk svg{width:34px;height:34px}
+.mchs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mc{min-height:66px;border-radius:18px;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--card);color:var(--ink);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:24px;padding:4px 6px;line-height:1.2}
+.mc.ok{background:#d8fbef;border-color:#079a79;box-shadow:0 4px 0 #079a79}
+.mc.ng{background:#ffe1ea;border-color:#e8215c;box-shadow:0 4px 0 #e8215c}
+.mc.dim{opacity:.45}
+.mfb{margin:12px 0 0;padding:8px 10px;border-radius:14px;font-weight:800;border:2.5px solid var(--line)}
+.mfb.ok{background:var(--t3);color:#2b2140}
+.mfb.ng{background:var(--t1);color:#fff}
+.mans{margin-top:10px}
+.mans .hz{font-size:34px;font-weight:900}
+.mans .zy{font-size:17px;font-weight:700}
+.mans .py{font-size:15px;font-weight:800;margin-top:2px}
+.mans .mean{margin:4px 0 0}
+.mres svg{width:110px;height:110px}
+.mstat{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:13px;font-weight:700;color:var(--sub)}
+.mstat b{display:block;font-size:22px;color:var(--ink)}
+.mnew{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mnew div{display:flex;flex-direction:column;align-items:center;width:84px}
+.mnew svg{width:64px;height:64px}
+.mnew small{font-weight:800;font-size:11.5px}
+.mdex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 16px}
+.md{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.md svg{width:72px;height:72px}
+.md b{font-size:12.5px;line-height:1.3}
+.md small{font-size:11px;color:var(--sub);font-weight:700}
+.md.rare{background:linear-gradient(160deg,#fff6c2,#ffe1ea 60%,#dfe8ff)}
+.md.boss{background:#ffe1ea}
+.md.rare b,.md.boss b{color:#2b2140}
+.md.rare small,.md.boss small{color:#7a6f8e}
+.md.no svg{filter:brightness(0);opacity:.18}
+@media (prefers-reduced-motion:reduce){.mmon,.mhero svg,.spark{animation:none}.marena.shake{animation:none}}
 .srbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0 0 14px;padding:8px 16px;background:var(--card);border:2.5px solid var(--line);border-radius:25px;box-shadow:0 3px 0 var(--line);color:var(--sub);font-weight:800;font-size:15px;text-align:left}
 .srbtn svg{color:var(--ink);flex:none}
 .srbox{position:relative;margin:0 16px 12px}
@@ -2981,7 +3072,7 @@ function toc(){const bl=(h,py,a)=>{const sy=py.split(' ');return`<button class="
  return`<section class="cover tocp"><div class="dots"></div><div class="zrib" aria-hidden="true">ㄅㄆㄇㄈ ㄉㄊㄋㄌ ㄍㄎㄏ</div><div class="cin">
 <div class="tbar"><button class="ib" data-a="nav" data-v="cover" aria-label="表紙へ">${ic.back}</button><h1>目次</h1><button class="ib" data-a="set" aria-label="設定">${ic.gear}</button></div>${status()}
 <button class="srbtn" data-a="srgo">${ic.search}<span>漢字・意味・ピンインで検索</span></button>
-<div class="blks">${bl('注音','zhu4 yin1','data-a="nav" data-v="zhu"')+bl('發音','fa1 yin1','data-a="nav" data-v="pron"')+bl('單字','dan1 zi4','data-a="nav" data-v="cats"')+bl('句子','ju4 zi5','data-a="cat" data-c="sent"')+bl('會話','hui4 hua4','data-a="cat" data-c="talk"')+bl('複習','fu4 xi2','data-a="nav" data-v="weak"').replace('</button>',(()=>{const n=weakDue().length;return n?`<span class="due">${n}</span></button>`:'</button>'})())}</div></div></section>`}
+<div class="blks">${bl('注音','zhu4 yin1','data-a="nav" data-v="zhu"')+bl('發音','fa1 yin1','data-a="nav" data-v="pron"')+bl('單字','dan1 zi4','data-a="nav" data-v="cats"')+bl('句子','ju4 zi5','data-a="cat" data-c="sent"')+bl('會話','hui4 hua4','data-a="cat" data-c="talk"')+bl('複習','fu4 xi2','data-a="nav" data-v="weak"').replace('</button>',(()=>{const n=weakDue().length;return n?`<span class="due">${n}</span></button>`:'</button>'})())+monBlk()}</div></div></section>`}
 
 function pron(){return top('発音','toc')+mn('data-a="nav" data-v="sandhi"','<span class="bt" style="font-size:14px;padding:4px 6px">3→2</span>','var(--t1)','声調の変化','')+mn('data-a="nav" data-v="basics"',IC.tone,'var(--t2)','四聲のきほん','')+mn('data-a="nav" data-v="base"',IC.stairs,'var(--t3)','レベル練習','')+mn('data-a="nav" data-v="combos"',IC.combo,'var(--t4)','声調の組み合わせ','')}
 
@@ -3328,7 +3419,126 @@ function srch(){return top('検索','toc')+`<div class="srbox"><span class="sric
 function srInit(){const i=document.getElementById('sq');if(!i)return;if(!S.sq||S.srFocus){i.focus();S.srFocus=0}
  let tm;i.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.sq=i.value;document.getElementById('sr').innerHTML=srHTML();const c=document.querySelector('.srclr');if(c)c.hidden=!S.sq},120)};
  i.onkeydown=e=>{if(e.key=='Enter')i.blur()}}
-function render(){app.innerHTML=({srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();}
+/* --- 声調モンスター（ゲーム） --- */
+const MINK='#2b2140';
+const mFace=(x,y,s=1,mood='')=>{const e=8*s,ang=mood=='angry';return`<g stroke="${MINK}" stroke-width="2.6" stroke-linecap="round">
+<circle cx="${x-e}" cy="${y}" r="${4.6*s}" fill="#fff"/><circle cx="${x+e}" cy="${y}" r="${4.6*s}" fill="#fff"/>
+<circle cx="${x-e+1}" cy="${y+.8}" r="${2.2*s}" fill="${MINK}" stroke="none"/><circle cx="${x+e+1}" cy="${y+.8}" r="${2.2*s}" fill="${MINK}" stroke="none"/>
+${ang?`<path d="M${x-e-6*s} ${y-8*s}L${x-e+5*s} ${y-4*s}M${x+e+6*s} ${y-8*s}L${x+e-5*s} ${y-4*s}" fill="none"/><path d="M${x-5*s} ${y+11*s}q${5*s} ${-5*s} ${10*s} 0" fill="none"/>`
+:`<path d="M${x-4*s} ${y+8*s}q${4*s} ${4.5*s} ${8*s} 0" fill="none"/>`}
+<ellipse cx="${x-e-5*s}" cy="${y+7*s}" rx="${3.4*s}" ry="${2*s}" fill="#ff8fb0" stroke="none" opacity=".75"/><ellipse cx="${x+e+5*s}" cy="${y+7*s}" rx="${3.4*s}" ry="${2*s}" fill="#ff8fb0" stroke="none" opacity=".75"/></g>`};
+const crown=(x,y,s=1)=>`<path d="M${x-14*s} ${y}l${-2*s} ${-16*s}l${9*s} ${8*s}l${7*s} ${-12*s}l${7*s} ${12*s}l${9*s} ${-8*s}l${-2*s} ${16*s}z" fill="#ffd23f" stroke="${MINK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+const SW=`stroke="${MINK}" stroke-width="3" stroke-linejoin="round"`;
+const MONS=[
+ {id:'tapi',n:'タピオカン',r:0,svg:m=>`<path d="M32 40h56l-7 62q-1 8-9 8H48q-8 0-9-8z" fill="#e9c79c" ${SW}/><rect x="56" y="12" width="9" height="34" rx="3" fill="#ff4d7d" ${SW} transform="rotate(12 60 40)"/><rect x="28" y="34" width="64" height="10" rx="5" fill="#fff" ${SW}/>${[[46,96],[58,99],[70,96],[52,88],[66,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${MINK}"/>`).join('')}${mFace(60,64,1,m)}`},
+ {id:'lant',n:'ちょうちんぼう',r:0,svg:m=>`<rect x="46" y="18" width="28" height="9" rx="3" fill="#ffd23f" ${SW}/><ellipse cx="60" cy="62" rx="34" ry="36" fill="#ff4d7d" ${SW}/><path d="M42 30q-10 32 0 64M78 30q10 32 0 64M60 26v72" fill="none" stroke="${MINK}" stroke-width="2" opacity=".35"/><rect x="46" y="96" width="28" height="9" rx="3" fill="#ffd23f" ${SW}/><path d="M60 105v10" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>${mFace(60,62,1,m)}`},
+ {id:'xlb',n:'ショーロンポー',r:0,svg:m=>`<path d="M18 92q0-50 42-62q42 12 42 62q0 12-12 12H30q-12 0-12-12z" fill="#fff6e6" ${SW}/><path d="M60 30l-4-10h8zM60 30l-14 30M60 30l-26 34M60 30l14 30M60 30l26 34" fill="none" stroke="${MINK}" stroke-width="2" opacity=".4"/>${mFace(60,80,1,m)}`},
+ {id:'pine',n:'パイナプー',r:0,svg:m=>`<path d="M60 34l-16-22 10 4 6-12 6 12 10-4z" fill="#18c29c" ${SW}/><ellipse cx="60" cy="74" rx="32" ry="38" fill="#ffd23f" ${SW}/><path d="M36 54l48 40M30 74l40 32M46 42l44 36M84 54l-48 40M90 74l-40 32M74 42l-44 36" stroke="#e08a00" stroke-width="2" opacity=".55"/>${mFace(60,72,1,m)}`},
+ {id:'sky',n:'てんとうくん',r:0,svg:m=>`<ellipse cx="60" cy="108" rx="14" ry="6" fill="#ffd23f" opacity=".6"/><path d="M36 22h48l8 76H28z" fill="#fff1c9" ${SW}/><path d="M60 104q-7-9 0-16q7 7 0 16z" fill="#ff8a00" ${SW}/><text x="60" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#ff4d7d" font-family="Noto Sans TC,sans-serif">福</text>${mFace(60,70,.95,m)}`},
+ {id:'mang',n:'マンゴロウ',r:0,svg:m=>`<path d="M62 20q10-10 24-6q-6 14-22 12z" fill="#18c29c" ${SW}/><path d="M60 22q40 4 38 50q-2 40-40 38q-36-2-36-40q0-46 38-48z" fill="#ffae00" ${SW}/><ellipse cx="44" cy="46" rx="8" ry="12" fill="#fff" opacity=".35"/>${mFace(60,70,1,m)}`},
+ {id:'tofu',n:'クサトーフ',r:0,svg:m=>`<path d="M36 22q4 8 0 14M60 16q4 8 0 14M84 22q4 8 0 14" fill="none" stroke="#18c29c" stroke-width="3.5" stroke-linecap="round"/><rect x="24" y="42" width="72" height="62" rx="14" fill="#b67a3c" ${SW}/><path d="M32 52h10M76 92h10M34 92h6" stroke="${MINK}" stroke-width="2" opacity=".4" stroke-linecap="round"/>${mFace(60,72,1,m)}`},
+ {id:'egg',n:'チャタマゴ',r:0,svg:m=>`<path d="M60 14q34 6 36 56q0 38-36 38T24 70q2-50 36-56z" fill="#c98b4e" ${SW}/><path d="M36 44l10 6 6-8 10 6 8-6 10 8M30 88l12-4 8 6 10-6 10 6 12-4" fill="none" stroke="#6b3b16" stroke-width="2.2" opacity=".7"/>${mFace(60,68,1,m)}`},
+ {id:'zong',n:'ちまきち',r:0,svg:m=>`<path d="M60 14L104 100H16z" fill="#6cc04a" ${SW}/><path d="M30 72h60M40 52l40 40M80 52L40 92" stroke="#e9c79c" stroke-width="4"/><path d="M60 14L104 100H16z" fill="none" ${SW}/>${mFace(60,74,.95,m)}`},
+ {id:'typh',n:'タイフーちゃん',r:0,svg:m=>`<circle cx="60" cy="62" r="40" fill="#9ec5ff" ${SW}/><path d="M60 62m-6 0a6 6 0 1 1 12 0a14 14 0 1 1-28 0a24 24 0 1 1 48 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>${mFace(60,52,1,m)}`},
+ {id:'anis',n:'ハッカク',r:0,svg:m=>`<path d="${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8-Math.PI/2,r=i%2?22:46;return(i?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(64+r*Math.sin(a)).toFixed(1)}).join('')}z" fill="#9b5a2a" ${SW}/>${mFace(60,64,.9,m)}`},
+ {id:'dou',n:'ドウファ',r:0,svg:m=>`<ellipse cx="60" cy="54" rx="38" ry="12" fill="#fffbef" ${SW}/><path d="M22 54q2 48 38 48t38-48" fill="#ff8fb0" ${SW}/>${[[48,52],[60,56],[72,51]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="#d79a52" stroke="${MINK}" stroke-width="1.5"/>`).join('')}${mFace(60,78,1,m)}`},
+ {id:'cat',n:'イシトラ',r:1,svg:m=>`<path d="M26 44l6-26 20 16zM94 44l-6-26-20 16z" fill="#d9a45e" ${SW}/><ellipse cx="60" cy="66" rx="40" ry="36" fill="#d9a45e" ${SW}/><path d="M52 34q-2 10 0 18M68 34q2 10 0 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${[[34,76],[86,76],[30,60],[90,60],[42,92],[78,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${MINK}"/>`).join('')}<ellipse cx="60" cy="86" rx="14" ry="9" fill="#fff"/>${mFace(60,68,1,m)}`},
+ {id:'bird',n:'アオカササギ',r:1,svg:m=>`<path d="M22 66q-14 30-4 46q10-20 22-34z" fill="#2f62e8" ${SW}/><ellipse cx="64" cy="62" rx="34" ry="30" fill="#4c7dff" ${SW}/><path d="M36 40q24-22 52-6q-8 14-28 14T36 40z" fill="${MINK}"/><path d="M96 58l18 6-18 6z" fill="#ff4d7d" ${SW}/><path d="M50 74q14 12 30 2" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>${mFace(72,56,.9,m)}`},
+ {id:'bear',n:'クロクマ',r:1,svg:m=>`<circle cx="30" cy="30" r="13" fill="#2b2140" ${SW}/><circle cx="90" cy="30" r="13" fill="#2b2140" ${SW}/><circle cx="60" cy="64" r="42" fill="#3a3150" ${SW}/><path d="M36 90q24 14 48 0l-24 16z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><ellipse cx="60" cy="70" rx="13" ry="9" fill="#d9a45e"/>${mFace(60,56,1,m)}`},
+ {id:'gold',n:'キンタピオカ',r:1,svg:m=>`<path d="M32 40h56l-7 62q-1 8-9 8H48q-8 0-9-8z" fill="#ffd23f" ${SW}/><rect x="56" y="12" width="9" height="34" rx="3" fill="#fff" ${SW} transform="rotate(12 60 40)"/><rect x="28" y="34" width="64" height="10" rx="5" fill="#fff6c2" ${SW}/>${[[46,96],[58,99],[70,96],[52,88],[66,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#b8860b"/>`).join('')}<path d="M16 30l4 8 8 4-8 4-4 8-4-8-8-4 8-4zM104 70l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffd23f" stroke="${MINK}" stroke-width="2"/>${mFace(60,64,1,m)}`},
+ {id:'bL',n:'夜市大王',r:2,svg:m=>`<rect x="46" y="22" width="28" height="9" rx="3" fill="#ffd23f" ${SW}/><ellipse cx="60" cy="66" rx="40" ry="38" fill="#e8215c" ${SW}/><path d="M40 34q-12 32 0 64M80 34q12 32 0 64M60 30v72" fill="none" stroke="${MINK}" stroke-width="2" opacity=".35"/>${crown(60,22,1)}${mFace(60,66,1.1,'angry')}`},
+ {id:'bT',n:'颱風魔王',r:2,svg:m=>`<circle cx="60" cy="64" r="46" fill="#6f7fae" ${SW}/><path d="M60 64m-8 0a8 8 0 1 1 16 0a18 18 0 1 1-36 0a30 30 0 1 1 60 0" fill="none" stroke="#dfe6ff" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>${crown(60,22,1)}${mFace(60,58,1.15,'angry')}`},
+ {id:'bX',n:'小籠包キング',r:2,svg:m=>`<path d="M46 20q-6-8 0-14M74 20q6-8 0-14" fill="none" stroke="#b9b0cc" stroke-width="3" stroke-linecap="round"/><path d="M12 96q0-56 48-68q48 12 48 68q0 12-12 12H24q-12 0-12-12z" fill="#fff6e6" ${SW}/>${crown(60,34,.9)}${mFace(60,80,1.1,'angry')}`}
+];
+const MON=Object.fromEntries(MONS.map(m=>[m.id,m]));
+const monSVG=(id,mood='',cls='')=>`<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true">${MON[id].svg(mood)}</svg>`;
+const MSCN={day:'linear-gradient(#7fd3ff,#d9f4ff 70%)',night:'linear-gradient(#232055,#5a3f8a 75%)',mount:'linear-gradient(#a8e6ff,#e9fbff 70%)',sea:'linear-gradient(#8fdcff,#e4f8ff 60%)'};
+const mScene=k=>{const g={night:`<g fill="#ffd23f" stroke="${MINK}" stroke-width="2">${[30,90,150,210,270,330].map((x,i)=>`<ellipse cx="${x}" cy="${26+(i%2)*8}" rx="10" ry="12" fill="${i%2?'#ffd23f':'#ff4d7d'}"/>`).join('')}</g><path d="M0 18Q60 40 120 22T240 24T360 18" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/><rect x="0" y="150" width="360" height="60" fill="#3b2a5c"/>`,
+ mount:`<path d="M-10 150L70 60l60 70 50-50 80 70 60-60 70 80v80H-10z" fill="#5cc48a" stroke="${MINK}" stroke-width="3"/><path d="M0 160q90-20 180 0t180 0v50H0z" fill="#8be07b"/>`,
+ sea:`<rect x="0" y="120" width="360" height="40" fill="#4cb3ff"/><path d="M0 124q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="0" y="158" width="360" height="52" fill="#ffe3a3"/>`,
+ day:`<g fill="#fff"><ellipse cx="60" cy="40" rx="26" ry="11"/><ellipse cx="290" cy="30" rx="30" ry="12"/></g><path d="M0 150q90-30 180-8t180-6v74H0z" fill="#8be07b" stroke="${MINK}" stroke-width="3"/>`}[k];
+ return`<svg class="mscn" viewBox="0 0 360 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`};
+const MSC={food:'night',taste:'night',shop:'night',culture:'night',nature:'mount',earth:'mount',travel:'mount',hobby:'mount',place:'sea',body:'sea',tech:'sea'};
+const MTY={mix:'ミックス',tone:'声調',listen:'聞き取り',zy:'注音→漢字',mean:'意味→華語'},MSP=[['ゆっくり',20],['ふつう',12],['はやい',8]],MLV=['初級','中級','上級'];
+const mcfg=()=>{G();ST.monCfg=Object.assign({st:'all',lv:0,ty:'mix',n:10,sp:1},ST.monCfg||{});return ST.monCfg};
+const mdb=()=>{G();ST.mon=ST.mon||{best:{},dex:{},top:0};return ST.mon};
+const mkey=c=>[c.st,c.lv,c.ty,c.n,c.sp].join('|');
+function monPool(st,lv){const cs=st=='all'?CAT.filter(c=>!c.sent&&!c.talk):CAT.filter(c=>c.k==st),m=new Map();
+ for(const c of cs)for(const g of c.g){const z=GS.find(z=>z.k=='g_'+g[0]);if(!z)continue;(z.levels?z.levels[lv]||[]:lv==0?z.w:[]).forEach(w=>{if(w.sy.length&&w.j)m.set(w.h,w)})}return[...m.values()]}
+const monMeanOk=w=>{const hz=new Set(Array.from(w.h));return!Array.from(w.j||'').some(ch=>[ch,...Array.from(JTW[ch]||'')].some(a=>hz.has(a)))};
+const pkey=w=>w.sy.map(s=>s.b+s.t).join(' ');
+function monChoices(w,pool,big,ty){const used=new Set([w.h]),pk=new Set([pkey(w)]),mj=new Set([w.j]),out=[w];
+ const ok=x=>!used.has(x.h)&&!pk.has(pkey(x))&&!mj.has(x.j)&&!x.h.includes(w.h)&&!w.h.includes(x.h);
+ for(const src of[shuf(pool.filter(x=>x.sy.length==w.sy.length)),shuf(pool),shuf(big.filter(x=>x.sy.length==w.sy.length)),shuf(big)])for(const x of src){if(out.length>=4)break;if(ok(x)){out.push(x);used.add(x.h);pk.add(pkey(x));mj.add(x.j)}}
+ return shuf(out)}
+let MG=null,mTmr=0;
+function monStart(){const c=mcfg();let pool=monPool(c.st,c.lv);if(pool.length<6)pool=[0,1,2].flatMap(l=>monPool(c.st,l)).filter((w,i,a)=>a.findIndex(x=>x.h==w.h)==i);
+ const big=monPool('all',c.lv);if(!pool.length){toast('このステージには単語がありません','var(--t1)');return}
+ const tys=['tone','listen','zy','mean'];let prev='',sh=shuf(pool),tries=0;const qs=[];
+ while(qs.length<c.n&&tries<c.n*4+pool.length*2){tries++;if(!sh.length)sh=shuf(pool);const w=sh.pop(),i=qs.length;
+  let ty=c.ty=='mix'?tys[Math.floor(Math.random()*4)]:c.ty;const toneOk=w.sy.length<=4&&w.sy.every(s=>s.t>=1&&s.t<=4);if(ty=='tone'&&!toneOk)ty=c.ty=='tone'?null:'listen';if(ty=='mean'&&!monMeanOk(w))ty=c.ty=='mean'?null:'zy';if(!ty)continue;
+  const boss=(i+1)%5==0;let mid;if(boss)mid=shuf(MONS.filter(m=>m.r==2))[0].id;else if(Math.random()<.07)mid=shuf(MONS.filter(m=>m.r==1))[0].id;else{const l=MONS.filter(m=>m.r==0&&m.id!=prev);mid=l[Math.floor(Math.random()*l.length)].id}prev=mid;
+  qs.push({w,ty,boss,mid,ch:ty=='tone'?null:monChoices(w,pool,big,ty)})}
+ if(!qs.length){toast('この問題の形にできる単語がありません','var(--t1)');return}
+ MG={c,qs,i:0,hp:5,pts:0,combo:0,mc:0,ok:0,miss:[],got:[],nw:[],ph:'ask',p:[],sel:-1,tok:0,scn:c.st=='all'?null:(MSC[c.st]||'day')};monAsk(true)}
+function monT(){const q=MG.qs[MG.i],b=MSP[MG.c.sp][1];return(q.ty=='tone'?b*(1+.3*(q.w.sy.length-1)):b)*(q.boss?1.3:1)}
+function monAsk(first){const q=MG.qs[MG.i];Object.assign(MG,{ph:'ask',p:[],sel:-1,t0:Date.now(),T:monT(),tok:MG.tok+1});const tk=MG.tok;
+ clearTimeout(mTmr);mTmr=setTimeout(()=>{if(MG&&MG.tok==tk&&MG.ph=='ask'&&S.v=='monplay')monJudge(false,true)},MG.T*1000+60);
+ if(first)go('monplay');else render();if(q.boss)sfx('boss');if(q.ty=='tone'||q.ty=='listen')setTimeout(()=>{if(MG&&MG.tok==tk)sayW(q.w)},350)}
+function monJudge(ok,timeout){const q=MG.qs[MG.i];if(MG.ph!='ask')return;clearTimeout(mTmr);MG.tok++;const left=Math.max(0,1-(Date.now()-MG.t0)/(MG.T*1000));
+ if(ok){MG.combo++;MG.mc=Math.max(MG.mc,MG.combo);MG.ok++;const g=Math.round(((q.boss?200:100)+100*left)*(1+.1*Math.min(MG.combo-1,10)));MG.gain=g;MG.pts+=g;MG.ph='ok';
+  const d=mdb();if(!d.dex[q.mid])MG.nw.push(q.mid);d.dex[q.mid]=(d.dex[q.mid]||0)+1;MG.got.push(q.mid);save();award(10);sfx('hit');if(q.ty!='tone'&&q.ty!='listen')setTimeout(()=>sayW(q.w),250);
+  const tk=MG.tok;setTimeout(()=>{if(MG&&MG.tok==tk&&S.v=='monplay')monNext()},1500)}
+ else{MG.combo=0;MG.hp--;MG.ph='ng';MG.to=!!timeout;MG.miss.push(q.w);weakAdd(q.w);sfx('hurt');setTimeout(()=>sayW(q.w),500)}
+ render()}
+function monNext(){if(!MG)return;if(MG.hp<=0||MG.i+1>=MG.qs.length)return monEnd();MG.i++;monAsk()}
+function monEnd(){clearTimeout(mTmr);const d=mdb(),k=mkey(MG.c);MG.best=MG.pts>(d.best[k]||0);if(MG.best)d.best[k]=MG.pts;MG.top=MG.pts>(d.top||0);if(MG.top)d.top=MG.pts;MG.clear=MG.hp>0;save();sfx(MG.clear?'win':'hurt');MG.tok++;go('monres');if(MG.clear&&MG.ok)confetti()}
+function monPick(t){const q=MG.qs[MG.i];if(MG.ph!='ask'||MG.p.length>=q.w.sy.length)return;MG.p.push(t);hum([t]);if(MG.p.length==q.w.sy.length)monJudge(q.w.sy.every((s,k)=>MG.p[k]==s.t));else render()}
+function monChoose(i){const q=MG.qs[MG.i];if(MG.ph!='ask')return;MG.sel=i;monJudge(q.ch[i]===q.w)}
+function sfx(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime;
+ const nt=(f,s,d,type='square',v=.05)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t+s);g.gain.setValueAtTime(v,t+s);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(ac.destination);o.start(t+s);o.stop(t+s+d+.03)};
+ if(k=='hit'){nt(660,0,.08);nt(990,.07,.14)}else if(k=='hurt'){nt(200,0,.22,'sawtooth',.05);nt(130,.12,.3,'sawtooth',.05)}else if(k=='win'){[523,659,784,1047].forEach((f,i)=>nt(f,i*.1,.2,'triangle',.08))}else if(k=='boss'){nt(196,0,.18,'square',.04);nt(185,.2,.18,'square',.04);nt(175,.4,.3,'square',.04)}}catch(e){}}
+const heart=f=>`<svg viewBox="0 0 24 22" width="22" height="20" aria-hidden="true"><path d="M12 20S2 13.5 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 13.5 12 20 12 20z" fill="${f?'#ff4d7d':'none'}" stroke="${f?MINK:'#b9b0cc'}" stroke-width="2.2"/></svg>`;
+function monhome(){const c=mcfg(),d=mdb(),n=Object.keys(d.dex).length,best=d.best[mkey(c)]||0;
+ const ch=(f,v,t,on)=>`<button class="mch ${on?'on':''}" data-a="mset" data-f="${f}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+ const cats=CAT.filter(x=>!x.sent&&!x.talk);
+ return top('遊戲','toc')+`<div class="mhero">${monSVG('tofu','','b1')}${monSVG('bL','','b2')}${monSVG('tapi','','b3')}<h2>声調モンスター</h2><p>正解してモンスターをたおそう！</p></div>
+<div class="card mset">
+<h4>ステージ</h4><div class="mrow sc">${ch('st','all','ぜんぶ',c.st=='all')}${cats.map(x=>ch('st',x.k,esc(x.n),c.st==x.k)).join('')}</div>
+<h4>レベル</h4><div class="mrow">${MLV.map((t,i)=>ch('lv',i,t,c.lv==i)).join('')}</div>
+<h4>もんだい</h4><div class="mrow">${Object.entries(MTY).map(([k,t])=>ch('ty',k,t,c.ty==k)).join('')}</div>
+<h4>もんだいの数</h4><div class="mrow">${[5,10,20].map(v=>ch('n',v,v+'問',c.n==v)).join('')}</div>
+<h4>スピード</h4><div class="mrow">${MSP.map((s,i)=>ch('sp',i,s[0],c.sp==i)).join('')}</div>
+<button class="btn go mgo" data-a="mstart">スタート！</button>
+<p class="dn" style="margin:10px 0 0">この設定のベスト <b>${best}</b> pt ・ 最高 <b>${d.top||0}</b> pt</p></div>
+<div class="row" style="padding-top:0"><button class="btn mdexb" data-a="nav" data-v="mondex">ずかん <b>${n}</b> / ${MONS.length}</button></div>`}
+function monplay(){if(!MG)return monhome();const q=MG.qs[MG.i],w=q.w,m=MON[q.mid],el=(Date.now()-MG.t0)/1000,ask=MG.ph=='ask';
+ const scn=MG.scn||['day','mount','night','sea'][Math.floor(MG.i/5)%4];
+ const mood=MG.ph=='ng'?'angry':m.r==2?'angry':'';
+ let body='';
+ if(q.ty=='tone'){const n=w.sy.length,done=!ask;body=`<div class="mq">声調は？</div><div class="mwd" lang="zh-Hant-TW">${w.sy.map((s,k)=>{const p=MG.p[k];return`<div class="msy"><div class="hz ${done?'c'+s.t:''}">${esc(w.ch[k])}</div><div class="mslot ${p?'t'+p:''} ${ask&&k==MG.p.length?'cur':''}">${p?cv(p,40,26,4,p==2||p==3?MINK:'#fff'):''}</div><div class="zy ${done?'c'+s.t:''}">${zy(s.b,done?s.t:1)}</div></div>`}).join('')}</div>${ask?`<div class="mean" style="margin-top:8px">${esc(w.j)}</div>`:''}`}
+ else{const pr=q.ty=='listen'?`<div class="mq">聞こえた単語は？</div><button class="mspk" data-a="mplay" aria-label="もう一度聞く">${ic.spk}</button>`:q.ty=='zy'?`<div class="mq">注音に合う漢字は？</div><div class="mbig zy" lang="zh-Hant-TW">${zyS(w)}</div>`:`<div class="mq">華語でいうと？</div><div class="mbig">${esc(w.j)}</div>`;
+  body=pr+`<div class="mchs">${q.ch.map((x,i)=>{const st=ask?'':x===w?'ok':i==MG.sel?'ng':'dim';return`<button class="mc ${st}" data-a="mch" data-i="${i}" lang="zh-Hant-TW" ${ask?'':'tabindex="-1"'}>${ask?esc(x.h):hzC(x)}</button>`}).join('')}</div>`}
+ const fb=MG.ph=='ok'?`<div class="mfb ok"><b>${q.boss?'ボスをたおした！':'たおした！'}</b> +${MG.gain}pt${MG.combo>1?` ・ ${MG.combo}連続`:''}</div>`:MG.ph=='ng'?`<div class="mfb ng"><b>${MG.to?'時間切れ！':'ざんねん！'}</b> ハートが1つへった</div>`:'';
+ const ans=!ask?`<div class="mans"><div class="hz" lang="zh-Hant-TW">${hzC(w)}</div><div class="zy" lang="zh-Hant-TW">${zyS(w)}</div><div class="py">${w.sy.map(s=>`<span class="c${s.t}">${pyMark(s.b,s.t)}</span>`).join(' ')}</div><div class="mean">${esc(w.j)}</div>${noteOf(w)?`<div class="dn">${noteOf(w)}</div>`:''}</div>`:'';
+ return`<div class="mtop"><button class="ib" data-a="mquit" aria-label="やめる">${ic.back}</button><span class="mpill">${MG.i+1}/${MG.qs.length}</span><span class="mhp" aria-label="ハート${MG.hp}">${[0,1,2,3,4].map(i=>heart(i<MG.hp)).join('')}</span><span class="mpill pt">${MG.pts}<small>pt</small></span></div>
+<div class="marena ${MG.ph=='ng'?'shake':''}" style="background:${MSCN[scn]}">${mScene(scn)}<div class="mname">${m.r==2?'<em>ボス</em>':m.r==1?'<em class="rare">激レア</em>':''}${m.n}</div>${MG.combo>1&&ask?`<div class="mcombo">${MG.combo}連続！</div>`:''}
+<div class="mmon ${q.boss?'boss':''} ${MG.ph=='ok'?'poof':MG.ph=='ng'?'atk':''}">${m.r==1?'<span class="spark">✦</span>':''}${monSVG(q.mid,mood)}</div>${MG.ph=='ok'?`<div class="mdmg">+${MG.gain}</div>`:''}</div>
+<div class="mbarw"><span>こうげきまで</span><div class="mbar"><i style="${ask?`animation:mdrain ${MG.T}s linear ${-el}s forwards`:'width:0'}"></i></div></div>
+<div class="card mcard">${body}${fb}${ans}</div>
+${ask&&q.ty=='tone'?`<div class="pad">${[1,2,3,4].map(t=>`<button class="tb t${t}" data-a="mpick" data-t="${t}" aria-label="${TN[t]}">${cv(t,40,26,4,t==2||t==3?MINK:'#fff')}${TN[t]}<small>${t==1?'&nbsp;':MKS[t]}</small></button>`).join('')}</div><div class="row"><button class="btn" data-a="mundo" ${MG.p.length?'':'disabled'}>1つ消す</button><button class="btn" data-a="mplay">${ic.spk} もう一度</button></div>`:''}
+${MG.ph=='ng'?`<div class="row"><button class="btn" data-a="mplay">${ic.spk} 聞く</button><button class="btn go" style="background:var(--t4);flex:1" data-a="mnext">${MG.hp<=0?'結果へ ▶':MG.i+1>=MG.qs.length?'結果へ ▶':'次へ ▶'}</button></div>`:''}`}
+function monres(){if(!MG)return monhome();const r=MG,acc=r.qs.length?Math.round(r.ok/(r.i+1)*100):0;
+ return top(r.clear?'クリア！':'ゲームオーバー','monhome')+`<div class="card">${r.clear?`<div class="mres">${monSVG(r.got[r.got.length-1]||'tapi')}</div><div style="font-weight:900">おつかれさま！</div>`:`<div class="mres">${monSVG(r.qs[r.i].mid,'angry')}</div><div style="font-weight:900">ハートがなくなった…</div>`}
+<div class="big">${r.pts}<span style="font-size:24px"> pt</span></div>${r.best?'<div class="fb t2" style="margin:6px 0 0;color:#2b2140">この設定のベスト更新！</div>':''}
+<div class="mstat"><span>たおした<b>${r.ok}</b>体</span><span>正答率<b>${acc}</b>%</span><span>最大連続<b>${r.mc}</b></span></div>
+${r.nw.length?`<p class="sec" style="margin:14px 0 6px">ずかんに登録！</p><div class="mnew">${r.nw.map(id=>`<div>${monSVG(id)}<small>${MON[id].n}</small></div>`).join('')}</div>`:''}</div>
+${r.miss.length?`<p class="sec">まちがえた単語（苦手単語に入れました）</p><div class="list">${r.miss.map((w,i)=>`<button class="li" data-a="msay" data-i="${i}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx"><div class="zy">${zyS(w)}</div><small>${esc(w.j)}</small></span></button>`).join('')}</div>`:''}
+<div class="row"><button class="btn" data-a="nav" data-v="monhome">もどる</button><button class="btn go" style="background:var(--t1);flex:1" data-a="mstart">もう一度 ▶</button></div>`}
+function mondex(){const d=mdb(),n=Object.keys(d.dex).length;
+ return top('モンスターずかん','monhome')+`<p class="sec" style="margin-top:0">あつめた数 ${n} / ${MONS.length}</p><div class="mdex">${MONS.map(m=>{const c=d.dex[m.id]||0;return`<div class="md ${c?'':'no'} ${m.r==1?'rare':m.r==2?'boss':''}">${monSVG(m.id)}<b>${c?m.n:'？？？'}</b><small>${m.r==2?'ボス':m.r==1?'激レア':'ふつう'}${c?` ・ ${c}回`:''}</small></div>`}).join('')}</div><p class="dn" style="text-align:center;margin:14px 16px">5問ごとにボスが登場。激レアはまれに出てきます。</p>`}
+const monBlk=()=>`<button class="blk wb full" data-a="nav" data-v="monhome" aria-label="遊戲"><span class="cw" lang="zh-Hant-TW"><span class="c2"><i>${zy('you',2)}</i>遊</span><span class="c4"><i>${zy('xi',4)}</i>戲</span></span><span class="gmon">${monSVG('tapi')}${monSVG('lant')}</span></button>`;
+function render(){app.innerHTML=({monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();}
 function go(v,o={}){if(SEQ.on){listPlaying=false;stopSeq();bgmDuck(false)}S={...S,...o,v};render();window.scrollTo(0,0)}
 function startQuiz(k){const set=k=='srch'?S.srSet:k=='weak'||k=='weakall'?weakSet(k=='weakall'):k=='today'?todaySet():k=='ta'?taSet():findSet(k);if(!set.w.length){go(k.startsWith('weak')?'weak':S.v);return}if(S.set!==set)S.lf=set.levels?0:-1;const w=curList(set).slice().sort(()=>Math.random()-.5).slice(0,set.ta?200:10);go('quiz',{set,q:w,i:0,p:[],sc:0,miss:[],combo:0});if(set.ta)taStart();setTimeout(()=>sayW(S.q[0]),250)}
 function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:var(--t${i%4+1});animation-delay:${Math.random()*.3}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),1600)}
@@ -3341,7 +3551,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  const a=b.dataset.a,d=b.dataset;
  if(a=='nav'){if(d.v.startsWith('cat:'))go('cat',{cat:CAT.find(c=>c.k==d.v.slice(4))});else go(d.v)}else if(a=='cat')go('cat',{cat:CAT.find(c=>c.k==d.c)});else if(a=='open'){const z=findSet(d.k);go('learn',{set:z,lf:z.levels?0:-1})}else if(a=='lf'){S.lf=+d.i;render()}else if(a=='quiz')startQuiz(d.k);
  else if(a=='say1')speak(d.h,[+d.t]);else if(a=='hum')hum([+d.t]);else if(a=='humab')hum(S.set.ab);
- else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
+ else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'||d.f=='ty'?d.v:+d.v;save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
  else if(a=='play')sayW(S.q[S.i]);else if(a=='humq')hum(S.q[S.i].sy.map(s=>s.t));
  else if(a=='slow'){ST.slow=!ST.slow;save();render()}
  else if(a=='pick')pick(+d.t);else if(a=='undo'){S.p.pop();render()}else if(a=='next')next();
