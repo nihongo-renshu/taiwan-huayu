@@ -376,7 +376,9 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .mc{min-height:66px;border-radius:18px;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--card);color:var(--ink);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:24px;padding:4px 6px;line-height:1.2}
 .mc.ok{background:#d8fbef;border-color:#079a79;box-shadow:0 4px 0 #079a79}
 .mc.ng{background:#ffe1ea;border-color:#e8215c;box-shadow:0 4px 0 #e8215c}
-.mc.dim{opacity:.45}
+.mc.dim{opacity:.6}
+.mcz{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.mnear{display:inline-block;margin-left:6px;background:var(--sun);color:#2b2140;border:2px solid var(--line);border-radius:10px;padding:0 6px;font-size:11.5px}
 .mfb{margin:12px 0 0;padding:8px 10px;border-radius:14px;font-weight:800;border:2.5px solid var(--line)}
 .mfb.ok{background:var(--t3);color:#2b2140}
 .mfb.ng{background:var(--t1);color:#fff}
@@ -3467,18 +3469,28 @@ function monPool(st,lv){const cs=st=='all'?CAT.filter(c=>!c.sent&&!c.talk):CAT.f
  for(const c of cs)for(const g of c.g){const z=GS.find(z=>z.k=='g_'+g[0]);if(!z)continue;(z.levels?z.levels[lv]||[]:lv==0?z.w:[]).forEach(w=>{if(w.sy.length&&w.j)m.set(w.h,w)})}return[...m.values()]}
 const monMeanOk=w=>{const hz=new Set(Array.from(w.h));return!Array.from(w.j||'').some(ch=>[ch,...Array.from(JTW[ch]||'')].some(a=>hz.has(a)))};
 const pkey=w=>w.sy.map(s=>s.b+s.t).join(' ');
-function monChoices(w,pool,big,ty){const used=new Set([w.h]),pk=new Set([pkey(w)]),mj=new Set([w.j]),out=[w];
+const IPAIR=[['zh','z'],['ch','c'],['sh','s'],['n','l'],['f','h'],['r','l'],['b','p'],['d','t'],['g','k'],['j','q'],['z','c'],['zh','ch'],['x','sh'],['q','ch'],['j','zh'],['m','n']];
+const FPAIR=[['an','ang'],['en','eng'],['in','ing'],['ian','iang'],['uan','uang'],['un','ong'],['ou','uo'],['ei','ai'],['u','v'],['ie','ve'],['i','v'],['e','o'],['eng','ong'],['ao','ou'],['ian','ie'],['iu','iou'],['ui','uei']];
+const splitPy=b=>{const m=b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/);return[m[1]||'',m[2]]};
+const isPair=(P,a,b)=>a!==b&&P.some(([x,y])=>(x==a&&y==b)||(x==b&&y==a));
+function sylD(a,b){if(a.b==b.b)return a.t==b.t?0:1;const[ia,fa]=splitPy(a.b),[ib,fb]=splitPy(b.b);
+ const ci=ia==ib?0:isPair(IPAIR,ia,ib)?1:9,cf=fa==fb?0:isPair(FPAIR,fa,fb)?1:9;if(ci+cf>=9)return 9;return ci+cf+(a.t==b.t?.4:1.4)}
+function monClose(w,all){const n=w.sy.length,pk=pkey(w),out=[w],used=new Set([w.h]),pks=new Set([pk]);
+ const sc=all.filter(x=>x.sy.length==n&&!used.has(x.h)&&pkey(x)!=pk).map(x=>{let d=0,f=0;for(let k=0;k<n;k++){const e=sylD(w.sy[k],x.sy[k]);if(e>=9){f++;d+=5}else d+=e}return[f>=n?99:d+Math.random()*.3,x]}).filter(([d])=>d<99).sort((a,b)=>a[0]-b[0]);
+ for(const[,x]of sc){if(out.length>=4)break;if(!used.has(x.h)&&!pks.has(pkey(x))&&!x.h.includes(w.h)&&!w.h.includes(x.h)){out.push(x);used.add(x.h);pks.add(pkey(x))}}
+ return out}
+function monChoices(w,pool,big,ty,all){const near=ty=='listen'&&all?monClose(w,all):[w];const used=new Set(near.map(x=>x.h)),pk=new Set(near.map(pkey)),mj=new Set(near.map(x=>x.j)),out=near.slice();
  const ok=x=>!used.has(x.h)&&!pk.has(pkey(x))&&!mj.has(x.j)&&!x.h.includes(w.h)&&!w.h.includes(x.h);
  for(const src of[shuf(pool.filter(x=>x.sy.length==w.sy.length)),shuf(pool),shuf(big.filter(x=>x.sy.length==w.sy.length)),shuf(big)])for(const x of src){if(out.length>=4)break;if(ok(x)){out.push(x);used.add(x.h);pk.add(pkey(x));mj.add(x.j)}}
  return shuf(out)}
 let MG=null,mTmr=0;
 function monStart(){const c=mcfg();let pool=monPool(c.st,c.lv);if(pool.length<6)pool=[0,1,2].flatMap(l=>monPool(c.st,l)).filter((w,i,a)=>a.findIndex(x=>x.h==w.h)==i);
- const big=monPool('all',c.lv);if(!pool.length){toast('このステージには単語がありません','var(--t1)');return}
+ const big=monPool('all',c.lv),all=[0,1,2].flatMap(l=>monPool('all',l));if(!pool.length){toast('このステージには単語がありません','var(--t1)');return}
  const tys=['tone','listen','zy','mean'];let prev='',sh=shuf(pool),tries=0;const qs=[];
  while(qs.length<c.n&&tries<c.n*4+pool.length*2){tries++;if(!sh.length)sh=shuf(pool);const w=sh.pop(),i=qs.length;
   let ty=c.ty=='mix'?tys[Math.floor(Math.random()*4)]:c.ty;const toneOk=w.sy.length<=4&&w.sy.every(s=>s.t>=1&&s.t<=4);if(ty=='tone'&&!toneOk)ty=c.ty=='tone'?null:'listen';if(ty=='mean'&&!monMeanOk(w))ty=c.ty=='mean'?null:'zy';if(!ty)continue;
   const boss=(i+1)%5==0;let mid;if(boss)mid=shuf(MONS.filter(m=>m.r==2))[0].id;else if(Math.random()<.07)mid=shuf(MONS.filter(m=>m.r==1))[0].id;else{const l=MONS.filter(m=>m.r==0&&m.id!=prev);mid=l[Math.floor(Math.random()*l.length)].id}prev=mid;
-  qs.push({w,ty,boss,mid,ch:ty=='tone'?null:monChoices(w,pool,big,ty)})}
+  qs.push({w,ty,boss,mid,ch:ty=='tone'?null:monChoices(w,pool,big,ty,all)})}
  if(!qs.length){toast('この問題の形にできる単語がありません','var(--t1)');return}
  MG={c,qs,i:0,hp:5,pts:0,combo:0,mc:0,ok:0,miss:[],got:[],nw:[],ph:'ask',p:[],sel:-1,tok:0,scn:c.st=='all'?null:(MSC[c.st]||'day')};monAsk(true)}
 function monT(){const q=MG.qs[MG.i],b=MSP[MG.c.sp][1];return(q.ty=='tone'?b*(1+.3*(q.w.sy.length-1)):b)*(q.boss?1.3:1)}
@@ -3517,8 +3529,8 @@ function monplay(){if(!MG)return monhome();const q=MG.qs[MG.i],w=q.w,m=MON[q.mid
  const mood=MG.ph=='ng'?'angry':m.r==2?'angry':'';
  let body='';
  if(q.ty=='tone'){const n=w.sy.length,done=!ask;body=`<div class="mq">声調は？</div><div class="mwd" lang="zh-Hant-TW">${w.sy.map((s,k)=>{const p=MG.p[k];return`<div class="msy"><div class="hz ${done?'c'+s.t:''}">${esc(w.ch[k])}</div><div class="mslot ${p?'t'+p:''} ${ask&&k==MG.p.length?'cur':''}">${p?cv(p,40,26,4,p==2||p==3?MINK:'#fff'):''}</div><div class="zy ${done?'c'+s.t:''}">${zy(s.b,done?s.t:1)}</div></div>`}).join('')}</div>${ask?`<div class="mean" style="margin-top:8px">${esc(w.j)}</div>`:''}`}
- else{const pr=q.ty=='listen'?`<div class="mq">聞こえた単語は？</div><button class="mspk" data-a="mplay" aria-label="もう一度聞く">${ic.spk}</button>`:q.ty=='zy'?`<div class="mq">注音に合う漢字は？</div><div class="mbig zy" lang="zh-Hant-TW">${zyS(w)}</div>`:`<div class="mq">華語でいうと？</div><div class="mbig">${esc(w.j)}</div>`;
-  body=pr+`<div class="mchs">${q.ch.map((x,i)=>{const st=ask?'':x===w?'ok':i==MG.sel?'ng':'dim';return`<button class="mc ${st}" data-a="mch" data-i="${i}" lang="zh-Hant-TW" ${ask?'':'tabindex="-1"'}>${ask?esc(x.h):hzC(x)}</button>`}).join('')}</div>`}
+ else{const pr=q.ty=='listen'?`<div class="mq">聞こえた単語は？<small class="mnear">似た音に注意！</small></div><button class="mspk" data-a="mplay" aria-label="もう一度聞く">${ic.spk}</button>`:q.ty=='zy'?`<div class="mq">注音に合う漢字は？</div><div class="mbig zy" lang="zh-Hant-TW">${zyS(w)}</div>`:`<div class="mq">華語でいうと？</div><div class="mbig">${esc(w.j)}</div>`;
+  body=pr+`<div class="mchs">${q.ch.map((x,i)=>{const st=ask?'':x===w?'ok':i==MG.sel?'ng':'dim';return`<button class="mc ${st}" data-a="${ask?'mch':'msayc'}" data-i="${i}" lang="zh-Hant-TW">${ask?esc(x.h):hzC(x)+`<span class="mcz">${zyS(x)}</span>`}</button>`}).join('')}</div>`}
  const fb=MG.ph=='ok'?`<div class="mfb ok"><b>${q.boss?'ボスをたおした！':'たおした！'}</b> +${MG.gain}pt${MG.combo>1?` ・ ${MG.combo}連続`:''}</div>`:MG.ph=='ng'?`<div class="mfb ng"><b>${MG.to?'時間切れ！':'ざんねん！'}</b> ハートが1つへった</div>`:'';
  const ans=!ask?`<div class="mans"><div class="hz" lang="zh-Hant-TW">${hzC(w)}</div><div class="zy" lang="zh-Hant-TW">${zyS(w)}</div><div class="py">${w.sy.map(s=>`<span class="c${s.t}">${pyMark(s.b,s.t)}</span>`).join(' ')}</div><div class="mean">${esc(w.j)}</div>${noteOf(w)?`<div class="dn">${noteOf(w)}</div>`:''}</div>`:'';
  return`<div class="mtop"><button class="ib" data-a="mquit" aria-label="やめる">${ic.back}</button><span class="mpill">${MG.i+1}/${MG.qs.length}</span><span class="mhp" aria-label="ハート${MG.hp}">${[0,1,2,3,4].map(i=>heart(i<MG.hp)).join('')}</span><span class="mpill pt">${MG.pts}<small>pt</small></span></div>
@@ -3551,7 +3563,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  const a=b.dataset.a,d=b.dataset;
  if(a=='nav'){if(d.v.startsWith('cat:'))go('cat',{cat:CAT.find(c=>c.k==d.v.slice(4))});else go(d.v)}else if(a=='cat')go('cat',{cat:CAT.find(c=>c.k==d.c)});else if(a=='open'){const z=findSet(d.k);go('learn',{set:z,lf:z.levels?0:-1})}else if(a=='lf'){S.lf=+d.i;render()}else if(a=='quiz')startQuiz(d.k);
  else if(a=='say1')speak(d.h,[+d.t]);else if(a=='hum')hum([+d.t]);else if(a=='humab')hum(S.set.ab);
- else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'||d.f=='ty'?d.v:+d.v;save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
+ else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'||d.f=='ty'?d.v:+d.v;save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msayc'){if(MG&&MG.ph!='ask')sayW(MG.qs[MG.i].ch[+d.i])}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
  else if(a=='play')sayW(S.q[S.i]);else if(a=='humq')hum(S.q[S.i].sy.map(s=>s.t));
  else if(a=='slow'){ST.slow=!ST.slow;save();render()}
  else if(a=='pick')pick(+d.t);else if(a=='undo'){S.p.pop();render()}else if(a=='next')next();
