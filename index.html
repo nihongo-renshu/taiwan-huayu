@@ -5316,13 +5316,15 @@ function bkMark(i){if(BK.mi===i)return;BK.mi=i;document.querySelectorAll('.bub.b
 function bkUI(){if(!BK||S.v!='bkplay'||!bkTimed(BK.p))return;const t=BA.currentTime||0,d=BA.duration||BK.p.dur,r=document.getElementById('bkpos'),m=document.getElementById('bktm');
  if(r&&!BK.drag){r.max=d;r.value=t}if(m)m.textContent=bkFmt(t)+' / '+bkFmt(d);bkMark(BA.paused&&BK.stop==null&&!BK.hold?-1:bkIdx(t))}
 function bkBtn(){const b=document.getElementById('bkpb');if(b)b.innerHTML=BA.paused?`${ic.spk} 全部再生`:'<b class="bkpz">❚❚</b> 一時停止'}
-function bkTick(){if(!BK)return;if(BK.stop!=null&&BA.currentTime>=BK.stop){BK.stop=null;BK.hold=false;BA.pause()}bkUI();if(!BA.paused)requestAnimationFrame(bkTick)}
+function bkTick(){if(!BK)return;if(BK.stop!=null&&!BA.seeking&&BA.currentTime>=BK.stop&&BA.currentTime>=(BK.from||0)-.3){BK.stop=null;BK.hold=false;BA.pause()}bkUI();if(!BA.paused)requestAnimationFrame(bkTick)}
 BA.addEventListener('play',()=>{bgmDuck(true);bkBtn();requestAnimationFrame(bkTick)});
 BA.addEventListener('pause',()=>{bgmDuck(false);bkBtn();bkUI()});
 BA.addEventListener('ended',()=>{BK&&(BK.stop=null);bkBtn();bkUI()});
-BA.addEventListener('loadedmetadata',bkUI);
+BA.addEventListener('loadedmetadata',()=>{if(S.v=='bkplay'&&BK&&BK.p.dur&&Math.abs(BA.duration-BK.p.dur)>2&&!BK.warned){BK.warned=1;const y=scrollY;render();scrollTo(0,y)}bkUI()});
 function bkPlay(from,to){if(!bkURL[BK.p.id]){toast('先に音声ファイルを読み込んでください','var(--t1)');return}bkEnsure();if(SEQ.on){listPlaying=false;stopSeq()}try{speechSynthesis.cancel()}catch(e){}
- if(from!=null)BA.currentTime=Math.max(0,from);BK.stop=to;BK.hold=to!=null;const pr=BA.play();if(pr&&pr.catch)pr.catch(()=>toast('音声を再生できませんでした','var(--t1)'))}
+ const go=()=>{if(from!=null&&BA.duration&&from>BA.duration-.2){toast('読み込んだ音声が短すぎます。別の課の音声かもしれません','var(--t1)');return}
+  if(from!=null){try{BA.currentTime=Math.max(0,from)}catch(e){}}BK.from=from!=null?Math.max(0,from):BA.currentTime;BK.stop=to;BK.hold=to!=null;const pr=BA.play();if(pr&&pr.catch)pr.catch(()=>toast('音声を再生できませんでした','var(--t1)'))};
+ if(BA.readyState<1){BA.addEventListener('loadedmetadata',go,{once:true});BA.load()}else go()}
 function bkOpen(id){const p=bkAll().find(x=>x.id==id);if(!p)return;if(BK&&BK.p.id!==id&&!BA.paused)BA.pause();BK={p,stop:null,mi:null,drag:false,has:null};S.set={k:'bk_'+id,t:p.tw.h,w:p.w,par:'bkles'};if(bkTimed(p))bkLoad(p);go('bkplay',{les:p.ls})}
 const BKA={
  bkopen:d=>bkOpen(d.id),
@@ -5350,7 +5352,7 @@ function bkplay(){if(!BK)return lis();if(BK.p.ty=='art')return bkart();const p=B
  const tm=bkTimed(p),ctl=!tm?bkTTS():has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 全部再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
 <input type="range" id="bkpos" class="bkpos" min="0" max="${d}" step="0.1" value="${t}" aria-label="再生位置">
 <div class="bkrow2"><span class="bkl">速さ</span>${[[.6,'ゆっくり'],[.8,'少しゆっくり'],[1,'ふつう']].map(([v,l])=>`<button class="mch ${r==v?'on':''}" data-a="bkrate" data-v="${v}" aria-pressed="${r==v}">${l}</button>`).join('')}</div>
-<p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`
+<p class="bkhint">文をタップすると、その文だけ再生します。</p>${BA.dataset.k===p.id&&BA.duration&&p.dur&&Math.abs(BA.duration-p.dur)>2?`<p class="bkmsg" style="color:var(--t1);font-weight:800">読み込んだ音声の長さがこの会話（${esc(p.src)}）と合いません。別の課の音声かもしれません。下の「この端末から音声を削除」から入れ直してください。</p>`:''}</div>`
  :BK.has===null?`<div class="card bkctl"><p class="bkhint">音声を確認しています…</p></div>`
  :`<div class="card bkctl"><p class="bkmsg">CD音声はアプリに入っていません。お手持ちの <b>${esc(p.src)}</b> の音声ファイル（mp3など）を読み込むと、このスマホに保存されて再生できるようになります。</p>
 <label class="pb bkfile">${ic.spk} 音声ファイルを読み込む<input type="file" id="bkfile" accept="audio/*,.mp3,.m4a,.wav" hidden></label>
