@@ -377,6 +377,8 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .mc.ok{background:#d8fbef;border-color:#079a79;box-shadow:0 4px 0 #079a79}
 .mc.ng{background:#ffe1ea;border-color:#e8215c;box-shadow:0 4px 0 #e8215c}
 .mc.dim{opacity:.6}
+.mdl{display:inline-block;margin-top:4px;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:800;border:1.5px solid currentColor;border-radius:9px;padding:0 6px;color:var(--sub)}
+.mdl.ok{color:#079a79}
 .mcz{display:block;font-size:13px;font-weight:700;margin-top:2px}
 .mnear{display:inline-block;margin-left:6px;background:var(--sun);color:#2b2140;border:2px solid var(--line);border-radius:10px;padding:0 6px;font-size:11.5px}
 .mfb{margin:12px 0 0;padding:8px 10px;border-radius:14px;font-weight:800;border:2.5px solid var(--line)}
@@ -3915,14 +3917,20 @@ const splitPy=b=>{const m=b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/);re
 const isPair=(P,a,b)=>a!==b&&P.some(([x,y])=>(x==a&&y==b)||(x==b&&y==a));
 function sylD(a,b){if(a.b==b.b)return a.t==b.t?0:1;const[ia,fa]=splitPy(a.b),[ib,fb]=splitPy(b.b);
  const ci=ia==ib?0:isPair(IPAIR,ia,ib)?1:9,cf=fa==fb?0:isPair(FPAIR,fa,fb)?1:9;if(ci+cf>=9)return 9;return ci+cf+(a.t==b.t?.4:1.4)}
-function monClose(w,all){const n=w.sy.length,pk=pkey(w),out=[w],used=new Set([w.h]),pks=new Set([pk]);
+function difLab(w,x){const K=new Set();for(let k=0;k<w.sy.length;k++){const a=w.sy[k],b=x.sy[k];if(a.b==b.b&&a.t==b.t)continue;
+  if(sylD(a,b)>=9){K.add('far');(K.pos=K.pos||[]).push(k+1);continue}if(a.b!=b.b){const[ia,fa]=splitPy(a.b),[ib,fb]=splitPy(b.b);if(ia!=ib)K.add('i');if(fa!=fb)K.add('f')}if(a.t!=b.t)K.add('t')}
+ if(K.has('far'))return K.pos.join('・')+'文字目ちがい';return[['i','子音'],['f','母音'],['t','声調']].filter(([k])=>K.has(k)).map(([,n])=>n).join('＋')+'ちがい'}
+function monClose(w,all){const n=w.sy.length,pk=pkey(w),out=[w],used=new Set([w.h]),pks=new Set([pk]),lab={};
  const sc=all.filter(x=>x.sy.length==n&&!used.has(x.h)&&pkey(x)!=pk).map(x=>{let d=0,f=0;for(let k=0;k<n;k++){const e=sylD(w.sy[k],x.sy[k]);if(e>=9){f++;d+=5}else d+=e}return[f>=n?99:d+Math.random()*.3,x]}).filter(([d])=>d<99).sort((a,b)=>a[0]-b[0]);
- for(const[,x]of sc){if(out.length>=4)break;if(!used.has(x.h)&&!pks.has(pkey(x))&&!x.h.includes(w.h)&&!w.h.includes(x.h)){out.push(x);used.add(x.h);pks.add(pkey(x))}}
- return out}
-function monChoices(w,pool,big,ty,all){const near=ty=='listen'&&all?monClose(w,all):[w];const used=new Set(near.map(x=>x.h)),pk=new Set(near.map(pkey)),mj=new Set(near.map(x=>x.j)),out=near.slice();
+ const ok=x=>!used.has(x.h)&&!pks.has(pkey(x))&&!x.h.includes(w.h)&&!w.h.includes(x.h);
+ const take=x=>{out.push(x);used.add(x.h);pks.add(pkey(x));lab[x.h]=difLab(w,x)};
+ for(const cat of shuf(['声調ちがい','子音ちがい','母音ちがい'])){const hit=sc.find(([,x])=>ok(x)&&difLab(w,x)==cat);if(hit&&out.length<4)take(hit[1])}
+ for(const[,x]of sc){if(out.length>=4)break;if(ok(x))take(x)}
+ out.lab=lab;return out}
+function monChoices(w,pool,big,ty,all){const near=(ty=='listen'||ty=='zy')&&all?monClose(w,all):[w],lab=near.lab||{};const used=new Set(near.map(x=>x.h)),pk=new Set(near.map(pkey)),mj=new Set(near.map(x=>x.j)),out=near.slice();
  const ok=x=>!used.has(x.h)&&!pk.has(pkey(x))&&!mj.has(x.j)&&!x.h.includes(w.h)&&!w.h.includes(x.h);
  for(const src of[shuf(pool.filter(x=>x.sy.length==w.sy.length)),shuf(pool),shuf(big.filter(x=>x.sy.length==w.sy.length)),shuf(big)])for(const x of src){if(out.length>=4)break;if(ok(x)){out.push(x);used.add(x.h);pk.add(pkey(x));mj.add(x.j)}}
- return shuf(out)}
+ const r=shuf(out);r.lab=lab;return r}
 let MG=null,mTmr=0;
 function monStart(){const c=mcfg();let pool=monPool(c.st,c.lv);if(pool.length<6)pool=[0,1,2].flatMap(l=>monPool(c.st,l)).filter((w,i,a)=>a.findIndex(x=>x.h==w.h)==i);
  const big=monPool('all',c.lv),all=[0,1,2].flatMap(l=>monPool('all',l));if(!pool.length){toast('このステージには単語がありません','var(--t1)');return}
@@ -3969,7 +3977,7 @@ function monplay(){if(!MG)return monhome();const q=MG.qs[MG.i],w=q.w,m=MON[q.mid
  const mood=MG.ph=='ng'?'angry':m.r==2?'angry':'';
  let body='';
  if(q.ty=='tone'){const n=w.sy.length,done=!ask;body=`<div class="mq">声調は？</div><div class="mwd" lang="zh-Hant-TW">${w.sy.map((s,k)=>{const p=MG.p[k];return`<div class="msy"><div class="hz ${done?'c'+s.t:''}">${esc(w.ch[k])}</div><div class="mslot ${p?'t'+p:''} ${ask&&k==MG.p.length?'cur':''}">${p?cv(p,40,26,4,p==2||p==3?MINK:'#fff'):''}</div><div class="zy ${done?'c'+s.t:''}">${zy(s.b,done?s.t:1)}</div></div>`}).join('')}</div>${ask?`<div class="mean" style="margin-top:8px">${esc(w.j)}</div>`:''}`}
- else{const pr=q.ty=='listen'?`<div class="mq">聞こえた単語は？<small class="mnear">似た音に注意！</small></div><button class="mspk" data-a="mplay" aria-label="もう一度聞く">${ic.spk}</button>`:q.ty=='zy'?`<div class="mq">注音に合う漢字は？</div><div class="mbig zy" lang="zh-Hant-TW">${zyS(w)}</div>`:`<div class="mq">華語でいうと？</div><div class="mbig">${esc(w.j)}</div>`;
+ else{const pr=q.ty=='listen'?`<div class="mq">聞こえた単語は？<small class="mnear">似た音に注意！</small></div><button class="mspk" data-a="mplay" aria-label="もう一度聞く">${ic.spk}</button>`:q.ty=='zy'?`<div class="mq">注音に合う漢字は？<small class="mnear">似た音に注意！</small></div><div class="mbig zy" lang="zh-Hant-TW">${zyS(w)}</div>`:`<div class="mq">華語でいうと？</div><div class="mbig">${esc(w.j)}</div>`;
   body=pr+`<div class="mchs">${q.ch.map((x,i)=>{const st=ask?'':x===w?'ok':i==MG.sel?'ng':'dim';return`<button class="mc ${st}" data-a="${ask?'mch':'msayc'}" data-i="${i}" lang="zh-Hant-TW">${ask?esc(x.h):hzC(x)+`<span class="mcz">${zyS(x)}</span>`}</button>`}).join('')}</div>`}
  const fb=MG.ph=='ok'?`<div class="mfb ok"><b>${q.boss?'ボスをたおした！':'たおした！'}</b> +${MG.gain}pt${MG.combo>1?` ・ ${MG.combo}連続`:''}</div>`:MG.ph=='ng'?`<div class="mfb ng"><b>${MG.to?'時間切れ！':'ざんねん！'}</b> ハートが1つへった</div>`:'';
  const ans=!ask?`<div class="mans"><div class="hz" lang="zh-Hant-TW">${hzC(w)}</div><div class="zy" lang="zh-Hant-TW">${zyS(w)}</div><div class="py">${w.sy.map(s=>`<span class="c${s.t}">${pyMark(s.b,s.t)}</span>`).join(' ')}</div><div class="mean">${esc(w.j)}</div>${noteOf(w)?`<div class="dn">${noteOf(w)}</div>`:''}</div>`:'';
