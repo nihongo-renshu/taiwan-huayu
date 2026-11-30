@@ -324,6 +324,7 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .mset{text-align:left;padding:14px 14px 16px}
 .mset h4{margin:10px 2px 6px;font-size:14px}
 .mset h4:first-child{margin-top:0}
+.mhint{font-size:11.5px;color:var(--sub);font-weight:700;margin-left:8px}
 .mrow{display:flex;flex-wrap:wrap;gap:6px}
 .mrow.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
 .mch{flex:none;min-height:42px;padding:4px 14px;border-radius:21px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--line)}
@@ -407,6 +408,37 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .md.rare small,.md.boss small{color:#7a6f8e}
 .md.no svg{filter:brightness(0);opacity:.18}
 @media (prefers-reduced-motion:reduce){.mmon,.mhero svg,.spark{animation:none}.marena.shake{animation:none}}
+.blks>.blk:nth-child(7){grid-column:1/-1;aspect-ratio:auto;min-height:96px}
+.lisl{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
+.lisc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:12px 14px}
+.lisc .lt,.lishd .lt{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:22px}
+.lisc .lj,.lishd .lj{font-size:13.5px;color:var(--sub);font-weight:700}
+.lm{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px;width:100%}
+.lm em{font-style:normal;font-size:11.5px;font-weight:900;border-radius:9px;padding:1px 8px;color:#2b2140;border:2px solid var(--line)}
+.lm em.th{background:transparent;color:var(--sub);border-color:currentColor}
+.lr{margin-left:auto;font-size:13px;color:var(--sub)}.lr.full{color:#e8a400}
+.lishd{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px 4px}
+.lishd .lm{justify-content:center}
+.lsc{margin-left:8px;background:var(--sun);color:#2b2140;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-size:13px}
+.lq{text-align:left;padding:12px 12px 14px;margin-top:0;margin-bottom:10px}
+.lqq{font-weight:900;margin-bottom:8px}
+.lqo{display:grid;grid-template-columns:1fr;gap:8px}
+.mc.lo{font-family:"Zen Maru Gothic",sans-serif;font-size:15.5px;min-height:48px;text-align:left;padding:6px 14px}
+.lhide{text-align:center}.lhide p{font-weight:700;margin:4px 0 10px}
+.mylink{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 12px;text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:12px 14px;font-weight:900}
+.mylink small{display:block;font-weight:700;color:var(--sub);font-size:12px}
+.mynote{text-align:left}.mynote p{font-size:13.5px;margin:6px 0 10px}
+.myimp{display:flex;justify-content:center;width:100%;cursor:pointer}
+.myt{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.mtn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sun);border:2.5px solid var(--line);display:grid;place-items:center;font-weight:900;color:#2b2140;font-size:14px}
+.lt2{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:18px;flex:1}
+.myt .lj{flex:1 1 100%;padding-left:48px;font-size:13px;color:var(--sub);font-weight:700}
+.myp{text-align:center;padding:14px}
+.myp input[type=range]{width:100%;accent-color:var(--t1)}
+.mytime{font-weight:800;font-size:13px;color:var(--sub);margin-top:2px}
+.myc{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px}
+.myc .ib{font-weight:900;font-size:15px}
+.myc .ib.big{width:64px;height:64px;font-size:24px;background:var(--t1);color:#fff}
 .srbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0 0 14px;padding:8px 16px;background:var(--card);border:2.5px solid var(--line);border-radius:25px;box-shadow:0 3px 0 var(--line);color:var(--sub);font-weight:800;font-size:15px;text-align:left}
 .srbtn svg{color:var(--ink);flex:none}
 .srbox{position:relative;margin:0 16px 12px}
@@ -430,6 +462,7 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 
 #plall{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#2b2140;margin-right:auto}
 #plall svg{width:18px;height:18px}
+.bub.now{background:light-dark(#fff3c4,#3a3348);outline:3px solid var(--t2);outline-offset:2px}
 .li.now{background:light-dark(#fff3c4,#3a3348);outline:3px solid var(--t2);outline-offset:-3px}
 .segs{display:inline-flex;gap:6px}.segs button{min-width:44px;min-height:36px;border-radius:12px;border:2.5px solid var(--line);font-weight:900;background:var(--card)}.segs .on{background:var(--ink);color:var(--bg)}
 .slot .mk svg{position:static;inset:auto;width:100%;height:100%;opacity:1}
@@ -944,6 +977,111 @@ const S2=`我明天要坐高鐵去臺南。|wo3 ming2 tian1 yao4 zuo4 gao1 tie3 
 我想買兩張去花蓮的車票。|wo3 xiang3 mai3 liang3 zhang1 qu4 hua1 lian2 de5 che1 piao4|花蓮行きの切符を2枚買いたいです。
 下個星期是我哥哥的生日。|xia4 ge4* xing1 qi2 shi4 wo3 ge1 ge1* de5 sheng1 ri4|来週は兄の誕生日です。`;
 
+const S3=`我叫美香。|wo3 jiao4 mei3 xiang1|私は美香といいます。
+我從東京來。|wo3 cong2 dong1 jing1 lai2|東京から来ました。
+我是上班族。|wo3 shi4 shang4 ban1 zu2|会社員です。
+我在學中文。|wo3 zai4 xue2 zhong1 wen2|中国語を勉強しています。
+請多多指教。|qing3 duo1 duo1 zhi3 jiao4|どうぞよろしくお願いします。
+很高興認識你。|hen3 gao1 xing4 ren4 shi4* ni3|お会いできてうれしいです。
+我家有四個人。|wo3 jia1 you3 si4 ge4* ren2|家族は4人です。
+我今年二十五歲。|wo3 jin1 nian2 er4 shi2 wu3 sui4|今年25歳です。
+我第一次來臺灣。|wo3 di4 yi1 ci4 lai2 tai2 wan1|台湾に来るのは初めてです。
+我的興趣是看電影。|wo3 de5 xing4 qu4 shi4 kan4 dian4 ying3|趣味は映画を見ることです。
+我的中文還不太好。|wo3 de5 zhong1 wen2 hai2 bu4 tai4 hao3|私の中国語はまだあまり上手ではありません。`;
+const S4=`我餓了。|wo3 e4 le5|おなかがすきました。
+我吃素。|wo3 chi1 su4|私はベジタリアンです。
+老闆，買單！|lao3 ban3 mai3 dan1|すみません、お勘定お願いします！
+這個好好吃！|zhe4 ge4* hao3 hao3 chi1|これ、すごくおいしい！
+請給我菜單。|qing3 gei3 wo3 cai4 dan1|メニューをください。
+不要加香菜。|bu4 yao4 jia1 xiang1 cai4|パクチーは入れないでください。
+這道菜有點辣。|zhe4 dao4 cai4 you3 dian3 la4|この料理は少し辛いです。
+我要一碗牛肉麵。|wo3 yao4 yi1 wan3 niu2 rou4 mian4|牛肉麺を一杯ください。
+可以幫我打包嗎？|ke3 yi3 bang1 wo3 da3 bao1 ma5|持ち帰り用に包んでもらえますか？
+你想喝什麼飲料？|ni3 xiang3 he1 shen2 me5 yin3 liao4|何を飲みたいですか？
+我們一起吃晚餐吧。|wo3 men2* yi1 qi3 chi1 wan3 can1 ba5|一緒に晩ごはんを食べよう。
+珍珠奶茶要半糖少冰。|zhen1 zhu1 nai3 cha2 yao4 ban4 tang2 shao3 bing1|タピオカミルクティー、甘さ半分・氷少なめで。`;
+const S5=`太貴了！|tai4 gui4 le5|高すぎます！
+這個多少錢？|zhe4 ge4* duo1 shao3 qian2|これはいくらですか？
+我只是看看。|wo3 zhi3 shi4 kan4 kan4*|見ているだけです。
+可以試穿嗎？|ke3 yi3 shi4 chuan1 ma5|試着できますか？
+可以刷卡嗎？|ke3 yi3 shua1 ka3 ma5|カードで払えますか？
+需要袋子嗎？|xu1 yao4 dai4 zi3* ma5|袋は要りますか？
+有大一點的嗎？|you3 da4 yi1 dian3 de5 ma5|もう少し大きいのはありますか？
+我要這個，謝謝。|wo3 yao4 zhe4 ge4* xie4 xie4*|これにします、ありがとう。
+可以便宜一點嗎？|ke3 yi3 pian2 yi2* yi1 dian3 ma5|少し安くなりますか？
+這件衣服打八折。|zhe4 jian4 yi1 fu2* da3 ba1 zhe2|この服は2割引です。
+便利商店就在對面。|bian4 li4 shang1 dian4 jiu4 zai4 dui4 mian4|コンビニはすぐ向かいにあります。`;
+const S6=`走路要多久？|zou3 lu4 yao4 duo1 jiu3|歩いてどのくらいかかりますか？
+捷運站在哪裡？|jie2 yun4 zhan4 zai4 na3 li3|MRTの駅はどこですか？
+一直走就到了。|yi1 zhi2 zou3 jiu4 dao4 le5|まっすぐ行けば着きます。
+下一站是哪裡？|xia4 yi1 zhan4 shi4 na3 li3|次の駅はどこですか？
+早上常常塞車。|zao3 shang4 chang2 chang2 sai1 che1|朝はよく渋滞します。
+請問廁所在哪裡？|qing3 wen4 ce4 suo3 zai4 na3 li3|トイレはどこですか？
+我要去臺北車站。|wo3 yao4 qu4 tai2 bei3 che1 zhan4|台北駅へ行きたいです。
+我們搭計程車吧。|wo3 men2* da1 ji4 cheng2 che1 ba5|タクシーに乗ろう。
+我騎機車去上班。|wo3 qi2 ji1 che1 qu4 shang4 ban1|バイクで通勤しています。
+這班公車到士林嗎？|zhe4 ban1 gong1 che1 dao4 shi4 lin2 ma5|このバスは士林へ行きますか？
+在第二個路口右轉。|zai4 di4 er4 ge4* lu4 kou3 you4 zhuan3|2つ目の交差点を右に曲がってください。`;
+const S7=`現在幾點？|xian4 zai4 ji3 dian3|今何時ですか？
+今天星期幾？|jin1 tian1 xing1 qi2 ji3|今日は何曜日ですか？
+我七點起床。|wo3 qi1 dian3 qi3 chuang2|7時に起きます。
+我們幾點見面？|wo3 men2* ji3 dian3 jian4 mian4|何時に会いましょうか？
+明天下午有空嗎？|ming2 tian1 xia4 wu3 you3 kong4 ma5|明日の午後、空いていますか？
+對不起，我遲到了。|dui4 bu4* qi3 wo3 chi2 dao4 le5|すみません、遅れました。
+電影九點半開始。|dian4 ying3 jiu3 dian3 ban4 kai1 shi3|映画は9時半に始まります。
+我下個月要去日本。|wo3 xia4 ge4* yue4 yao4 qu4 ri4 ben3|来月日本へ行きます。
+我已經吃過早餐了。|wo3 yi3 jing1 chi1 guo4 zao3 can1 le5|もう朝ごはんを食べました。
+我週末通常在家休息。|wo3 zhou1 mo4 tong1 chang2 zai4 jia1 xiu1 xi2*|週末はたいてい家で休みます。`;
+const S8=`今天好熱！|jin1 tian1 hao3 re4|今日はすごく暑い！
+外面在下雨。|wai4 mian4 zai4 xia4 yu3|外は雨が降っています。
+記得帶雨傘。|ji4 de2* dai4 yu3 san3|傘を忘れずに持っていってね。
+明天會變冷。|ming2 tian1 hui4 bian4 leng3|明日は寒くなります。
+颱風要來了。|tai2 feng1 yao4 lai2 le5|台風が来ます。
+我最喜歡秋天。|wo3 zui4 xi3 huan1 qiu1 tian1|秋がいちばん好きです。
+臺灣的夏天很長。|tai2 wan1 de5 xia4 tian1 hen3 chang2|台湾の夏は長いです。
+下雨天我不想出門。|xia4 yu3 tian1 wo3 bu4 xiang3 chu1 men2|雨の日は出かけたくないです。
+冬天的臺北又濕又冷。|dong1 tian1 de5 tai2 bei3 you4 shi1 you4 leng3|冬の台北はじめじめして寒いです。
+今天天氣很好，我們去爬山吧。|jin1 tian1 tian1 qi4 hen3 hao3 wo3 men2* qu4 pa2 shan1 ba5|今日はいい天気だから、山に登ろう。`;
+const S9=`我好累。|wo3 hao3 lei4|すごく疲れた。
+我很開心。|wo3 hen3 kai1 xin1|とてもうれしいです。
+你怎麼了？|ni3 zen3 me5 le5|どうしたの？
+我頭很痛。|wo3 tou2 hen3 tong4|頭がとても痛いです。
+你要多休息。|ni3 yao4 duo1 xiu1 xi2*|よく休んでね。
+我好像感冒了。|wo3 hao3 xiang4 gan3 mao4 le5|風邪をひいたみたいです。
+別擔心，沒問題。|bie2 dan1 xin1 mei2 wen4 ti2|心配しないで、大丈夫。
+考試快到了，我好緊張。|kao3 shi4 kuai4 dao4 le5 wo3 hao3 jin3 zhang1|試験がもうすぐで、とても緊張しています。
+聽到這個消息，我很難過。|ting1 dao4 zhe4 ge4* xiao1 xi2* wo3 hen3 nan2 guo4|その知らせを聞いて悲しいです。
+謝謝你的幫忙，我很感動。|xie4 xie4* ni3 de5 bang1 mang2 wo3 hen3 gan3 dong4|手伝ってくれてありがとう、感動しました。`;
+const S10=`我喜歡唱歌。|wo3 xi3 huan1 chang4 ge1|歌うのが好きです。
+他很會打籃球。|ta1 hen3 hui4 da3 lan2 qiu2|彼はバスケットボールがとても上手です。
+我養了一隻貓。|wo3 yang3 le5 yi1 zhi1 mao1|猫を一匹飼っています。
+我會彈一點鋼琴。|wo3 hui4 tan2 yi1 dian3 gang1 qin2|ピアノが少し弾けます。
+我們去海邊玩吧。|wo3 men2* qu4 hai3 bian1 wan2 ba5|海に遊びに行こう。
+下次一起去露營吧。|xia4 ci4 yi1 qi3 qu4 lu4 ying2 ba5|今度一緒にキャンプに行こう。
+你平常做什麼運動？|ni3 ping2 chang2 zuo4 shen2 me5 yun4 dong4|ふだん何のスポーツをしますか？
+我每天早上去慢跑。|wo3 mei3 tian1 zao3 shang4 qu4 man4 pao3|毎朝ジョギングをしています。
+週末要不要去看電影？|zhou1 mo4 yao4 bu4* yao4 qu4 kan4 dian4 ying3|週末、映画を見に行かない？
+放假的時候我喜歡在家看書。|fang4 jia4 de5 shi2 hou4* wo3 xi3 huan1 zai4 jia1 kan4 shu1|休みの日は家で本を読むのが好きです。`;
+const S11=`我是大學生。|wo3 shi4 da4 xue2 sheng1|大学生です。
+請再說一次。|qing3 zai4 shuo1 yi1 ci4|もう一度言ってください。
+請說慢一點。|qing3 shuo1 man4 yi1 dian3|もう少しゆっくり話してください。
+我今天要加班。|wo3 jin1 tian1 yao4 jia1 ban1|今日は残業です。
+老師，我有問題。|lao3 shi1 wo3 you3 wen4 ti2|先生、質問があります。
+這個字怎麼念？|zhe4 ge4* zi4 zen3 me5 nian4|この字はどう読みますか？
+我明天要開會。|wo3 ming2 tian1 yao4 kai1 hui4|明日は会議があります。
+作業寫完了嗎？|zuo4 ye4 xie3 wan2 le5 ma5|宿題は終わりましたか？
+我在一家貿易公司工作。|wo3 zai4 yi1 jia1 mao4 yi4 gong1 si1 gong1 zuo4|貿易会社で働いています。
+下課以後我們去圖書館吧。|xia4 ke4 yi3 hou4 wo3 men2* qu4 tu2 shu1 guan3 ba5|授業のあと図書館に行こう。`;
+const S12=`幾點退房？|ji3 dian3 tui4 fang2|チェックアウトは何時ですか？
+這裡可以上網嗎？|zhe4 li3 ke3 yi3 shang4 wang3 ma5|ここでインターネットを使えますか？
+我的護照不見了！|wo3 de5 hu4 zhao4 bu4 jian4 le5|パスポートがなくなりました！
+我想訂一間房間。|wo3 xiang3 ding4 yi1 jian1 fang2 jian1|部屋を一つ予約したいです。
+可以幫我們拍照嗎？|ke3 yi3 bang1 wo3 men2* pai1 zhao4 ma5|写真を撮ってもらえますか？
+我想去九份看夜景。|wo3 xiang3 qu4 jiu3 fen4 kan4 ye4 jing3|九份に夜景を見に行きたいです。
+我想買一些伴手禮。|wo3 xiang3 mai3 yi1 xie1 ban4 shou3 li3|お土産を買いたいです。
+請問可以寄放行李嗎？|qing3 wen4 ke3 yi3 ji4 fang4 xing2 li3* ma5|荷物を預けてもいいですか？
+這是我第一次搭高鐵。|zhe4 shi4 wo3 di4 yi1 ci4 da1 gao1 tie3|高鐵に乗るのは初めてです。
+從臺北到花蓮要多久？|cong2 tai2 bei3 dao4 hua1 lian2 yao4 duo1 jiu3|台北から花蓮までどのくらいかかりますか？`;
 const CAT=[
 {k:'food',n:'食べ物',s:'果物・料理・小吃・飲み物など',ic:'吃',col:'var(--t1)',g:[
  ['fruit','果物','水果 鳳梨 芭樂 芒果 西瓜 香蕉 蘋果 柿子 李子 草莓 葡萄 橘子 檸檬 荔枝 釋迦 蓮霧 木瓜 奇異果 水蜜桃 櫻桃 哈密瓜 火龍果 酪梨'],
@@ -963,7 +1101,7 @@ const CAT=[
  ['family','家族','爸爸 媽媽 哥哥 姊姊 弟弟 妹妹 兒子 女兒 孩子 小孩 寶寶 爺爺 奶奶 外公 外婆 叔叔 伯伯 舅舅 姑姑 阿姨 父母 兄弟 姊妹 孫子 家人 先生 太太 老公 老婆'],
  ['friend','友だち・身近な人','朋友 好朋友 男朋友 女朋友 情人 夫妻 室友 網友 鄰居 客人 大家 我們 你們 他們'],
  ['work','学校・職場','老師 學生 同學 學長 學姊 學弟 學妹 校長 同事 老闆 主管 經理 員工 店員 醫生 護士 警察']]},
-{k:'sent',n:'文の練習',s:'単文と少し長い文',ic:'文',col:'var(--t4)',sent:true,g:[['s1','単文',S1],['s2','少し長い文',S2]]}];
+{k:'sent',n:'文の練習',s:'単文・少し長い文・場面ごとの文',ic:'文',col:'var(--t4)',sent:true,g:[['s1','単文',S1],['s2','少し長い文',S2],['s3','自己紹介',S3],['s4','食事・レストラン',S4],['s5','買い物',S5],['s6','交通・道',S6],['s7','時間・予定',S7],['s8','天気・季節',S8],['s9','気持ち・体調',S9],['s10','趣味・休日',S10],['s11','学校・仕事',S11],['s12','旅行・ホテル',S12]]}];
 
 const EX3=`買|mai3|買う
 賣|mai4|売る
@@ -1041,7 +1179,65 @@ const TALK3=`由美|請問，捷運站在哪裡？|qing3 wen4 jie2 yun4 zhan4 za
 CAT.splice(4,0,{k:'verb',n:'動詞・形容詞',s:'よく使う動き・ようす',ic:'動',col:'var(--t1)',g:[
  ['verb','よく使う動詞','吃 喝 去 來 看 走 睡 買 賣 說 聽 寫 讀 學 坐 站 開 玩 做 找 等 給 住 想 要 會 喜歡 工作 學習 旅行 休息 認識 知道 覺得 回家 洗澡 上課 上班 唱歌 跳舞 游泳 開車 打電話'],
  ['adj','よく使う形容詞','好 大 小 多 少 熱 冷 快 慢 貴 新 舊 甜 累 忙 難 便宜 好吃 好喝 好看 好玩 漂亮 可愛 高興 開心 快樂 方便 有名 容易 舒服 熱鬧 安靜']]});
-CAT.push({k:'talk',n:'会話',s:'場面ごとの短い会話',ic:'話',col:'var(--t3)',talk:true,g:[['t1','あいさつ・自己紹介',TALK1],['t2','夜市で買い物',TALK2],['t3','道をたずねる',TALK3]]});
+const T4=`店員|歡迎光臨！請問幾位？|huan1 ying2 guang1 lin2 qing3 wen4 ji3 wei4|いらっしゃいませ！何名様ですか？
+由美|兩位。|liang3 wei4|2人です。
+店員|這邊請。這是菜單。|zhe4 bian1 qing3 zhe4 shi4 cai4 dan1|こちらへどうぞ。こちらがメニューです。
+由美|請問有什麼推薦的？|qing3 wen4 you3 shen2 me5 tui1 jian4 de5|おすすめは何ですか？
+店員|我們的三杯雞很受歡迎。|wo3 men2* de5 san1 bei1 ji1 hen3 shou4 huan1 ying2|うちの三杯雞は人気があります。
+由美|好，那我要一個三杯雞，還有一盤炒青菜。|hao3 na4 wo3 yao4 yi1 ge4* san1 bei1 ji1 hai2 you3 yi1 pan2 chao3 qing1 cai4|じゃあ、三杯雞を一つと、青菜炒めを一皿ください。
+店員|要不要加白飯？|yao4 bu4* yao4 jia1 bai2 fan4|ごはんはお付けしますか？
+由美|要兩碗，謝謝。|yao4 liang3 wan3 xie4 xie4*|2つお願いします。
+店員|好的，請稍等。|hao3 de5 qing3 shao1 deng3|かしこまりました、少々お待ちください。`;
+const T5=`店員|你好，請問要喝什麼？|ni3 hao3 qing3 wen4 yao4 he1 shen2 me5|こんにちは、何になさいますか？
+小明|我要一杯珍珠奶茶。|wo3 yao4 yi1 bei1 zhen1 zhu1 nai3 cha2|タピオカミルクティーを一つください。
+店員|要大杯還是中杯？|yao4 da4 bei1 hai2 shi4 zhong1 bei1|LサイズとMサイズ、どちらにしますか？
+小明|大杯。|da4 bei1|Lで。
+店員|甜度冰塊呢？|tian2 du4 bing1 kuai4 ne5|甘さと氷はどうしますか？
+小明|半糖少冰。|ban4 tang2 shao3 bing1|甘さ半分、氷少なめで。
+店員|要不要袋子？|yao4 bu4* yao4 dai4 zi3*|袋は要りますか？
+小明|不用，謝謝。|bu4 yong4 xie4 xie4*|いいえ、けっこうです。
+店員|一共七十五塊。|yi1 gong4 qi1 shi2 wu3 kuai4|全部で75元です。`;
+const T6=`由美|你好，我要辦入住。|ni3 hao3 wo3 yao4 ban4 ru4 zhu4|こんにちは、チェックインをお願いします。
+櫃檯|好的，請問您的大名？|hao3 de5 qing3 wen4 nin2 de5 da4 ming2|かしこまりました。お名前をうかがえますか？
+由美|我叫田中由美，我訂了兩個晚上。|wo3 jiao4 tian2 zhong1 you2 mei3 wo3 ding4 le5 liang3 ge4* wan3 shang4|田中由美です。2泊で予約しています。
+櫃檯|請給我您的護照。|qing3 gei3 wo3 nin2 de5 hu4 zhao4|パスポートをお願いします。
+櫃檯|這是您的房卡，房間在八樓。|zhe4 shi4 nin2 de5 fang2 ka3 fang2 jian1 zai4 ba1 lou2|こちらがルームキーです。お部屋は8階です。
+由美|請問早餐幾點開始？|qing3 wen4 zao3 can1 ji3 dian3 kai1 shi3|朝食は何時からですか？
+櫃檯|早上六點半到十點，在二樓餐廳。|zao3 shang4 liu4 dian3 ban4 dao4 shi2 dian3 zai4 er4 lou2 can1 ting1|朝6時半から10時まで、2階のレストランです。
+由美|好，謝謝。|hao3 xie4 xie4*|わかりました、ありがとう。`;
+const T7=`小明|你好，我好像感冒了。|ni3 hao3 wo3 hao3 xiang4 gan3 mao4 le5|こんにちは、風邪をひいたみたいです。
+藥師|有什麼症狀呢？|you3 shen2 me5 zheng4 zhuang4 ne5|どんな症状がありますか？
+小明|喉嚨痛，還有一點咳嗽。|hou2 long2 tong4 hai2 you3 yi1 dian3 ke2 sou4|のどが痛くて、少しせきも出ます。
+藥師|有沒有發燒？|you3 mei2 you3 fa1 shao1|熱はありますか？
+小明|沒有。|mei2 you3|ありません。
+藥師|那你可以吃這個藥，一天三次，飯後吃。|na4 ni3 ke3 yi3 chi1 zhe4 ge4* yao4 yi1 tian1 san1 ci4 fan4 hou4 chi1|では、この薬を1日3回、食後に飲んでください。
+藥師|要多喝水，多休息。|yao4 duo1 he1 shui3 duo1 xiu1 xi2*|水をたくさん飲んで、よく休んでくださいね。
+小明|好，謝謝你。|hao3 xie4 xie4* ni3|はい、ありがとうございます。`;
+const T8=`小明|由美，你這個星期六有空嗎？|you2 mei3 ni3 zhe4 ge4* xing1 qi2 liu4 you3 kong4 ma5|由美、今週の土曜日、空いてる？
+由美|有啊，怎麼了？|you3 a5 zen3 me5 le5|空いてるよ、どうしたの？
+小明|我想去陽明山看花，要不要一起去？|wo3 xiang3 qu4 yang2 ming2 shan1 kan4 hua1 yao4 bu4* yao4 yi1 qi3 qu4|陽明山に花を見に行きたいんだけど、一緒に行かない？
+由美|好啊！我們怎麼去？|hao3 a5 wo3 men2* zen3 me5 qu4|いいね！どうやって行く？
+小明|我們可以先坐捷運，再轉公車。|wo3 men2* ke3 yi3 xian1 zuo4 jie2 yun4 zai4 zhuan3 gong1 che1|まずMRTに乗って、それからバスに乗り換えればいいよ。
+由美|幾點見面？|ji3 dian3 jian4 mian4|何時に会う？
+小明|早上九點，在劍潭站一號出口。|zao3 shang4 jiu3 dian3 zai4 jian4 tan2 zhan4 yi1 hao4 chu1 kou3|朝9時に、劍潭駅の1番出口で。
+由美|沒問題，到時候見！|mei2 wen4 ti2 dao4 shi2 hou4* jian4|了解、じゃあその時に！`;
+const T9=`店員|您好，這裡是小林火鍋。|nin2 hao3 zhe4 li3 shi4 xiao3 lin2 huo3 guo1|お電話ありがとうございます、小林火鍋です。
+小明|你好，我想訂位。|ni3 hao3 wo3 xiang3 ding4 wei4|もしもし、予約したいのですが。
+店員|請問哪一天，幾位呢？|qing3 wen4 na3 yi1 tian1 ji3 wei4 ne5|何日の、何名様でしょうか？
+小明|這個星期五晚上七點，四個人。|zhe4 ge4* xing1 qi2 wu3 wan3 shang4 qi1 dian3 si4 ge4* ren2|今週の金曜日の夜7時、4人です。
+店員|好的，請問貴姓？|hao3 de5 qing3 wen4 gui4 xing4|かしこまりました。お名前は？
+小明|我姓王。|wo3 xing4 wang2|王です。
+店員|王先生，請給我您的手機號碼。|wang2 xian1 sheng1 qing3 gei3 wo3 nin2 de5 shou3 ji1 hao4 ma3|王様、携帯電話の番号をお願いします。
+小明|零九一二，三四五，六七八。|ling2 jiu3 yi1 er4 san1 si4 wu3 liu4 qi1 ba1|0912-345-678です。
+店員|好的，幫您訂好了，到時候見。|hao3 de5 bang1 nin2 ding4 hao3 le5 dao4 shi2 hou4* jian4|かしこまりました、ご予約承りました。お待ちしております。`;
+const T10=`由美|今天好冷喔！|jin1 tian1 hao3 leng3 o5|今日はすごく寒いね！
+小明|對啊，聽說寒流來了。|dui4 a5 ting1 shuo1 han2 liu2 lai2 le5|そうだね、寒波が来たらしいよ。
+由美|臺北的冬天常常下雨嗎？|tai2 bei3 de5 dong1 tian1 chang2 chang2 xia4 yu3 ma5|台北の冬はよく雨が降るの？
+小明|常常下，而且很濕，感覺比溫度更冷。|chang2 chang2 xia4 er2 qie3 hen3 shi1 gan3 jue2 bi3 wen1 du4 geng4 leng3|よく降るよ。それに湿気が多いから、気温より寒く感じるんだ。
+由美|那我要去買一件厚外套。|na4 wo3 yao4 qu4 mai3 yi1 jian4 hou4 wai4 tao4|じゃあ、厚手の上着を買いに行かなきゃ。
+小明|晚上我們去吃薑母鴨吧，吃了會很暖和。|wan3 shang4 wo3 men2* qu4 chi1 jiang1 mu3 ya1 ba5 chi1 le5 hui4 hen3 nuan3 huo2*|夜は薑母鴨（しょうが鴨鍋）を食べに行こう。食べると温まるよ。
+由美|好主意！|hao3 zhu3 yi4|いいね！`;
+CAT.push({k:'talk',n:'会話',s:'場面ごとの短い会話',ic:'話',col:'var(--t3)',talk:true,g:[['t1','あいさつ・自己紹介',TALK1],['t2','夜市で買い物',TALK2],['t3','道をたずねる',TALK3],['t4','レストランで注文',T4],['t5','手搖飲を注文',T5],['t6','ホテルのチェックイン',T6],['t7','薬局で',T7],['t8','友だちを誘う',T8],['t9','電話で予約',T9],['t10','天気の話',T10]]});
 
 const EX4=`零|ling2|ゼロ
 一|yi1|1
@@ -1247,7 +1443,7 @@ const EX4=`零|ling2|ゼロ
 袋子|dai4 zi3*|袋
 付錢|fu4 qian2|お金を払う
 刷卡|shua1 ka3|カードで払う
-結帳|jie2 zhang4|会計する
+結帳|jie2 zhang4|会計する・精算する
 排隊|pai2 dui4|並ぶ
 試穿|shi4 chuan1|試着する`;
 CAT.splice(4,0,
@@ -1719,7 +1915,7 @@ const EX6=`護照|hu4 zhao4|パスポート
 蒸|zheng1|蒸す
 切|qie1|切る
 點菜|dian3 cai4|注文する
-買單|mai3 dan1|お会計
+買單|mai3 dan1|お勘定（を払う）
 打包|da3 bao1|持ち帰り用に包む
 吃飽|chi1 bao3|おなかいっぱい
 吃素|chi1 su4|菜食
@@ -3346,7 +3542,10 @@ CAT.forEach(c=>c.g.forEach(g=>{if(g[0]=='net')g[1]='スマホ・ネット・読�
 /* --- 単語の解析 --- */
 const DICT={};
 const isH=c=>/[㐀-鿿]/.test(c);
-const parse=(r,keep)=>{const[h,p,j]=r.split('|');const sy=p.split(' ').map(x=>{const n=x.endsWith('*');x=x.replace('*','');return{b:x.slice(0,-1).replace('v','ü'),t:+x.slice(-1),n}});const w={h,ch:Array.from(h).filter(isH),sy,j};if(!keep)DICT[h]=DICT[h]||w;return w};
+const ybSandhi=(ch,sy)=>{for(let k=0;k<sy.length;k++){const s=sy[k],nx=sy[k+1],c=ch[k];if(!nx||s.n||nx.t==5)continue;
+ if(c=='不'&&s.b=='bu'&&s.t==4&&nx.t==4){s.o=4;s.t=2}
+ else if(c=='一'&&s.b=='yi'&&s.t==1){const pv=ch[k-1]||'',pv2=(ch[k-2]||'')+pv,nc=ch[k+1]||'';if(/[第十]/.test(pv)||/星期|禮拜/.test(pv2)||/[零〇一二三四五六七八九月號樓]/.test(nc))continue;s.o=1;s.t=nx.t==4?2:4}}};
+const parse=(r,keep)=>{const[h,p,j]=r.split('|');const sy=p.split(' ').map(x=>{const n=x.endsWith('*');x=x.replace('*','');return{b:x.slice(0,-1).replace('v','ü'),t:+x.slice(-1),n}});const w={h,ch:Array.from(h).filter(isH),sy,j};ybSandhi(w.ch,sy);if(!keep)DICT[h]=DICT[h]||w;return w};
 LV.forEach((l,i)=>{l.k='lv'+(i+1);l.id=i+1;l.t=`Lv.${i+1} ${l.n}`;l.par='base';l.w=l.d.split('\n').map(r=>parse(r))});
 [EX,EX2,EX3,EX4,EX5,EX6,EX8,EX9,EX10,EX11,EX12,EX13].forEach(x=>x.split('\n').forEach(r=>parse(r)));
 const GS=[];
@@ -3377,7 +3576,7 @@ const MKS=['','記号なし','ˊ','ˇ','ˋ','˙'];
 const hzC=w=>{let k=0;return Array.from(w.h).map(c=>isH(c)?`<span class="c${w.sy[k++].t}">${esc(c)}</span>`:`<span class="c5">${esc(c)}</span>`).join('')};
 const pyC=w=>w.sy.map(s=>`<span class="c${s.t}">${pyMark(s.b,s.t)}</span>`).join(' ');
 const zyS=w=>w.sy.map(s=>`<span class="c${s.t}">${zy(s.b,s.t)}</span>`).join(' ');
-const noteOf=w=>w.orig?`辞書の表記：${w.orig}（${w.origZ}）`:w.sandhiNo?'声調は変わりません':[neuN(w)?(w.sy.length>4?`辞典では輕聲の字：${w.ch.filter((c,k)=>w.sy[k].n).join('・')}`:`辞典では輕聲：${w.sy.map(s=>s.n?zy(s.b,5):zy(s.b,s.t)).join(' ')}`):'',w.sy.some(s=>s.t==5)?'的・嗎・吧などの助詞は台湾でも輕聲':'',sandhi(w)?'三聲が続くところは前が二聲で発音':'',w.ch.includes('不')&&w.h!='不'?'不は四聲の前で二聲に変わります（不要 búyào など）':'',w.h!='一'&&w.ch.includes('一')?'一は後ろの声調で読み方が変わります（一百 yìbǎi など）':w.h=='一'?'単独や数を数えるときは一聲。後ろの声調で変わります':''].filter(Boolean).join('／');
+const noteOf=w=>w.orig?`辞書の表記：${w.orig}（${w.origZ}）`:w.sandhiNo?'声調は変わりません':[neuN(w)?(w.sy.length>4?`辞典では輕聲の字：${w.ch.filter((c,k)=>w.sy[k].n).join('・')}`:`辞典では輕聲：${w.sy.map(s=>s.n?zy(s.b,5):zy(s.b,s.t)).join(' ')}`):'',w.sy.some(s=>s.t==5)?'的・嗎・吧などの助詞は台湾でも輕聲':'',sandhi(w)?'三聲が続くところは前が二聲で発音':'',w.sy.some((x,k)=>x.o&&w.ch[k]=='不')?'不は後ろが四聲なので二聲で表示（本来は四聲）':'',w.sy.some((x,k)=>x.o&&w.ch[k]=='一')?'一は後ろの声調に合わせて実際の発音で表示（本来は一聲）':w.h=='一'?'単独や数を数えるときは一聲。後ろの声調で変わります':w.ch.includes('一')?'序数・数字の読み・語末の一は一聲のまま':''].filter(Boolean).join('／');
 
 /* --- 声調の線 --- */
 const P={1:[5,5],2:[3,5],3:[2,1,4],4:[5,1],5:[3]};
@@ -3447,7 +3646,7 @@ let listPlaying=false;
 function playList(ws){if(listPlaying){listPlaying=false;stopSeq();bgmDuck(false);markNow(-1);updPlayBtn();return}
  if(!ss){toast('この画面では読み上げが使えません','var(--t1)');return}
  listPlaying=true;bgmDuck(true);updPlayBtn();playSeq(ws.map(w=>w.h),i=>markNow(S.set.w.indexOf(ws[i])),()=>{listPlaying=false;bgmDuck(false);markNow(-1);updPlayBtn()})}
-function markNow(i){document.querySelectorAll('.li.now').forEach(e=>e.classList.remove('now'));if(i<0)return;const e=document.querySelector(`.li[data-a="sayw"][data-i="${i}"],.li[data-a="sayr"][data-i="${i}"]`);if(e){e.classList.add('now');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}}
+function markNow(i){document.querySelectorAll('.li.now,.bub.now').forEach(e=>e.classList.remove('now'));if(i<0)return;const e=document.querySelector(`.li[data-a="sayw"][data-i="${i}"],.li[data-a="sayr"][data-i="${i}"],.bub[data-a="sayw"][data-i="${i}"]`);if(e){e.classList.add('now');try{e.scrollIntoView({block:e.classList.contains('bub')?'center':'nearest',behavior:'smooth'})}catch(x){}}}
 function updPlayBtn(){const b=document.getElementById('plall');if(b)b.innerHTML=listPlaying?'■ 停止':`${ic.spk} 全部再生`}
 
 /* --- 状態と描画 --- */
@@ -3516,7 +3715,7 @@ function toc(){const bl=(h,py,a)=>{const sy=py.split(' ');return`<button class="
  return`<section class="cover tocp"><div class="dots"></div><div class="zrib" aria-hidden="true">ㄅㄆㄇㄈ ㄉㄊㄋㄌ ㄍㄎㄏ</div><div class="cin">
 <div class="tbar"><button class="ib" data-a="nav" data-v="cover" aria-label="表紙へ">${ic.back}</button><h1>目次</h1><button class="ib" data-a="set" aria-label="設定">${ic.gear}</button></div>${status()}
 <button class="srbtn" data-a="srgo">${ic.search}<span>漢字・意味・ピンインで検索</span></button>
-<div class="blks">${bl('注音','zhu4 yin1','data-a="nav" data-v="zhu"')+bl('發音','fa1 yin1','data-a="nav" data-v="pron"')+bl('單字','dan1 zi4','data-a="nav" data-v="cats"')+bl('句子','ju4 zi5','data-a="cat" data-c="sent"')+bl('會話','hui4 hua4','data-a="cat" data-c="talk"')+bl('複習','fu4 xi2','data-a="nav" data-v="weak"').replace('</button>',(()=>{const n=weakDue().length;return n?`<span class="due">${n}</span></button>`:'</button>'})())+monBlk()}</div></div></section>`}
+<div class="blks">${bl('注音','zhu4 yin1','data-a="nav" data-v="zhu"')+bl('發音','fa1 yin1','data-a="nav" data-v="pron"')+bl('單字','dan1 zi4','data-a="nav" data-v="cats"')+bl('句子','ju4 zi5','data-a="cat" data-c="sent"')+bl('會話','hui4 hua4','data-a="cat" data-c="talk"')+bl('聽力','ting1 li4','data-a="nav" data-v="lis"')+bl('複習','fu4 xi2','data-a="nav" data-v="weak"').replace('</button>',(()=>{const n=weakDue().length;return n?`<span class="due">${n}</span></button>`:'</button>'})())+monBlk()}</div></div></section>`}
 
 function pron(){return top('発音','toc')+mn('data-a="nav" data-v="sandhi"','<span class="bt" style="font-size:14px;padding:4px 6px">3→2</span>','var(--t1)','声調の変化','')+mn('data-a="nav" data-v="basics"',IC.tone,'var(--t2)','四聲のきほん','')+mn('data-a="nav" data-v="base"',IC.stairs,'var(--t3)','レベル練習','')+mn('data-a="nav" data-v="combos"',IC.combo,'var(--t4)','声調の組み合わせ','')}
 
@@ -3529,7 +3728,7 @@ function cat(){const c=S.cat;return top(c.n,c.sent||c.talk?'toc':'cats')+c.sets.
 
 const lpy=()=>ST.lpy===true;
 const pyBtn=()=>`<div class="pyb"><button class="${lpy()?'on':''}" data-a="lpy" aria-pressed="${lpy()}">ピンイン ${lpy()?'表示中':'非表示'}</button></div>`;
-function talkView(z){return`<div class="plays" style="margin:0 0 12px"><button class="pb" data-a="playall">${ic.spk}会話を通して聞く</button></div><div class="chat">${z.w.map((w,i)=>`<button class="bub ${w.sp=='由美'?'r':''}" data-a="sayw" data-i="${i}"><small class="sp">${esc(w.sp)}</small><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span>${lpy()?`<span class="py">${pyC(w)}</span>`:''}<span class="zy">${zyS(w)}</span><small class="ja">${esc(w.j)}</small></button>`).join('')}</div>`}
+function talkView(z){return`<div class="plays" style="margin:0 0 12px"><button class="pb" data-a="playall">${ic.spk}会話を通して聞く</button></div><div class="chat">${z.w.map((w,i)=>`<button class="bub ${w.sp=='由美'||(w.sp=='小明'&&!z.w.some(x=>x.sp=='由美'))?'r':''}" data-a="sayw" data-i="${i}"><small class="sp">${esc(w.sp)}</small><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span>${lpy()?`<span class="py">${pyC(w)}</span>`:''}<span class="zy">${zyS(w)}</span><small class="ja">${esc(w.j)}</small></button>`).join('')}</div>`}
 
 /* --- 注音 --- */
 const ZS=`ㄅ b 玻 bo1 声母|ㄆ p 坡 po1 声母|ㄇ m 摸 mo1 声母|ㄈ f 佛 fo2 声母|ㄉ d 得 de2 声母|ㄊ t 特 te4 声母|ㄋ n 你 ni3 声母|ㄌ l 樂 le4 声母|ㄍ g 哥 ge1 声母|ㄎ k 科 ke1 声母|ㄏ h 喝 he1 声母|ㄐ j 雞 ji1 声母|ㄑ q 七 qi1 声母|ㄒ x 西 xi1 声母|ㄓ zh 知 zhi1 声母|ㄔ ch 吃 chi1 声母|ㄕ sh 詩 shi1 声母|ㄖ r 日 ri4 声母|ㄗ z 字 zi4 声母|ㄘ c 詞 ci2 声母|ㄙ s 四 si4 声母|ㄧ i(y) 衣 yi1 介音|ㄨ u(w) 烏 wu1 介音|ㄩ ü(yu) 魚 yu2 介音|ㄚ a 八 ba1 韻母|ㄛ o 喔 o1 韻母|ㄜ e 鵝 e2 韻母|ㄝ ê 爺 ye2 韻母|ㄞ ai 愛 ai4 韻母|ㄟ ei 黑 hei1 韻母|ㄠ ao 好 hao3 韻母|ㄡ ou 歐 ou1 韻母|ㄢ an 安 an1 韻母|ㄣ en 恩 en1 韻母|ㄤ ang 湯 tang1 韻母|ㄥ eng 冷 leng3 韻母|ㄦ er 兒 er2 韻母`.split('|').map(r=>{const[s,p,h,x,g]=r.split(' ');return{s,p,h,b:x.slice(0,-1),t:+x.slice(-1),g}});
@@ -3745,13 +3944,13 @@ const EX7=`洗手|xi3 shou3|手を洗う
 不冷|bu4 leng3|寒くない
 不能|bu4 neng2|〜できない`;
 EX7.split('\n').forEach(r=>parse(r));
-function actual(w){const t=w.sy.map(s=>s.t),h=w.ch,o=t.slice();
+function actual(w){const t=w.sy.map(s=>s.o??s.t),h=w.ch,o=t.slice();
  for(let i=0;i<t.length;i++){const nx=o[i+1];
   if(h[i]=='一'&&o[i]==1&&nx&&!(i>0&&/[第十期統]/.test(h[i-1])))t[i]=nx==4?2:4;
   else if(h[i]=='不'&&o[i]==4&&nx==4)t[i]=2;
   else if(o[i]==3&&nx==3)t[i]=2}
  return t}
-function sclone(w){const t=actual(w),ch=t.some((x,k)=>x!=w.sy[k].t);return{...w,sy:w.sy.map((s,k)=>({...s,t:t[k]})),orig:!ch?'':w.sy.map(s=>pyMark(s.b,s.t)).join(' '),origZ:w.sy.map(s=>zy(s.b,s.t)).join(' '),sandhiNo:!ch}}
+function sclone(w){const t=actual(w),ch=t.some((x,k)=>x!=(w.sy[k].o??w.sy[k].t));return{...w,sy:w.sy.map((s,k)=>({...s,t:t[k],o:undefined})),orig:!ch?'':w.sy.map(s=>pyMark(s.b,s.o??s.t)).join(' '),origZ:w.sy.map(s=>zy(s.b,s.o??s.t)).join(' '),sandhiNo:!ch}}
 const SAN=[
  {k:'sd3',t:'三聲＋三聲',col:'var(--t3)',rule:'三聲が2つ続くと、前の三聲は二聲で読みます。3つ続くときは、最後以外が二聲になることが多いです（我很好 → wó hén hǎo）。',l:'你好 很好 水果 手錶 洗澡 洗手 可以 老闆 老虎 雨傘 好久 所以 也許 演講 螞蟻 表姊 打掃 診所 我很好'},
  {k:'sdyi',t:'「一」の変化',col:'var(--t1)',rule:'「一」は単独・数の最後・順番（第一、十一）では一聲。後ろが四聲なら二聲（一定 yídìng）、1・2・三聲なら四聲（一天 yìtiān）で読みます。',l:'一 第一 十一 星期一 統一發票 一天 一千 一年 一直 一起 一點 一百 一定 一半 一樣 一下 一個 一共'},
@@ -3903,10 +4102,10 @@ const mScene=k=>{const g={night:`<g fill="#ffd23f" stroke="${MINK}" stroke-width
  day:`<g fill="#fff"><ellipse cx="60" cy="40" rx="26" ry="11"/><ellipse cx="290" cy="30" rx="30" ry="12"/></g><path d="M0 150q90-30 180-8t180-6v74H0z" fill="#8be07b" stroke="${MINK}" stroke-width="3"/>`}[k];
  return`<svg class="mscn" viewBox="0 0 360 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`};
 const MSC={food:'night',taste:'night',shop:'night',culture:'night',nature:'mount',earth:'mount',travel:'mount',hobby:'mount',place:'sea',body:'sea',tech:'sea'};
-const MTY={mix:'ミックス',tone:'声調',listen:'聞き取り',zy:'注音→漢字',mean:'意味→華語'},MSP=[['ゆっくり',20],['ふつう',12],['はやい',8]],MLV=['初級','中級','上級'];
-const mcfg=()=>{G();ST.monCfg=Object.assign({st:'all',lv:0,ty:'mix',n:10,sp:1},ST.monCfg||{});return ST.monCfg};
+const MTY={tone:'声調',listen:'聞き取り',zy:'注音→漢字',mean:'意味→華語'},MSP=[['ゆっくり',20],['ふつう',12],['はやい',8]],MLV=['初級','中級','上級'];
+const mcfg=()=>{G();const c=ST.monCfg=Object.assign({st:'all',lv:0,n:10,sp:1},ST.monCfg||{});if(!Array.isArray(c.tys)){c.tys=!c.ty||c.ty=='mix'?Object.keys(MTY):[c.ty];delete c.ty}return c};
 const mdb=()=>{G();ST.mon=ST.mon||{best:{},dex:{},top:0};return ST.mon};
-const mkey=c=>[c.st,c.lv,c.ty,c.n,c.sp].join('|');
+const mkey=c=>[c.st,c.lv,c.tys.slice().sort().join('+'),c.n,c.sp].join('|');
 function monPool(st,lv){const cs=st=='all'?CAT.filter(c=>!c.sent&&!c.talk):CAT.filter(c=>c.k==st),m=new Map();
  for(const c of cs)for(const g of c.g){const z=GS.find(z=>z.k=='g_'+g[0]);if(!z)continue;(z.levels?z.levels[lv]||[]:lv==0?z.w:[]).forEach(w=>{if(w.sy.length&&w.j)m.set(w.h,w)})}return[...m.values()]}
 const monMeanOk=w=>{const hz=new Set(Array.from(w.h));return!Array.from(w.j||'').some(ch=>[ch,...Array.from(JTW[ch]||'')].some(a=>hz.has(a)))};
@@ -3927,8 +4126,10 @@ function monClose(w,all){const n=w.sy.length,pk=pkey(w),out=[w],used=new Set([w.
  for(const cat of shuf(['声調ちがい','子音ちがい','母音ちがい'])){const hit=sc.find(([,x])=>ok(x)&&difLab(w,x)==cat);if(hit&&out.length<4)take(hit[1])}
  for(const[,x]of sc){if(out.length>=4)break;if(ok(x))take(x)}
  out.lab=lab;return out}
+const MSYN=[['買單','結帳'],['腳踏車','自行車','單車'],['摩托車','機車'],['洗手間','廁所'],['醫生','醫師'],['冰淇淋','霜淇淋']];
+const synOf=(a,b)=>MSYN.some(g=>g.includes(a)&&g.includes(b));
 function monChoices(w,pool,big,ty,all){const near=(ty=='listen'||ty=='zy')&&all?monClose(w,all):[w],lab=near.lab||{};const used=new Set(near.map(x=>x.h)),pk=new Set(near.map(pkey)),mj=new Set(near.map(x=>x.j)),out=near.slice();
- const ok=x=>!used.has(x.h)&&!pk.has(pkey(x))&&!mj.has(x.j)&&!x.h.includes(w.h)&&!w.h.includes(x.h);
+ const ok=x=>!used.has(x.h)&&!pk.has(pkey(x))&&!mj.has(x.j)&&!x.h.includes(w.h)&&!w.h.includes(x.h)&&!synOf(w.h,x.h);
  for(const src of[shuf(pool.filter(x=>x.sy.length==w.sy.length)),shuf(pool),shuf(big.filter(x=>x.sy.length==w.sy.length)),shuf(big)])for(const x of src){if(out.length>=4)break;if(ok(x)){out.push(x);used.add(x.h);pk.add(pkey(x));mj.add(x.j)}}
  const r=shuf(out);r.lab=lab;return r}
 let MG=null,mTmr=0;
@@ -3936,7 +4137,7 @@ function monStart(){const c=mcfg();let pool=monPool(c.st,c.lv);if(pool.length<6)
  const big=monPool('all',c.lv),all=[0,1,2].flatMap(l=>monPool('all',l));if(!pool.length){toast('このステージには単語がありません','var(--t1)');return}
  const tys=['tone','listen','zy','mean'];let prev='',sh=shuf(pool),tries=0;const qs=[];
  while(qs.length<c.n&&tries<c.n*4+pool.length*2){tries++;if(!sh.length)sh=shuf(pool);const w=sh.pop(),i=qs.length;
-  let ty=c.ty=='mix'?tys[Math.floor(Math.random()*4)]:c.ty;const toneOk=w.sy.length<=4&&w.sy.every(s=>s.t>=1&&s.t<=4);if(ty=='tone'&&!toneOk)ty=c.ty=='tone'?null:'listen';if(ty=='mean'&&!monMeanOk(w))ty=c.ty=='mean'?null:'zy';if(!ty)continue;
+  const toneOk=w.sy.length<=4&&w.sy.every(s=>s.t>=1&&s.t<=4),cand=c.tys.filter(t=>t=='tone'?toneOk:t=='mean'?monMeanOk(w):true);if(!cand.length)continue;const ty=cand[Math.floor(Math.random()*cand.length)];
   const boss=(i+1)%5==0;let mid;if(boss)mid=shuf(MONS.filter(m=>m.r==2))[0].id;else if(Math.random()<.07)mid=shuf(MONS.filter(m=>m.r==1))[0].id;else{const l=MONS.filter(m=>m.r==0&&m.id!=prev);mid=l[Math.floor(Math.random()*l.length)].id}prev=mid;
   qs.push({w,ty,boss,mid,ch:ty=='tone'?null:monChoices(w,pool,big,ty,all)})}
  if(!qs.length){toast('この問題の形にできる単語がありません','var(--t1)');return}
@@ -3966,7 +4167,7 @@ function monhome(){const c=mcfg(),d=mdb(),n=Object.keys(d.dex).length,best=d.bes
 <div class="card mset">
 <h4>ステージ</h4><div class="mrow sc">${ch('st','all','ぜんぶ',c.st=='all')}${cats.map(x=>ch('st',x.k,esc(x.n),c.st==x.k)).join('')}</div>
 <h4>レベル</h4><div class="mrow">${MLV.map((t,i)=>ch('lv',i,t,c.lv==i)).join('')}</div>
-<h4>もんだい</h4><div class="mrow">${Object.entries(MTY).map(([k,t])=>ch('ty',k,t,c.ty==k)).join('')}</div>
+<h4>もんだい<small class="mhint">いくつでも選べます</small></h4><div class="mrow">${Object.entries(MTY).map(([k,t])=>`<button class="mch ${c.tys.includes(k)?'on':''}" data-a="mty" data-v="${k}" aria-pressed="${c.tys.includes(k)}">${c.tys.includes(k)?'✓ ':''}${t}</button>`).join('')}</div>
 <h4>もんだいの数</h4><div class="mrow">${[5,10,20].map(v=>ch('n',v,v+'問',c.n==v)).join('')}</div>
 <h4>スピード</h4><div class="mrow">${MSP.map((s,i)=>ch('sp',i,s[0],c.sp==i)).join('')}</div>
 <button class="btn go mgo" data-a="mstart">スタート！</button>
@@ -3998,7 +4199,72 @@ ${r.miss.length?`<p class="sec">まちがえた単語（苦手単語に入れま
 function mondex(){const d=mdb(),n=Object.keys(d.dex).length;
  return top('モンスターずかん','monhome')+`<p class="sec" style="margin-top:0">あつめた数 ${n} / ${MONS.length}</p><div class="mdex">${MONS.map(m=>{const c=d.dex[m.id]||0;return`<div class="md ${c?'':'no'} ${m.r==1?'rare':m.r==2?'boss':''}">${monSVG(m.id)}<b>${c?m.n:'？？？'}</b><small>${m.r==2?'ボス':m.r==1?'激レア':'ふつう'}${c?` ・ ${c}回`:''}</small></div>`}).join('')}</div><p class="dn" style="text-align:center;margin:14px 16px">5問ごとにボスが登場。激レアはまれに出てきます。</p>`}
 const monBlk=()=>`<button class="blk wb full" data-a="nav" data-v="monhome" aria-label="遊戲"><span class="cw" lang="zh-Hant-TW"><span class="c2"><i>${zy('you',2)}</i>遊</span><span class="c4"><i>${zy('xi',4)}</i>戲</span></span><span class="gmon">${monSVG('tapi')}${monSVG('lant')}</span></button>`;
-function render(){app.innerHTML=({monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();}
+/* --- 聽力（長文リスニング） --- */
+const LISRAW=[{"id": "L1", "th": "life", "lv": 0, "t": "我的一天", "tj": "わたしの一日", "q": [["朝ごはんに飲むものは？", "豆乳", "牛乳", "コーヒー", "紅茶"], ["会社へは何で行く？", "MRT", "バス", "バイク", "歩いて"], ["仕事のあとにすることは？", "泳ぐ", "ジョギング", "買い物", "料理"]], "s": "我每天早上七點起床。|wo3 mei3 tian1 zao3 shang4 qi1 dian3 qi3 chuang2|毎朝7時に起きます。\n早餐我常常吃蛋餅，喝豆漿。|zao3 can1 wo3 chang2 chang2 chi1 dan4 bing3 he1 dou4 jiang1|朝ごはんはよく蛋餅を食べて、豆乳を飲みます。\n八點半我坐捷運去公司。|ba1 dian3 ban4 wo3 zuo4 jie2 yun4 qu4 gong1 si1|8時半にMRTで会社へ行きます。\n中午我跟同事一起吃便當。|zhong1 wu3 wo3 gen1 tong2 shi4 yi1 qi3 chi1 bian4 dang1|昼は同僚と一緒にお弁当を食べます。\n下班以後，我去運動中心游泳。|xia4 ban1 yi3 hou4 wo3 qu4 yun4 dong4 zhong1 xin1 you2 yong3|仕事のあと、スポーツセンターで泳ぎます。\n晚上我看一點書，十一點睡覺。|wan3 shang4 wo3 kan4 yi1 dian3 shu1 shi2 yi1 dian3 shui4 jiao4|夜は少し本を読んで、11時に寝ます。"}, {"id": "L2", "th": "life", "lv": 1, "t": "新的套房", "tj": "新しい部屋", "q": [["家賃は？", "月1万2千元（光熱費込み）", "月1万元", "月1万2千元（光熱費は別）", "月2万元"], ["この部屋の問題は？", "下の店のせいで夜うるさい", "駅から遠い", "部屋が汚い", "山が見えない"], ["週末にすることは？", "植物を買う", "引っ越す", "山に登る", "部屋を掃除する"]], "s": "上個月我搬到了新北市的一間小套房。|shang4 ge4* yue4 wo3 ban1 dao4 le5 xin1 bei3 shi4 de5 yi1 jian1 xiao3 tao4 fang2|先月、新北市のワンルームに引っ越しました。\n房租一個月一萬兩千塊，包水電。|fang2 zu1 yi1 ge4* yue4 yi1 wan4 liang3 qian1 kuai4 bao1 shui3 dian4|家賃は月1万2千元で、水道光熱費込みです。\n房間不大，可是很乾淨，窗戶外面還可以看到山。|fang2 jian1 bu4 da4 ke3 shi4 hen3 gan1 jing4 chuang1 hu4 wai4 mian4 hai2 ke3 yi3 kan4 dao4 shan1|部屋は広くないけれど清潔で、窓の外には山も見えます。\n唯一的問題是樓下有一家熱炒店，晚上有點吵。|wei2 yi1 de5 wen4 ti2 shi4 lou2 xia4 you3 yi1 jia1 re4 chao3 dian4 wan3 shang4 you3 dian3 chao3|ただ一つの問題は、下の階に熱炒（居酒屋風の食堂）があって、夜は少しうるさいことです。\n不過離捷運站只要走五分鐘，買東西也很方便。|bu4 guo4 li2 jie2 yun4 zhan4 zhi3 yao4 zou3 wu3 fen1 zhong1 mai3 dong1 xi1* ye3 hen3 fang1 bian4|でもMRTの駅まで歩いて5分だけで、買い物も便利です。\n我打算週末去買一些植物，讓房間看起來更舒服。|wo3 da3 suan4 zhou1 mo4 qu4 mai3 yi1 xie1 zhi2 wu4 rang4 fang2 jian1 kan4 qi3 lai2 geng4 shu1 fu2*|週末に植物を買って、部屋をもっと心地よくするつもりです。"}, {"id": "L3", "th": "food", "lv": 0, "t": "逛夜市", "tj": "夜市へ行こう", "q": [["行った夜市は？", "士林夜市", "饒河夜市", "逢甲夜市", "六合夜市"], ["「私」が食べられないものは？", "臭豆腐", "雞排", "小籠包", "牛肉麵"], ["ミルクティーはいくら？", "50元", "15元", "500元", "55元"]], "s": "今天晚上我們去士林夜市。|jin1 tian1 wan3 shang4 wo3 men2* qu4 shi4 lin2 ye4 shi4|今夜、士林夜市に行きます。\n夜市裡人很多，非常熱鬧。|ye4 shi4 li3 ren2 hen3 duo1 fei1 chang2 re4 nao4|夜市は人が多くて、とてもにぎやかです。\n我先買了一個大雞排。|wo3 xian1 mai3 le5 yi1 ge4* da4 ji1 pai2|まず大きな雞排を買いました。\n朋友想吃臭豆腐，可是我不敢吃。|peng2 you3 xiang3 chi1 chou4 dou4 fu3 ke3 shi4 wo3 bu4 gan3 chi1|友だちは臭豆腐を食べたがったけど、私は食べる勇気がありません。\n最後我們喝了珍珠奶茶。|zui4 hou4 wo3 men2* he1 le5 zhen1 zhu1 nai3 cha2|最後にタピオカミルクティーを飲みました。\n一杯只要五十塊，很便宜。|yi1 bei1 zhi3 yao4 wu3 shi2 kuai4 hen3 pian2 yi2*|1杯たった50元で、安いです。"}, {"id": "L4", "th": "food", "lv": 1, "t": "老牌牛肉麵", "tj": "昔ながらの牛肉麺", "q": [["この店は何年続いている？", "30年", "13年", "3年", "50年"], ["辛いのが苦手な人は？", "清燉を頼む", "酸菜を入れる", "夜に行く", "小さいサイズを頼む"], ["おすすめの時間は？", "11時半より前", "12時ちょうど", "朝5時", "夜"]], "s": "我家附近有一家開了三十年的牛肉麵店。|wo3 jia1 fu4 jin4 you3 yi1 jia1 kai1 le5 san1 shi2 nian2 de5 niu2 rou4 mian4 dian4|家の近くに、30年続く牛肉麺の店があります。\n老闆是一位很親切的阿伯，每天早上五點就開始熬湯。|lao3 ban3 shi4 yi1 wei4 hen3 qin1 qie4 de5 a1 bo2 mei3 tian1 zao3 shang4 wu3 dian3 jiu4 kai1 shi3 ao2 tang1|店主はとても親切なおじさんで、毎朝5時からスープを煮込み始めます。\n他們的湯頭很濃，牛肉又軟又大塊。|ta1 men2* de5 tang1 tou2 hen3 nong2 niu2 rou4 you4 ruan3 you4 da4 kuai4|スープは濃厚で、牛肉はやわらかくて大きいです。\n如果不敢吃辣，可以點清燉的。|ru2 guo3 bu4 gan3 chi1 la4 ke3 yi3 dian3 qing1 dun4 de5|辛いのが苦手なら、清燉（澄んだスープ）を頼めます。\n桌上的酸菜可以免費加，我每次都加很多。|zhuo1 shang4 de5 suan1 cai4 ke3 yi3 mian3 fei4 jia1 wo3 mei3 ci4 dou1 jia1 hen3 duo1|テーブルの酸菜（高菜漬け）は無料で足せるので、私は毎回たくさん入れます。\n因為中午人很多，最好十一點半以前去。|yin1 wei4 zhong1 wu3 ren2 hen3 duo1 zui4 hao3 shi2 yi1 dian3 ban4 yi3 qian2 qu4|お昼は混むので、11時半前に行くのがおすすめです。"}, {"id": "L5", "th": "travel", "lv": 0, "t": "去臺南玩", "tj": "台南へ遊びに", "q": [["台南へは何で行く？", "高鐵", "飛行機", "バス", "台鐵"], ["台北から台南までの時間は？", "約2時間", "約20分", "約5時間", "約12時間"], ["いつ台北に戻る？", "日曜の夜", "土曜の朝", "月曜の朝", "金曜の夜"]], "s": "這個週末我要去臺南玩。|zhe4 ge4* zhou1 mo4 wo3 yao4 qu4 tai2 nan2 wan2|この週末、台南へ遊びに行きます。\n我從臺北坐高鐵去。|wo3 cong2 tai2 bei3 zuo4 gao1 tie3 qu4|台北から高鐵で行きます。\n高鐵很快，差不多兩個小時就到了。|gao1 tie3 hen3 kuai4 cha4 bu4 duo1 liang3 ge4* xiao3 shi2 jiu4 dao4 le5|高鐵は速くて、だいたい2時間で着きます。\n臺南有很多老房子和寺廟。|tai2 nan2 you3 hen3 duo1 lao3 fang2 zi3* he2 si4 miao4|台南には古い家やお寺がたくさんあります。\n我也想吃擔仔麵和牛肉湯。|wo3 ye3 xiang3 chi1 dan4 zai3 mian4 he2 niu2 rou4 tang1|擔仔麵と牛肉湯も食べたいです。\n我星期天晚上回臺北。|wo3 xing1 qi2 tian1 wan3 shang4 hui2 tai2 bei3|日曜日の夜に台北へ戻ります。"}, {"id": "L6", "th": "travel", "lv": 1, "t": "捷運車廂廣播", "tj": "MRTの車内放送", "q": [["この列車の終点は？", "淡水駅", "中山駅", "新店駅", "松山駅"], ["松山新店線に乗り換える人は？", "中山駅で降りる", "終点まで乗る", "次の次の駅で降りる", "淡水駅で降りる"], ["車内で禁止されているのは？", "ガムをかむこと", "座ること", "スマホを見ること", "立つこと"]], "s": "各位旅客您好，本列車的終點站是淡水站。|ge4 wei4 lv3 ke4 nin2 hao3 ben3 lie4 che1 de5 zhong1 dian3 zhan4 shi4 dan4 shui3 zhan4|お客様にご案内します。この列車の終点は淡水駅です。\n下一站是中山站，要轉乘松山新店線的旅客，請在本站下車。|xia4 yi1 zhan4 shi4 zhong1 shan1 zhan4 yao4 zhuan3 cheng2 song1 shan1 xin1 dian4 xian4 de5 lv3 ke4 qing3 zai4 ben3 zhan4 xia4 che1|次は中山駅です。松山新店線へお乗り換えのお客様は、この駅でお降りください。\n列車即將進站，請注意月臺間隙。|lie4 che1 ji2 jiang1 jin4 zhan4 qing3 zhu4 yi4 yue4 tai2 jian4 xi4|まもなく列車が到着します。ホームとのすき間にご注意ください。\n請讓座給需要的人，謝謝您的合作。|qing3 rang4 zuo4 gei3 xu1 yao4 de5 ren2 xie4 xie4* nin2 de5 he2 zuo4|席を必要とする方にお譲りください。ご協力ありがとうございます。\n提醒您，車廂內禁止飲食，包括喝水和嚼口香糖。|ti2 xing3 nin2 che1 xiang1 nei4 jin4 zhi3 yin3 shi2 bao1 kuo4 he1 shui3 he2 jiao2 kou3 xiang1 tang2|車内での飲食は禁止です。水を飲むことやガムをかむことも含まれます。"}, {"id": "L7", "th": "work", "lv": 0, "t": "語言中心", "tj": "語学センター", "q": [["クラスの学生は何人？", "8人", "18人", "3人", "12人"], ["授業の時間は？", "9時〜12時", "8時〜11時", "12時〜3時", "9時〜11時"], ["授業のあとによくすることは？", "コーヒーを飲みに行く", "図書館で勉強する", "アルバイトをする", "家に帰って寝る"]], "s": "我在臺北的語言中心學中文。|wo3 zai4 tai2 bei3 de5 yu3 yan2 zhong1 xin1 xue2 zhong1 wen2|台北の語学センターで中国語を勉強しています。\n我們班有八個學生，都是外國人。|wo3 men2* ban1 you3 ba1 ge4* xue2 sheng1 dou1 shi4 wai4 guo2 ren2|クラスには学生が8人いて、みんな外国人です。\n老師很有耐心，上課很有意思。|lao3 shi1 hen3 you3 nai4 xin1 shang4 ke4 hen3 you3 yi4 si1*|先生はとても辛抱強くて、授業はおもしろいです。\n每天上課三個小時，從九點到十二點。|mei3 tian1 shang4 ke4 san1 ge4* xiao3 shi2 cong2 jiu3 dian3 dao4 shi2 er4 dian3|毎日3時間授業があり、9時から12時までです。\n下課以後，我常常跟同學去喝咖啡。|xia4 ke4 yi3 hou4 wo3 chang2 chang2 gen1 tong2 xue2 qu4 he1 ka1 fei1|授業のあとは、よくクラスメートとコーヒーを飲みに行きます。"}, {"id": "L8", "th": "work", "lv": 1, "t": "打工面試", "tj": "アルバイトの面接", "q": [["どこの面接に行った？", "カフェ", "本屋", "レストラン", "コンビニ"], ["勤務の条件は？", "週3日・1回5時間", "週5日・1回3時間", "毎日5時間", "週3日・1回3時間"], ["時給は？", "190元", "119元", "900元", "90元"]], "s": "我上個禮拜去一家咖啡廳面試打工。|wo3 shang4 ge4* li3 bai4 qu4 yi1 jia1 ka1 fei1 ting1 mian4 shi4 da3 gong1|先週、カフェのアルバイトの面接に行きました。\n店長問我會不會做咖啡，我說我只會用咖啡機。|dian4 zhang3 wen4 wo3 hui4 bu4* hui4 zuo4 ka1 fei1 wo3 shuo1 wo3 zhi3 hui4 yong4 ka1 fei1 ji1|店長にコーヒーをいれられるか聞かれて、コーヒーマシンしか使えないと答えました。\n她說沒關係，剛開始會有人教我。|ta1 shuo1 mei2 guan1 xi4 gang1 kai1 shi3 hui4 you3 ren2 jiao1 wo3|大丈夫、最初は教える人がいるから、と言ってくれました。\n這份工作一個星期上三天班，每次五個小時。|zhe4 fen4 gong1 zuo4 yi1 ge4* xing1 qi2 shang4 san1 tian1 ban1 mei3 ci4 wu3 ge4* xiao3 shi2|この仕事は週3日勤務で、1回5時間です。\n時薪是一百九十塊，比我想的高一點。|shi2 xin1 shi4 yi1 bai3 jiu3 shi2 kuai4 bi3 wo3 xiang3 de5 gao1 yi1 dian3|時給は190元で、思っていたより少し高いです。\n昨天店長打電話給我，說我下星期一就可以開始上班了。|zuo2 tian1 dian4 zhang3 da3 dian4 hua4 gei3 wo3 shuo1 wo3 xia4 xing1 qi2 yi1 jiu4 ke3 yi3 kai1 shi3 shang4 ban1 le5|昨日店長から電話があり、来週の月曜日から働けると言われました。"}, {"id": "L9", "th": "news", "lv": 0, "t": "明天的天氣", "tj": "明日の天気", "q": [["北部の天気は？", "雨", "晴れ", "雪", "くもり"], ["最高気温は？", "20度", "12度", "30度", "2度"], ["持って行くとよいものは？", "傘と上着", "帽子と水", "サングラス", "手袋"]], "s": "明天天氣怎麼樣？|ming2 tian1 tian1 qi4 zen3 me5 yang4|明日の天気はどうでしょう？\n明天北部會下雨，有點冷。|ming2 tian1 bei3 bu4 hui4 xia4 yu3 you3 dian3 leng3|明日、北部は雨で、少し寒いです。\n最高溫度是二十度。|zui4 gao1 wen1 du4 shi4 er4 shi2 du4|最高気温は20度です。\n南部是晴天，比較熱。|nan2 bu4 shi4 qing2 tian1 bi3 jiao4 re4|南部は晴れで、比較的暑いです。\n出門記得帶雨傘和外套。|chu1 men2 ji4 de2* dai4 yu3 san3 he2 wai4 tao4|出かけるときは傘と上着を忘れずに。"}, {"id": "L10", "th": "news", "lv": 1, "t": "天氣預報", "tj": "天気予報", "q": [["最低気温は？", "14度前後", "4度前後", "24度前後", "40度前後"], ["雨が降るかもしれないのは？", "北部と宜蘭", "中南部", "東部だけ", "全国"], ["気象局のアドバイスは？", "上着と雨具", "日焼け止め", "水分補給", "外出を控える"]], "s": "氣象局表示，明天開始東北季風南下。|qi4 xiang4 ju2 biao3 shi4 ming2 tian1 kai1 shi3 dong1 bei3 ji4 feng1 nan2 xia4|気象局によると、明日から北東の季節風が南下します。\n北部和東北部氣溫會明顯下降，最低溫度只有十四度左右。|bei3 bu4 he2 dong1 bei3 bu4 qi4 wen1 hui4 ming2 xian3 xia4 jiang4 zui4 di1 wen1 du4 zhi3 you3 shi2 si4 du4 zuo3 you4|北部と北東部では気温がはっきり下がり、最低気温は14度前後になります。\n白天北部和宜蘭地區可能有短暫陣雨。|bai2 tian1 bei3 bu4 he2 yi2 lan2 di4 qu1 ke3 neng2 you3 duan3 zan4 zhen4 yu3|日中、北部と宜蘭では一時的なにわか雨の可能性があります。\n中南部則是多雲到晴，早晚溫差大。|zhong1 nan2 bu4 ze2 shi4 duo1 yun2 dao4 qing2 zao3 wan3 wen1 cha1 da4|中南部はくもりのち晴れで、朝晩の気温差が大きくなります。\n請民眾出門記得多穿一件外套，並且帶好雨具。|qing3 min2 zhong4 chu1 men2 ji4 de2* duo1 chuan1 yi1 jian4 wai4 tao4 bing4 qie3 dai4 hao3 yu3 ju4|お出かけの際は上着を一枚多く着て、雨具も持っていきましょう。"}, {"id": "L11", "th": "culture", "lv": 0, "t": "過年", "tj": "お正月（春節）", "q": [["台湾でいちばん大切な祝日は？", "春節", "中秋節", "端午節", "元宵節"], ["大みそかの夜にすることは？", "家族で食事をする", "花火を見る", "お寺に泊まる", "旅行に行く"], ["紅包をもらうのは？", "子ども", "大人", "先生", "お店の人"]], "s": "春節是臺灣最重要的節日。|chun1 jie2 shi4 tai2 wan1 zui4 zhong4 yao4 de5 jie2 ri4|春節は台湾でいちばん大切な祝日です。\n除夕晚上，家人一起吃年夜飯。|chu2 xi4 wan3 shang4 jia1 ren2 yi1 qi3 chi1 nian2 ye4 fan4|大みそかの夜、家族で年越しの食事をします。\n大人會給小孩紅包。|da4 ren2 hui4 gei3 xiao3 hai2 hong2 bao1|大人は子どもに紅包（お年玉）をあげます。\n紅包裡面有錢，小孩都很開心。|hong2 bao1 li3 mian4 you3 qian2 xiao3 hai2 dou1 hen3 kai1 xin1|紅包の中にはお金が入っていて、子どもたちは大喜びです。\n過年的時候，大家說「新年快樂」。|guo4 nian2 de5 shi2 hou4* da4 jia1 shuo1 xin1 nian2 kuai4 le4|お正月には、みんな「新年快樂（あけましておめでとう）」と言います。"}, {"id": "L12", "th": "culture", "lv": 1, "t": "中秋烤肉", "tj": "中秋節のバーベキュー", "q": [["中秋節に食べるものとして出てきたのは？", "月餅と柚子", "粽子と月餅", "湯圓と柚子", "年糕と月餅"], ["バーベキューをする場所は？", "家の前や公園", "海辺", "山の上", "レストラン"], ["バーベキューをしない人は代わりに？", "家で鍋を食べる", "夜市に行く", "早く寝る", "月餅だけ食べる"]], "s": "在臺灣，中秋節除了吃月餅和柚子以外，很多人還會烤肉。|zai4 tai2 wan1 zhong1 qiu1 jie2 chu2 le5 chi1 yue4 bing3 he2 you4 zi3* yi3 wai4 hen3 duo1 ren2 hai2 hui4 kao3 rou4|台湾では中秋節に、月餅や柚子（文旦）を食べるほか、多くの人がバーベキューをします。\n這個習慣大約是從一九八零年代開始流行的。|zhe4 ge4* xi2 guan4 da4 yue1 shi4 cong2 yi1 jiu3 ba1 ling2 nian2 dai4 kai1 shi3 liu2 xing2 de5|この習慣は、だいたい1980年代から広まりました。\n中秋節晚上，很多家庭會在家門口或公園裡一邊烤肉，一邊賞月。|zhong1 qiu1 jie2 wan3 shang4 hen3 duo1 jia1 ting2 hui4 zai4 jia1 men2 kou3 huo4 gong1 yuan2 li3 yi1 bian1 kao3 rou4 yi1 bian1 shang3 yue4|中秋節の夜、多くの家庭が家の前や公園でバーベキューをしながら月を眺めます。\n常見的烤肉食物有香腸、玉米、青椒和吐司。|chang2 jian4 de5 kao3 rou4 shi2 wu4 you3 xiang1 chang2 yu4 mi3 qing1 jiao1 he2 tu3 si1|よく焼くものは、ソーセージ、とうもろこし、ピーマン、食パンなどです。\n不過也有人覺得烤肉太油，對身體不好，所以選擇在家吃火鍋。|bu4 guo4 ye3 you3 ren2 jue2 de2* kao3 rou4 tai4 you2 dui4 shen1 ti3 bu4 hao3 suo3 yi3 xuan3 ze2 zai4 jia1 chi1 huo3 guo1|ただ、バーベキューは油っこくて体によくないと考え、家で鍋を食べる人もいます。"}, {"id": "L13", "th": "news", "lv": 2, "t": "便利商店", "tj": "台湾のコンビニ", "q": [["コンビニでできることとして出てきたのは？", "高鐵の切符を買う", "銀行口座を作る", "パスポートを申請する", "携帯を修理する"], ["学生がイートインでよくすることは？", "勉強やおしゃべり", "昼寝", "アルバイト", "ゲーム"], ["心配されていることは？", "昔ながらの小さな店が生き残りにくくなる", "値段が上がる", "店員が足りない", "ごみが増える"]], "s": "臺灣的便利商店密度非常高，在臺北市區，走路幾分鐘就能看到一家。|tai2 wan1 de5 bian4 li4 shang1 dian4 mi4 du4 fei1 chang2 gao1 zai4 tai2 bei3 shi4 qu1 zou3 lu4 ji3 fen1 zhong1 jiu4 neng2 kan4 dao4 yi1 jia1|台湾のコンビニは密度がとても高く、台北の市街地なら数分歩けば1軒見つかります。\n除了買東西以外，還可以繳水電費、寄包裹，甚至買高鐵票。|chu2 le5 mai3 dong1 xi1* yi3 wai4 hai2 ke3 yi3 jiao3 shui3 dian4 fei4 ji4 bao1 guo3 shen4 zhi4 mai3 gao1 tie3 piao4|買い物のほかに、光熱費の支払いや荷物の発送、さらには高鐵の切符も買えます。\n很多上班族早餐、午餐都在便利商店解決。|hen3 duo1 shang4 ban1 zu2 zao3 can1 wu3 can1 dou1 zai4 bian4 li4 shang1 dian4 jie3 jue2|多くの会社員は、朝食も昼食もコンビニで済ませます。\n有些店還有座位區，學生常常在那裡讀書或聊天。|you3 xie1 dian4 hai2 you3 zuo4 wei4 qu1 xue2 sheng1 chang2 chang2 zai4 na4 li3 du2 shu1 huo4 liao2 tian1|イートインスペースがある店もあり、学生がよく勉強したりおしゃべりしたりしています。\n不過，也有人擔心便利商店太多，會讓傳統小店越來越難生存。|bu4 guo4 ye3 you3 ren2 dan1 xin1 bian4 li4 shang1 dian4 tai4 duo1 hui4 rang4 chuan2 tong3 xiao3 dian4 yue4 lai2 yue4 nan2 sheng1 cun2|ただ、コンビニが多すぎると、昔ながらの小さな店がますます生き残りにくくなると心配する人もいます。"}, {"id": "L14", "th": "culture", "lv": 2, "t": "垃圾車", "tj": "ごみ収集車", "q": [["ごみの捨て方は？", "収集車が来たときに自分で持って行く", "夜のうちに道ばたに置く", "朝、家の前に出しておく", "コンビニに持って行く"], ["ごみ収集車の特徴は？", "音楽を流す", "昼に来る", "鐘を鳴らす", "毎朝来る"], ["分別するものとして出てきたのは？", "ペットボトル", "生ごみ", "古着", "電池"]], "s": "在臺灣，垃圾不能隨便放在路邊，要等垃圾車來的時候自己拿出去丟。|zai4 tai2 wan1 le4 se4 bu4 neng2 sui2 bian4 fang4 zai4 lu4 bian1 yao4 deng3 le4 se4 che1 lai2 de5 shi2 hou4* zi4 ji3 na2 chu1 qu4 diu1|台湾では、ごみを道ばたに勝手に置いてはいけません。ごみ収集車が来たときに、自分で持って行って捨てます。\n垃圾車通常在晚上出現，而且會播放音樂。|le4 se4 che1 tong1 chang2 zai4 wan3 shang4 chu1 xian4 er2 qie3 hui4 bo1 fang4 yin1 yue4|ごみ収集車はたいてい夜に来て、音楽を流します。\n最常聽到的是貝多芬的〈給愛麗絲〉和〈少女的祈禱〉。|zui4 chang2 ting1 dao4 de5 shi4 bei4 duo1 fen1 de5 gei3 ai4 li4 si1 he2 shao4 nv3 de5 qi2 dao3|いちばんよく聞くのは、ベートーヴェンの「エリーゼのために」と、「乙女の祈り」です。\n聽到音樂，大家就會從家裡跑出來，在路口排隊等車。|ting1 dao4 yin1 yue4 da4 jia1 jiu4 hui4 cong2 jia1 li3 pao3 chu1 lai2 zai4 lu4 kou3 pai2 dui4 deng3 che1|音楽が聞こえると、みんな家から出てきて、交差点に並んで車を待ちます。\n可以回收的東西要另外分類，例如紙類、寶特瓶和鐵鋁罐。|ke3 yi3 hui2 shou1 de5 dong1 xi1* yao4 ling4 wai4 fen1 lei4 li4 ru2 zhi3 lei4 bao3 te4 ping2 he2 tie3 lv3 guan4|リサイクルできるものは、紙類、ペットボトル、スチール缶・アルミ缶などに分別しなければなりません。\n雖然有點麻煩，但是這個制度讓城市的街道變得很乾淨。|sui1 ran2 you3 dian3 ma2 fan2* dan4 shi4 zhe4 ge4* zhi4 du4 rang4 cheng2 shi4 de5 jie1 dao4 bian4 de5 hen3 gan1 jing4|少し面倒ですが、この制度のおかげで街の通りはとてもきれいです。"}, {"id": "L15", "th": "life", "lv": 2, "t": "臺灣的機車", "tj": "台湾のバイク事情", "q": [["台湾のバイクの数は？", "平均2人に1台", "平均10人に1台", "1人に3台", "平均5人に1台"], ["大きな道路で左折するときは？", "二段階左折をする", "そのまま曲がる", "バイクを押して歩く", "左折できない"], ["ヘルメットをかぶらないと？", "罰金を取られる", "免許を取り消される", "注意されるだけ", "何もない"]], "s": "臺灣的機車數量非常多，平均每兩個人就有一輛。|tai2 wan1 de5 ji1 che1 shu4 liang4 fei1 chang2 duo1 ping2 jun1 mei3 liang3 ge4* ren2 jiu4 you3 yi1 liang4|台湾はバイクの数がとても多く、平均して2人に1台あります。\n早上上班時間，路口常常擠滿了等紅燈的機車。|zao3 shang4 shang4 ban1 shi2 jian1 lu4 kou3 chang2 chang2 ji3 man3 le5 deng3 hong2 deng1 de5 ji1 che1|朝の通勤時間には、交差点が信号待ちのバイクでいっぱいになることがよくあります。\n在大馬路上左轉的時候，機車不能直接轉，要先「兩段式左轉」。|zai4 da4 ma3 lu4 shang4 zuo3 zhuan3 de5 shi2 hou4* ji1 che1 bu4 neng2 zhi2 jie1 zhuan3 yao4 xian1 liang3 duan4 shi4 zuo3 zhuan3|大きな道路で左折するとき、バイクはそのまま曲がれず、まず「二段階左折」をしなければなりません。\n騎機車一定要戴安全帽，否則會被罰錢。|qi2 ji1 che1 yi1 ding4 yao4 dai4 an1 quan2 mao4 fou3 ze2 hui4 bei4 fa2 qian2|バイクに乗るときは必ずヘルメットをかぶらなければならず、かぶらないと罰金を取られます。\n雖然機車又方便又便宜，但是空氣污染和交通安全一直是很大的問題。|sui1 ran2 ji1 che1 you4 fang1 bian4 you4 pian2 yi2* dan4 shi4 kong1 qi4 wu1 ran3 he2 jiao1 tong1 an1 quan2 yi1 zhi2 shi4 hen3 da4 de5 wen4 ti2|バイクは便利で安いけれど、大気汚染と交通安全はずっと大きな問題です。\n現在政府也鼓勵大家換電動機車，或是多搭大眾運輸。|xian4 zai4 zheng4 fu3 ye3 gu3 li4 da4 jia1 huan4 dian4 dong4 ji1 che1 huo4 shi4 duo1 da1 da4 zhong4 yun4 shu1|今は政府も、電動バイクへの乗り換えや、公共交通機関をもっと使うことを勧めています。"}];
+const LTH={life:'日常生活',food:'食べ物・夜市',travel:'旅行・交通',work:'学校・仕事',news:'天気・ニュース',culture:'台湾の文化'},LLV=['初級','中級','上級'],LCOL=['var(--t3)','var(--t2)','var(--t1)'];
+let LIS=null,LQ=null;
+const lisAll=()=>LIS||(LIS=LISRAW.map(p=>({...p,w:p.s.split('\n').map(r=>parse(r,1))})));
+const lisF=()=>{G();return ST.lisF=Object.assign({th:'all',lv:'all'},ST.lisF||{})};
+const lisR=()=>{G();return ST.lisR=ST.lisR||{}};
+function lis(){const f=lisF(),R=lisR(),L=lisAll().filter(p=>(f.th=='all'||p.th==f.th)&&(f.lv=='all'||p.lv==+f.lv));
+ const ch=(k,v,t)=>`<button class="mch ${String(f[k])==String(v)?'on':''}" data-a="lisf" data-f="${k}" data-v="${v}" aria-pressed="${String(f[k])==String(v)}">${t}</button>`;
+ return top('聽力','toc')+`<button class="mylink" data-a="nav" data-v="mine"><span class="mtn">♪</span><span>マイ教材<small>手持ちの教材の音声と本文（この端末だけに保存）</small></span></button><div class="card mset" style="margin-top:0"><h4>テーマ</h4><div class="mrow sc">${ch('th','all','ぜんぶ')}${Object.entries(LTH).map(([k,t])=>ch('th',k,t)).join('')}</div>
+<h4>難易度</h4><div class="mrow">${ch('lv','all','ぜんぶ')}${LLV.map((t,i)=>ch('lv',i,t)).join('')}</div></div>
+<div class="lisl">${L.length?L.map(p=>{const r=R[p.id];return`<button class="lisc" data-a="lisopen" data-id="${p.id}"><span class="lt" lang="zh-Hant-TW">${esc(p.t)}</span><span class="lj">${esc(p.tj)}</span><span class="lm"><em style="background:${LCOL[p.lv]}">${LLV[p.lv]}</em><em class="th">${LTH[p.th]}</em><em class="th">${p.w.length}文</em>${r?`<b class="lr ${r.best==p.q.length?'full':''}">${r.best==p.q.length?'★ ':''}${r.best}/${p.q.length}</b>`:''}</span></button>`}).join(''):'<p class="dn" style="text-align:center">この組み合わせの長文はまだありません。</p>'}</div>`}
+function lisOpen(id){const p=lisAll().find(x=>x.id==id);if(!p)return;LQ={p,ans:p.q.map(()=>-1),ord:p.q.map(()=>shuf([0,1,2,3])),txt:false,done:false};S.set={k:'lis_'+id,t:p.t,w:p.w,par:'lis'};go('lisplay')}
+function lisplay(){if(!LQ)return lis();const p=LQ.p,n=p.q.length,ok=LQ.ans.filter((a,i)=>a==0).length,all=LQ.ans.every(a=>a>=0);
+ return top(p.t,'lis')+`<div class="lishd"><span lang="zh-Hant-TW" class="lt">${esc(p.t)}</span><span class="lj">${esc(p.tj)}</span><span class="lm"><em style="background:${LCOL[p.lv]}">${LLV[p.lv]}</em><em class="th">${LTH[p.th]}</em></span></div>
+<div class="plays" style="margin:4px 16px 12px"><button class="pb" id="plall" data-a="playall">${ic.spk} 全部再生</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button></div>
+<p class="sec">質問に答えよう${all?`<span class="lsc">${ok}/${n} 正解</span>`:''}</p>
+${p.q.map((q,i)=>{const a=LQ.ans[i];return`<div class="card lq"><div class="lqq">Q${i+1}. ${esc(q[0])}</div><div class="lqo">${LQ.ord[i].map(o=>{const st=a<0?'':o==0?'ok':o==a?'ng':'dim';return`<button class="mc lo ${st}" data-a="lisans" data-q="${i}" data-o="${o}" ${a<0?'':'tabindex="-1"'}>${esc(q[o+1])}</button>`}).join('')}</div></div>`}).join('')}
+${LQ.txt||all?`<p class="sec">本文</p><div class="list">${p.w.map((w,i)=>`<button class="li sent" data-a="sayw" data-i="${i}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div><small>${esc(w.j)}</small></span></button>`).join('')}</div><div class="row">${pyBtn()}</div>`
+:`<div class="card lhide"><p>本文は、質問に全部答えると表示されます。</p><button class="btn" data-a="listxt">先に本文を見る</button></div>`}`}
+function lisAns(i,o){if(!LQ||LQ.ans[i]>=0)return;LQ.ans[i]=o;sfx(o==0?'hit':'hurt');
+ if(LQ.ans.every(a=>a>=0)&&!LQ.done){LQ.done=true;const ok=LQ.ans.filter(a=>a==0).length,R=lisR(),r=R[LQ.p.id]||{best:0,n:0};r.n++;r.best=Math.max(r.best,ok);R[LQ.p.id]=r;save();award(ok*10);if(ok==LQ.p.q.length)confetti()}
+ const y=scrollY;render();scrollTo(0,y)}
+/* --- マイ教材（端末内だけに保存する音声＋本文） --- */
+const MDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((res,rej)=>{const r=indexedDB.open('huayu-mine',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('tracks',{keyPath:'id'});d.createObjectStore('meta')};r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error)})},
+ tx(st,mode,fn){return this.open().then(d=>new Promise((res,rej)=>{const t=d.transaction(st,mode),s=t.objectStore(st);const out=fn(s);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error)}))},
+ all(){return this.tx('tracks','readonly',s=>s.getAll())},put(o){return this.tx('tracks','readwrite',s=>s.put(o))},clear(){return Promise.all([this.tx('tracks','readwrite',s=>s.clear()),this.tx('meta','readwrite',s=>s.clear())])},
+ getMeta(k){return this.tx('meta','readonly',s=>s.get(k))},setMeta(k,v){return this.tx('meta','readwrite',s=>s.put(v,k))}};
+let MY={tr:null,pack:null,busy:'',i:0,a:null,url:'',A:null,B:null,loop:false,rate:1,cur:-1};
+const myNum=n=>{const m=String(n).match(/(\d{2,3})(?!.*\d{2,3})/)||String(n).match(/(\d+)/);return m?m[1].padStart(3,'0'):n};
+async function myLoad(){try{const[t,p]=await Promise.all([MDB.all(),MDB.getMeta('pack')]);MY.tr=t.sort((a,b)=>a.id<b.id?-1:1);MY.pack=p||null}catch(e){MY.tr=[];MY.err='この端末では保存機能が使えません'}if(S.v=='mine'||S.v=='mtrack')render()}
+async function unzipFile(f){const buf=await f.arrayBuffer(),dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(dv.getUint32(i,true)==0x06054b50){e=i;break}}if(e<0)throw new Error('ZIPを読めませんでした');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[];
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!=0x02014b50)break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(!/\.(mp3|m4a|aac|wav)$/i.test(name)||/__MACOSX|\/\./.test(name))continue;const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),st=lo+30+ln+lx,raw=new Blob([u8.subarray(st,st+csz)]);
+  let blob;if(meth==0)blob=raw;else if(meth==8){if(!window.DecompressionStream)throw new Error('この端末ではZIPを展開できません。MP3を直接選んでください');blob=await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}else continue;
+  out.push({name:name.split('/').pop(),blob:new Blob([blob],{type:'audio/mpeg'})});MY.busy=`展開中… ${out.length}`;const b=document.getElementById('mybusy');if(b)b.textContent=MY.busy}
+ return out}
+async function myImport(files){MY.busy='読み込み中…';render();let n=0;try{for(const f of files){if(/\.json$/i.test(f.name)){const pk=JSON.parse(await f.text());if(!pk||!pk.tracks)throw new Error('本文データの形式が違います');await MDB.setMeta('pack',pk);n++;continue}
+  const list=/\.zip$/i.test(f.name)?await unzipFile(f):[{name:f.name,blob:f}];for(const x of list){await MDB.put({id:myNum(x.name),name:x.name,blob:x.blob,size:x.blob.size});n++}}
+  toast(n?`${n}件 取り込みました`:'取り込めるファイルがありませんでした',n?'var(--t3)':'var(--t1)')}catch(e){toast(e.message||'読み込みに失敗しました','var(--t1)')}MY.busy='';await myLoad();render()}
+const myT=i=>{const t=MY.tr[i],pk=MY.pack&&MY.pack.tracks&&MY.pack.tracks[t.id];return{t,pk,title:pk&&pk.title||('Track '+(+t.id||t.id))}};
+const fmt=s=>isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'0:00';
+let MYW={};
+const myWords=pk=>{const k=pk&&pk.title;if(!pk||!pk.s)return[];if(MYW[k])return MYW[k];return MYW[k]=pk.s.map(r=>{const x=r.split('|'),w=parse(x.slice(0,3).join('|'),1);w.st=x[3]!==undefined&&x[3]!==''?+x[3]:null;w.en=x[4]!==undefined&&x[4]!==''?+x[4]:null;return w})};
+function mine(){if(!MY.tr){myLoad();return top('マイ教材','lis')+'<p class="dn" style="text-align:center">読み込み中…</p>'}
+ const pk=MY.pack,inp=`<label class="btn go myimp" style="background:var(--t4)"><input type="file" id="myfile" accept=".zip,.mp3,.m4a,audio/*,application/zip,.json,application/json" multiple hidden>${MY.tr.length?'音声・本文データを追加':'ZIP／MP3を選ぶ'}</label>`;
+ return top('マイ教材','lis')+`<div class="card mynote"><b>この端末の中だけに保存されます</b><p>お手持ちの教材の音声（ZIPのままでもMP3でも可）と、本文データ（.json）を読み込めます。どこにもアップロードされません。</p>${MY.busy?`<p id="mybusy" class="dn">${MY.busy}</p>`:inp}${MY.err?`<p class="dn">${MY.err}</p>`:''}</div>
+${pk?`<p class="sec">${esc(pk.title||'教材')}${pk.sub?`<small style="margin-left:6px">${esc(pk.sub)}</small>`:''}</p>`:MY.tr.length?'<p class="sec">トラック</p>':''}
+<div class="lisl">${MY.tr.map((t,i)=>{const x=myT(i),r=(ST.myDone||{})[t.id];return`<button class="lisc myt" data-a="myopen" data-i="${i}"><span class="mtn">${+t.id||t.id}</span><span class="lt2" lang="zh-Hant-TW">${esc(x.title)}</span>${x.pk&&x.pk.ja?`<span class="lj">${esc(x.pk.ja)}</span>`:''}${r?'<b class="lr full">✓</b>':''}</button>`}).join('')}</div>
+${MY.tr.length?`<div class="row"><button class="btn" data-a="myclear">この端末の教材を全部消す</button></div>`:''}`}
+function myAudio(){if(!MY.a){const a=MY.a=new Audio();a.preload='auto';a.addEventListener('timeupdate',myTick);a.addEventListener('play',()=>{bgmDuck(true);myUi()});a.addEventListener('pause',()=>{bgmDuck(false);myUi()});a.addEventListener('loadedmetadata',myUi);a.addEventListener('ended',()=>{G();(ST.myDone=ST.myDone||{})[MY.tr[MY.i].id]=1;save();if(MY.loop){a.currentTime=0;a.play()}else myUi()})}return MY.a}
+function myPlayIdx(i,auto){const a=myAudio();MY.i=i;MY.A=MY.B=null;MY.cur=-1;if(MY.url)URL.revokeObjectURL(MY.url);MY.url=URL.createObjectURL(MY.tr[i].blob);a.src=MY.url;a.playbackRate=MY.rate;if(auto)a.play().catch(()=>{})}
+function myTick(){const a=MY.a;if(!a)return;if(MY.A!=null&&MY.B!=null&&a.currentTime>=MY.B){a.currentTime=MY.A}
+ const el=document.getElementById('mypos');if(el){el.value=a.currentTime;const t=document.getElementById('mytime');if(t)t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)}
+ const ws=myWords(myT(MY.i).pk);if(ws.length&&ws[0].st!=null){let c=-1;for(let k=0;k<ws.length;k++){if(ws[k].st!=null&&a.currentTime+.05>=ws[k].st)c=k}if(c!=MY.cur){MY.cur=c;document.querySelectorAll('.li.now').forEach(e=>e.classList.remove('now'));const e=document.querySelector(`.li[data-a="myseek"][data-i="${c}"]`);if(e){e.classList.add('now');if(!a.paused)try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}}}}
+function myUi(){const a=MY.a,b=document.getElementById('myplay');if(b&&a)b.innerHTML=a.paused?'▶':'❚❚';const r=document.getElementById('mypos');if(r&&a&&isFinite(a.duration))r.max=a.duration;myTick()}
+function mtrack(){if(!MY.tr||!MY.tr[MY.i])return mine();const x=myT(MY.i),ws=myWords(x.pk),a=myAudio(),ab=MY.A!=null&&MY.B!=null?`A-B ${fmt(MY.A)}〜${fmt(MY.B)}`:MY.A!=null?`A ${fmt(MY.A)}〜`:'A-B';
+ return top(x.title,'mine')+`${x.pk&&x.pk.ja?`<p class="lj" style="text-align:center;margin:-4px 16px 8px">${esc(x.pk.ja)}</p>`:''}<div class="card myp">
+<input type="range" id="mypos" min="0" max="${isFinite(a.duration)?a.duration:0}" step="0.1" value="${a.currentTime||0}" aria-label="再生位置"><div id="mytime" class="mytime">${fmt(a.currentTime)} / ${fmt(a.duration)}</div>
+<div class="myc"><button class="ib" data-a="myprev" aria-label="前のトラック">⏮</button><button class="ib" data-a="myskip" data-s="-5" aria-label="5秒戻る">−5</button><button class="ib big" id="myplay" data-a="mytoggle" aria-label="再生・一時停止">${a.paused?'▶':'❚❚'}</button><button class="ib" data-a="myskip" data-s="5" aria-label="5秒進む">+5</button><button class="ib" data-a="mynext" aria-label="次のトラック">⏭</button></div>
+<div class="mrow" style="justify-content:center;margin-top:10px">${[.6,.75,.9,1,1.2].map(r=>`<button class="mch ${MY.rate==r?'on':''}" data-a="myrate" data-r="${r}">${r}×</button>`).join('')}</div>
+<div class="mrow" style="justify-content:center;margin-top:8px"><button class="mch ${MY.loop?'on':''}" data-a="myloop">🔁 くり返し</button><button class="mch ${MY.A!=null?'on':''}" data-a="myab">${ab}</button></div></div>
+${ws.length?`<p class="sec">本文${ws[0].st!=null?'<small style="margin-left:6px">文をタップするとそこから再生</small>':''}</p><div class="list">${ws.map((w,i)=>`<button class="li sent ${i==MY.cur?'now':''}" data-a="myseek" data-i="${i}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div>${w.j?`<small>${esc(w.j)}</small>`:''}</span></button>`).join('')}</div><div class="row">${pyBtn()}</div>`:'<p class="dn" style="text-align:center;margin:12px 16px">本文データを読み込むと、ここに本文が表示されます。</p>'}`}
+function myInit(){const f=document.getElementById('myfile');if(f)f.onchange=()=>{if(f.files.length)myImport([...f.files])};const r=document.getElementById('mypos');if(r)r.oninput=()=>{if(MY.a)MY.a.currentTime=+r.value};if(S.v=='mtrack')myUi()}
+function render(){app.innerHTML=({mine,mtrack,lis,lisplay,monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();if(S.v=='mine'||S.v=='mtrack')myInit();else if(MY.a&&!MY.a.paused)MY.a.pause();}
 function go(v,o={}){if(SEQ.on){listPlaying=false;stopSeq();bgmDuck(false)}S={...S,...o,v};render();window.scrollTo(0,0)}
 function startQuiz(k){const set=k=='srch'?S.srSet:k=='weak'||k=='weakall'?weakSet(k=='weakall'):k=='today'?todaySet():k=='ta'?taSet():findSet(k);if(!set.w.length){go(k.startsWith('weak')?'weak':S.v);return}if(S.set!==set)S.lf=set.levels?0:-1;const w=curList(set).slice().sort(()=>Math.random()-.5).slice(0,set.ta?200:10);go('quiz',{set,q:w,i:0,p:[],sc:0,miss:[],combo:0});if(set.ta)taStart();setTimeout(()=>sayW(S.q[0]),250)}
 function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:var(--t${i%4+1});animation-delay:${Math.random()*.3}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),1600)}
@@ -4011,13 +4277,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  const a=b.dataset.a,d=b.dataset;
  if(a=='nav'){if(d.v.startsWith('cat:'))go('cat',{cat:CAT.find(c=>c.k==d.v.slice(4))});else go(d.v)}else if(a=='cat')go('cat',{cat:CAT.find(c=>c.k==d.c)});else if(a=='open'){const z=findSet(d.k);go('learn',{set:z,lf:z.levels?0:-1})}else if(a=='lf'){S.lf=+d.i;render()}else if(a=='quiz')startQuiz(d.k);
  else if(a=='say1')speak(d.h,[+d.t]);else if(a=='hum')hum([+d.t]);else if(a=='humab')hum(S.set.ab);
- else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'||d.f=='ty'?d.v:+d.v;save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msayc'){if(MG&&MG.ph!='ask')sayW(MG.qs[MG.i].ch[+d.i])}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
+ else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'?d.v:+d.v;save();render()}else if(a=='mty'){const c=mcfg(),i=c.tys.indexOf(d.v);if(i>=0){if(c.tys.length>1)c.tys.splice(i,1);else toast('1つは選んでください','var(--t1)')}else c.tys.push(d.v);save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msayc'){if(MG&&MG.ph!='ask')sayW(MG.qs[MG.i].ch[+d.i])}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='myopen'){myPlayIdx(+d.i,false);go('mtrack')}else if(a=='mytoggle'){const x=myAudio();if(x.paused)x.play().catch(()=>{});else x.pause()}else if(a=='myskip'){const x=myAudio();x.currentTime=Math.max(0,x.currentTime+ +d.s)}else if(a=='myprev'||a=='mynext'){const j=MY.i+(a=='mynext'?1:-1);if(j>=0&&j<MY.tr.length){myPlayIdx(j,true);render();scrollTo(0,0)}}else if(a=='myrate'){MY.rate=+d.r;myAudio().playbackRate=MY.rate;render()}else if(a=='myloop'){MY.loop=!MY.loop;render()}else if(a=='myab'){const x=myAudio();if(MY.A==null)MY.A=x.currentTime;else if(MY.B==null){if(x.currentTime>MY.A+.3)MY.B=x.currentTime}else MY.A=MY.B=null;render()}else if(a=='myseek'){const w=myWords(myT(MY.i).pk)[+d.i];if(w&&w.st!=null){const x=myAudio();x.currentTime=w.st;x.play().catch(()=>{})}else if(w)sayW(w)}else if(a=='myclear'){if(!MY.clr){MY.clr=1;e.target.closest('button').textContent='本当に消しますか？もう一度押すと消えます';setTimeout(()=>MY.clr=0,4000)}else{MY.clr=0;if(MY.a)MY.a.pause();MDB.clear().then(()=>{MY.tr=null;MYW={};toast('消しました','var(--t3)');render()})}}else if(a=='lisf'){const f=lisF();f[d.f]=d.v;save();render()}else if(a=='lisopen')lisOpen(d.id);else if(a=='lisans')lisAns(+d.q,+d.o);else if(a=='listxt'){if(LQ){LQ.txt=true;const y=scrollY;render();scrollTo(0,y)}}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
  else if(a=='play')sayW(S.q[S.i]);else if(a=='humq')hum(S.q[S.i].sy.map(s=>s.t));
  else if(a=='slow'){ST.slow=!ST.slow;save();render()}
  else if(a=='pick')pick(+d.t);else if(a=='undo'){S.p.pop();render()}else if(a=='next')next();
  else if(a=='set'){sheet=true;lv();render()}else if(a=='stest'){speak('你好',[3,3])}else if(a=='plall'){playList(curList(S.set))}else if(a=='bgm'){ST.bgm=!ST.bgm;save();if(ST.bgm)bgmStart();else bgmStop();render()}else if(a=='bgmv'){ST.bgmV=+d.v;save();if(ST.bgm)bgmStart();render()}else if(a=='lpy'){ST.lpy=!lpy();save();const y=scrollY;render();scrollTo(0,y)}else if(a=='pet'){G().pet=d.p;save();render()}else if(a=='bk'){const c=bkCode(),t=document.getElementById('rs');if(t)t.value=c;try{navigator.clipboard.writeText(c).then(()=>toast('バックアップをコピーしました'),()=>toast('下の欄のコードを長押ししてコピーしてください','var(--t2)'))}catch(e){toast('下の欄のコードを長押ししてコピーしてください','var(--t2)')}}else if(a=='rs'){const t=document.getElementById('rs');if(t&&t.value.trim()&&restore(t.value)){toast('記録を復元しました');sheet=false;render()}else toast('コードが正しくありません','var(--t1)')}else if(a=='close'){sheet=false;render()}
  else if(a=='tog'){ST[d.k]=!ST[d.k];save();render()}
- else if(a=='playall'){if(ss)speakAll(S.set.w.map(w=>w.h));else hum(S.set.w.flatMap(w=>w.sy.map(s=>s.t)))}
+ else if(a=='playall'){if(ss)playList(S.set.w);else hum(S.set.w.flatMap(w=>w.sy.map(s=>s.t)))}
  else if(a=='zstart')zstart(d.k);else if(a=='zwstart')zwStart(d.k);else if(a=='zwjudge')zwJudge();else if(a=='zwclear'){clearTimeout(zwT);S.zw.strokes=[];S.zw.res=null;render()}else if(a=='zwguide'){S.zw.guide=!S.zw.guide;render()}else if(a=='zwmove')zwMove(+d.d);else if(a=='zwsay'){const z=S.zw.list[S.zw.i];speak(z.h,[z.t])}else if(a=='zplay')zplay();else if(a=='znext')znext();
  else if(a=='zsay'){const z=ZS.find(x=>x.s==d.s);speak(z.h,[z.t])}
  else if(a=='zopt'){const q=S.zq,it=q.items[q.i];if(q.done)return;q.sel=+d.j;const o=it.opts[+d.j];zfinish(it.z?o===it.z:q.k=='zy2hz'?o===it.w:o==zw(it.w));render()}
