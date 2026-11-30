@@ -3650,7 +3650,7 @@ function playList(ws){if(listPlaying){listPlaying=false;stopSeq();bgmDuck(false)
  if(!ss){toast('この画面では読み上げが使えません','var(--t1)');return}
  listPlaying=true;bgmDuck(true);updPlayBtn();playSeq(ws.map(w=>w.h),i=>markNow(S.set.w.indexOf(ws[i])),()=>{listPlaying=false;bgmDuck(false);markNow(-1);updPlayBtn()})}
 function markNow(i){document.querySelectorAll('.li.now,.bub.now').forEach(e=>e.classList.remove('now'));if(i<0)return;const e=document.querySelector(`.li[data-a="sayw"][data-i="${i}"],.li[data-a="sayr"][data-i="${i}"],.bub[data-a="sayw"][data-i="${i}"]`);if(e){e.classList.add('now');try{e.scrollIntoView({block:e.classList.contains('bub')?'center':'nearest',behavior:'smooth'})}catch(x){}}}
-function updPlayBtn(){const b=document.getElementById('plall');if(b)b.innerHTML=listPlaying?'■ 停止':`${ic.spk} 全部再生`}
+function updPlayBtn(){const b=document.getElementById('plall');if(b)b.innerHTML=listPlaying?'■ 停止':b.dataset.lb?`${ic.spk} ${b.dataset.lb}`:`${ic.spk} 全部再生`}
 
 /* --- 状態と描画 --- */
 const app=document.getElementById('app');
@@ -4284,6 +4284,64 @@ const BOOKRAW=[{id:'A1',ls:1,ty:'art',src:'',
  ['台','不同職業的狀況差滿多的，經常需要外出或工作時間不固定的人不會帶便當，但是內勤職務的人，還是有不少人會帶便當。特別為了便當而下廚的人比較少，當然也不是沒有啦，通常活用一下晚餐的剩菜，或是外食的時候吃不完打包回來，其實都很方便。|bu4 tong2 zhi2 ye4 de5 zhuang4 kuang4 cha1 man3 duo1 de5 jing1 chang2 xu1 yao4 wai4 chu1 huo4 gong1 zuo4 shi2 jian1 bu4 gu4 ding4 de5 ren2 bu4 hui4 dai4 bian4 dang1 dan4 shi4 nei4 qin2 zhi2 wu4 de5 ren2 hai2 shi4 you3 bu4 shao3 ren2 hui4 dai4 bian4 dang1 te4 bie2 wei4 le5 bian4 dang1 er2 xia4 chu2 de5 ren2 bi3 jiao4 shao3 dang1 ran2 ye3 bu4 shi4 mei2 you3 la5 tong1 chang2 huo2 yong4 yi1 xia4 wan3 can1 de5 sheng4 cai4 huo4 shi4 wai4 shi2 de5 shi2 hou4* chi1 bu4 wan2 da3 bao1 hui2 lai2 qi2 shi2 dou1 hen3 fang1 bian4|職種によって状況はかなり違う。外出や不規則な時間帯が多い職業の人はまず持ってこない。でも内勤の場合、お弁当持参派もけっこう多い。自炊している人ももちろんいるけど、お弁当のためだけに作る人は少ないかな。夕飯の余りを活用したり、外食したときに食べきれなかった持ち帰りを詰めたりしたら便利でしょう？',76.9,101.95],
  ['日','話說，台灣的餐廳連熱湯都可以讓人外帶吧？不讓湯漏出來的打包手法太厲害，我都看傻了。|hua4 shuo1 tai2 wan1 de5 can1 ting1 lian2 re4 tang1 dou1 ke3 yi3 rang4 ren2 wai4 dai4 ba5 bu4 rang4 tang1 lou4 chu1 lai2 de5 da3 bao1 shou3 fa3 tai4 li4 hai4 wo3 dou1 kan4 sha3 le5|そういえば、台湾のレストランでは、スープでさえもお持ち帰りさせてくれるよね。漏れないようにするのがすごく上手でびっくりした。',102.7,112.0]
  ]}];
+const BKVRAW={1:`中醫|zhong1 yi1|東洋医学；漢方医
+西醫|xi1 yi1|西洋医学；西洋医
+屬性|shu3 xing4|属性
+寒涼性|han2 liang2 xing4|（東洋医学で）体を冷やす性質
+溫熱性|wen1 re4 xing4|（東洋医学で）体を温める性質
+平性|ping2 xing4|体の温冷に影響しない性質
+忌口|ji4 kou3|（体調のため）特定の食べ物を控える
+降火|jiang4 huo3|体の熱を冷ます
+當季|dang1 ji4|旬の
+攝取|she4 qu3|摂取する
+體質|ti3 zhi2|体質
+疲倦|pi2 juan4|疲れてだるい
+水腫|shui3 zhong3|むくみ
+痘痘|dou4 dou4|にきび；吹き出物
+遵循|zun1 xun2|（原則などに）従う
+實踐|shi2 jian4|実践する
+緊急|jin3 ji2|緊急の
+見效|jian4 xiao4|効き目が現れる
+預防|yu4 fang2|予防する
+落枕|luo4 zhen3|寝違える
+症狀|zheng4 zhuang4|症状
+功效|gong1 xiao4|効能；効き目
+推拿|tui1 na2|推拿（中国式の手技療法）
+刮痧|gua1 sha1|かっさ（皮膚をこする民間療法）
+拔罐|ba2 guan4|カッピング
+中暑|zhong4 shu3|熱中症；暑気あたり
+跌打損傷|die2 da3 sun3 shang1|打ち身や捻挫などのけが
+久病成良醫|jiu3 bing4 cheng2 liang2 yi1|長く患うと自然に医術に詳しくなる`,3:`外食|wai4 shi2|外食する
+下廚|xia4 chu2|（台所で）料理をする
+都會區|du1 hui4 qu1|都市部
+價位|jia4 wei4|価格帯
+時髦|shi2 mao2|おしゃれな；流行の
+不在話下|bu4 zai4 hua4 xia4|言うまでもない
+作息|zuo4 xi2|生活のリズム
+聚會|ju4 hui4|集まり；会合
+進口|jin4 kou3|輸入する
+昂貴|ang2 gui4|高価な
+單身人士|dan1 shen1 ren2 shi4|単身者
+考量|kao3 liang2|考慮する
+費事|fei4 shi4|手間がかかる
+耗時|hao4 shi2|時間がかかる
+據點|ju4 dian3|拠点
+頻率|pin2 lv4|頻度
+忙碌|mang2 lu4|忙しい
+高漲|gao1 zhang3|高まる
+不可或缺|bu4 ke3 huo4 que1|欠かせない
+資訊|zi1 xun4|情報
+雙薪家庭|shuang1 xin1 jia1 ting2|共働きの家庭
+風氣|feng1 qi4|風潮；習慣
+雨後春筍|yu3 hou4 chun1 sun3|雨後のたけのこ
+營業|ying2 ye4|営業する
+消夜|xiao1 ye4|夜食
+內勤|nei4 qin2|内勤
+剩菜|sheng4 cai4|残り物のおかず
+打包|da3 bao1|（食べ残しなどを）持ち帰り用に包む
+外帶|wai4 dai4|持ち帰り；テイクアウト
+厲害|li4 hai4|すごい`};
+const BKV={};Object.entries(BKVRAW).forEach(([n,l])=>{const z={k:'bkv'+n,t:`第${n}課の単語`,col:'var(--t2)',par:'bkles',w:l.split('\n').map(r=>{const h=r.split('|')[0];return DICT[h]||parse(r)})};BKV[n]=z;GS.push(z)});
 let BOOK=null,BK=null;
 const bkTimed=p=>p.ty=='talk'&&!!p.tt&&p.w.every(w=>w.s!=null);
 const bkAll=()=>BOOK||(BOOK=BOOKRAW.map(p=>({...p,tw:parse(p.t,1),w:p.l.map(r=>Object.assign(parse(r[1],1),{sp:r[0],s:r[2],e:r[3],pb:r[4]}))})));
@@ -4318,6 +4376,7 @@ const BKA={
  bkall:()=>{if(!BA.paused&&BK.stop==null){BA.pause();return}const end=BA.duration&&BA.currentTime>=BA.duration-.3;bkPlay(end?0:null,null)},
  bkline:d=>{const w=BK.p.w[+d.i];if(bkURL[BK.p.id])bkPlay(w.s-.1,w.e);else sayW(w)},
  bktitle:()=>{if(bkTimed(BK.p)&&bkURL[BK.p.id])bkPlay(BK.p.tt[0],BK.p.tt[1]);else sayW(BK.p.tw)},
+ bkslow:d=>{ST.slow=d.v=='1';save();const y=scrollY;render();scrollTo(0,y)},
  bkdel:()=>{const p=BK.p;BA.pause();bkDel(p.id).then(()=>{if(bkURL[p.id]){URL.revokeObjectURL(bkURL[p.id]);delete bkURL[p.id]}BA.removeAttribute('src');BA.dataset.k='';BK.has=false;toast('音声を削除しました','var(--t3)');render()})},
  bkrate:d=>{ST.bkRate=+d.v;save();BA.playbackRate=ST.bkRate;const y=scrollY;render();scrollTo(0,y)},
  bkja:()=>{ST.bkJ=!ST.bkJ;save();const y=scrollY;render();scrollTo(0,y)},
@@ -4325,18 +4384,21 @@ const BKA={
 };
 const BKTY={art:['記事','本文を読む'],talk:['会話','CD音声つき']};
 const bkLes=()=>[...new Set(bkAll().map(p=>p.ls))].sort((a,b)=>a-b);
-function bkIndex(){const L=bkLes();return L.length?`<div class="lisl">${L.map(n=>{const ps=bkAll().filter(p=>p.ls==n);return`<button class="lisc" data-a="bkles" data-n="${n}"><span class="lt">第${n}課</span><span class="lj" lang="zh-Hant-TW">${ps.map(p=>esc(p.tw.h)).join('／')}</span><span class="lm">${['art','talk'].map(t=>ps.some(p=>p.ty==t)?`<em class="th">${BKTY[t][0]}</em>`:'').join('')}</span></button>`}).join('')}</div>`:'<p class="dn" style="text-align:center">教材はまだありません。</p>'}
+function bkIndex(){const L=bkLes();return L.length?`<div class="lisl">${L.map(n=>{const ps=bkAll().filter(p=>p.ls==n);return`<button class="lisc" data-a="bkles" data-n="${n}"><span class="lt">第${n}課</span><span class="lj" lang="zh-Hant-TW">${ps.map(p=>esc(p.tw.h)).join('／')}</span><span class="lm">${['art','talk'].map(t=>ps.some(p=>p.ty==t)?`<em class="th">${BKTY[t][0]}</em>`:'').join('')}${BKV[n]?'<em class="th">単語帳</em>':''}</span></button>`}).join('')}</div>`:'<p class="dn" style="text-align:center">教材はまだありません。</p>'}
 function bkles(){const n=S.les||1,ps=bkAll().filter(p=>p.ls==n);
- return top(`第${n}課`,'lis')+`<div class="lisl" style="margin-top:4px">${['art','talk'].map(t=>{const p=ps.find(x=>x.ty==t);return p?`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lm"><em style="background:${t=='talk'?'var(--t1)':'var(--t4)'};color:#fff">${BKTY[t][0]}</em></span><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm"><em class="th">${t=='talk'?(bkTimed(p)?`${ic.spk}${esc(p.src)}`:'合成音声'):'本文のみ'}</em><em class="th">${p.w.length}文</em></span></button>`:`<div class="lisc bkna"><span class="lm"><em class="th">${BKTY[t][0]}</em></span><span class="lj">準備中</span></div>`}).join('')}</div>`}
+ return top(`第${n}課`,'lis')+`<div class="lisl" style="margin-top:4px">${['art','talk'].map(t=>{const p=ps.find(x=>x.ty==t);return p?`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lm"><em style="background:${t=='talk'?'var(--t1)':'var(--t4)'};color:#fff">${BKTY[t][0]}</em></span><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm">${t=='talk'&&bkTimed(p)?`<em class="th">${ic.spk}${esc(p.src)}</em>`:''}<em class="th">${p.w.length}文</em></span></button>`:`<div class="lisc bkna"><span class="lm"><em class="th">${BKTY[t][0]}</em></span><span class="lj">準備中</span></div>`}).join('')}${BKV[n]?`<button class="lisc" data-a="open" data-k="bkv${n}"><span class="lm"><em style="background:var(--t2);color:#2b2140">単語帳</em></span><span class="lt">第${n}課の単語</span><span class="lj" lang="zh-Hant-TW">${BKV[n].w.slice(0,5).map(w=>esc(w.h)).join('・')} …</span><span class="lm"><em class="th">${BKV[n].w.length}語</em><span class="stars">${stars(bestS('bkv'+n))}</span></span></button>`:''}</div>`}
+const bkTTS=()=>`<div class="card bkctl"><div class="bkrow"><button class="pb" id="plall" data-a="playall" data-lb="再生">${listPlaying?'■ 停止':`${ic.spk} 再生`}</button></div>
+<div class="bkrow2"><span class="bkl">速さ</span>${[[1,'ゆっくり'],[0,'ふつう']].map(([v,l])=>`<button class="mch ${!!ST.slow==!!v?'on':''}" data-a="bkslow" data-v="${v}" aria-pressed="${!!ST.slow==!!v}">${l}</button>`).join('')}</div>
+<p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`;
 function bkplay(){if(!BK)return lis();if(BK.p.ty=='art')return bkart();const p=BK.p,ja=ST.bkJ===true,r=ST.bkRate||1,has=!!bkURL[p.id],t=has&&BA.dataset.k===p.id?BA.currentTime||0:0,d=has&&BA.dataset.k===p.id&&BA.duration||p.dur;
- const tm=bkTimed(p),ctl=!tm?`<div class="card bkctl"><div class="plays" style="margin:0"><button class="pb" id="plall" data-a="playall">${ic.spk} 合成音声で会話を聞く</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button></div><p class="bkhint">この会話はCD音声に未対応です。文をタップすると合成音声で読み上げます。</p></div>`:has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
+ const tm=bkTimed(p),ctl=!tm?bkTTS():has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
 <input type="range" id="bkpos" class="bkpos" min="0" max="${d}" step="0.1" value="${t}" aria-label="再生位置">
 <div class="bkrow2"><span class="bkl">速さ</span>${[[.6,'ゆっくり'],[.8,'少しゆっくり'],[1,'ふつう']].map(([v,l])=>`<button class="mch ${r==v?'on':''}" data-a="bkrate" data-v="${v}" aria-pressed="${r==v}">${l}</button>`).join('')}</div>
 <p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`
  :BK.has===null?`<div class="card bkctl"><p class="bkhint">音声を確認しています…</p></div>`
  :`<div class="card bkctl"><p class="bkmsg">CD音声はアプリに入っていません。お手持ちの <b>${esc(p.src)}</b> の音声ファイル（mp3など）を読み込むと、このスマホに保存されて再生できるようになります。</p>
 <label class="pb bkfile">${ic.spk} 音声ファイルを読み込む<input type="file" id="bkfile" accept="audio/*,.mp3,.m4a,.wav" hidden></label>
-<p class="bkhint">読み込むまでは、文をタップすると合成音声で読み上げます。</p></div>`;
+<p class="bkhint">読み込むまでは、文をタップすると読み上げ音声で再生します。</p></div>`;
  return top(`第${BK.p.ls}課 会話`,'bkles')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを再生"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm">${p.src?`<em class="th">${esc(p.src)}</em>`:''}<em class="th">会話 ${p.w.length}文</em></span></div>
 ${ctl}
 <div class="bkrow2 bkopt"><button class="mch ${ja?'on':''}" data-a="bkja" aria-pressed="${ja}">訳 ${ja?'表示中':'非表示'}</button><button class="mch ${lpy()?'on':''}" data-a="lpy" aria-pressed="${lpy()}">ピンイン ${lpy()?'表示中':'非表示'}</button></div>
@@ -4344,10 +4406,9 @@ ${ctl}
 ${tm&&has?`<div class="row" style="justify-content:center;margin:16px 16px 0"><button class="btn" data-a="bkdel">この端末から音声を削除</button></div>`:''}
 <div class="row" style="justify-content:center;margin:16px"><button class="btn" data-a="nav" data-v="bkles">もどる</button></div>`}
 function bkart(){const p=BK.p,ja=ST.bkJ===true;
- return top(`第${p.ls}課 記事`,'bkles')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを読み上げ"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm"><em class="th">本文のみ</em><em class="th">${p.w.length}文</em></span></div>
-<div class="plays" style="margin:4px 16px 4px"><button class="pb" id="plall" data-a="playall">${ic.spk} 合成音声で全部読む</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button></div>
+ return top(`第${p.ls}課 記事`,'bkles')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを読み上げ"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm"><em class="th">記事 ${p.w.length}文</em></span></div>
+${bkTTS()}
 <div class="bkrow2 bkopt"><button class="mch ${ja?'on':''}" data-a="bkja" aria-pressed="${ja}">訳 ${ja?'表示中':'非表示'}</button><button class="mch ${lpy()?'on':''}" data-a="lpy" aria-pressed="${lpy()}">ピンイン ${lpy()?'表示中':'非表示'}</button></div>
-<p class="bkhint" style="padding:0 16px;margin-bottom:8px">文をタップすると合成音声で読み上げます。</p>
 <div class="list bkart">${p.w.map((w,i)=>`${w.pb&&i?'<div class="bkpara"></div>':''}<button class="li sent" data-a="sayw" data-i="${i}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div>${ja?`<small>${esc(w.j)}</small>`:''}</span></button>`).join('')}</div>
 <div class="row" style="justify-content:center;margin:16px"><button class="btn" data-a="nav" data-v="bkles">もどる</button></div>`}
 app.addEventListener('input',e=>{if(e.target.id=='bkpos'&&BK){bkEnsure();BK.drag=true;BA.currentTime=+e.target.value;BK.stop=null;BK.hold=false;const m=document.getElementById('bktm');if(m)m.textContent=bkFmt(+e.target.value)+' / '+bkFmt(BA.duration||BK.p.dur)}});
