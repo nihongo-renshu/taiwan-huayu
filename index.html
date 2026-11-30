@@ -1632,7 +1632,7 @@ const EX5=`百香果|bai3 xiang1 guo3|パッションフルーツ
 以前|yi3 qian2|以前
 以後|yi3 hou4|今後・〜のあと
 最近|zui4 jin4|最近
-傍晚|bang4 wan3|夕方
+傍晚|bang1 wan3|夕方
 凌晨|ling2 chen2|深夜・明け方
 平日|ping2 ri4|平日
 假日|jia4 ri4|休日
@@ -1755,7 +1755,7 @@ const EX5=`百香果|bai3 xiang1 guo3|パッションフルーツ
 斜對面|xie2 dui4 mian4|斜め向かい
 巷子|xiang4 zi3*|路地
 巷|xiang4|〜巷（住所の路地）
-弄|nong4|〜弄（巷より細い路地）
+弄|long4|〜弄（巷より細い路地）
 隔壁|ge2 bi4|隣
 樓上|lou2 shang4|上の階
 樓下|lou2 xia4|下の階
@@ -1786,7 +1786,7 @@ const EX5=`百香果|bai3 xiang1 guo3|パッションフルーツ
 放假|fang4 jia4|休みになる
 寒假|han2 jia4|冬休み
 暑假|shu3 jia4|夏休み
-成績|cheng2 ji4|成績
+成績|cheng2 ji1|成績
 畢業|bi4 ye4|卒業する
 留學|liu2 xue2|留学する
 字典|zi4 dian3|辞書
@@ -2708,7 +2708,7 @@ const EX10=`梨子|li2 zi3*|なし
 訂票|ding4 piao4|チケットを予約する
 行程|xing2 cheng2|旅程
 打卡|da3 ka3|（SNSで）チェックインする
-背包客|bei4 bao1 ke4|バックパッカー
+背包客|bei1 bao1 ke4|バックパッカー
 母親節|mu3 qin1 jie2|母の日
 父親節|fu4 qin1 jie2|父の日
 聖誕節|sheng4 dan4 jie2|クリスマス
@@ -3155,7 +3155,7 @@ const EX13=`東西|dong1 xi1*|もの
 因此|yin1 ci3|そのため
 於是|yu2 shi4|そこで
 由於|you2 yu2|〜により
-暫時|zan4 shi2|しばらく
+暫時|zhan4 shi2|しばらく
 不斷|bu4 duan4|絶えず
 不管|bu4 guan3|〜にかかわらず
 相當|xiang1 dang1|かなり
@@ -3616,7 +3616,7 @@ function hum(tones){try{ac=ac||new(window.AudioContext||window.webkitAudioContex
   o.frequency.setValueAtTime(fq(pts[0]),t0);pts.slice(1).forEach((l,j)=>o.frequency.linearRampToValueAtTime(fq(l),t0+dur*(j+1)/(pts.length-1)));
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.3,t0+.03);g.gain.setValueAtTime(.3,t0+dur-.06);g.gain.linearRampToValueAtTime(0,t0+dur);
   o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02);t0+=dur+.1})}catch(e){}}
-const TTSFIX={"分fen4": "份", "係xi4": "細", "當dang4": "蕩", "為wei4": "位", "行hang2": "航", "重chong2": "蟲", "長zhang3": "掌", "種zhong4": "眾", "中zhong4": "眾", "的di2": "敵", "處chu3": "楚", "數shu3": "暑", "更geng1": "耕", "調tiao2": "條", "調diao4": "掉", "樂le4": "勒", "覺jiao4": "叫", "差cha1": "插", "差chai1": "拆", "好hao4": "號", "空kong4": "控", "量liang2": "糧", "塞se4": "色", "還huan2": "環", "相xiang4": "向", "興xing4": "杏", "正zheng1": "征", "倒dao4": "到", "供gong4": "共", "盛cheng2": "承", "角jue2": "決", "應ying4": "映", "血xie3": "寫", "給ji3": "己", "將jiang4": "匠", "切qie4": "竊", "教jiao1": "交", "假jia4": "架", "傳zhuan4": "賺", "間jian4": "見", "背bei1": "杯", "少shao4": "紹", "降xiang2": "祥", "散san3": "傘", "載zai3": "宰", "了liao3": "瞭", "似shi4": "是", "得de2": "德", "累lei3": "壘", "便pian2": "駢", "卡qia3": "恰", "強qiang3": "搶", "乾qian2": "錢", "華hua4": "化", "薄bao2": "雹", "鮮xian3": "顯", "佛fu2": "服", "率lv4": "律", "露lou4": "漏", "炮pao2": "袍", "吐tu4": "兔", "奇ji1": "機"};
+const TTSFIX={"會kuai4": "快", "假jia3": "甲", "興xing1": "星", "擔dan4": "淡", "和huo2": "活", "答da1": "搭", "秘bi4": "必", "仔zi3": "子", "樂yue4": "月", "的di4": "地", "都du1": "督", "暫zhan4": "站", "傍bang1": "幫", "績ji1": "積", "蔔bo2": "伯", "分fen4": "份", "係xi4": "細", "當dang4": "蕩", "為wei4": "位", "行hang2": "航", "重chong2": "蟲", "長zhang3": "掌", "種zhong4": "眾", "中zhong4": "眾", "的di2": "敵", "處chu3": "楚", "數shu3": "暑", "更geng1": "耕", "調tiao2": "條", "調diao4": "掉", "樂le4": "勒", "覺jiao4": "叫", "差cha1": "插", "差chai1": "拆", "好hao4": "號", "空kong4": "控", "量liang2": "糧", "塞se4": "色", "還huan2": "環", "相xiang4": "向", "興xing4": "杏", "正zheng1": "征", "倒dao4": "到", "供gong4": "共", "盛cheng2": "承", "角jue2": "決", "應ying4": "映", "血xie3": "寫", "給ji3": "己", "將jiang4": "匠", "切qie4": "竊", "教jiao1": "交", "假jia4": "架", "傳zhuan4": "賺", "間jian4": "見", "背bei1": "杯", "少shao4": "紹", "降xiang2": "祥", "散san3": "傘", "載zai3": "宰", "了liao3": "瞭", "似shi4": "是", "得de2": "德", "累lei3": "壘", "便pian2": "駢", "卡qia3": "恰", "強qiang3": "搶", "乾qian2": "錢", "華hua4": "化", "薄bao2": "雹", "鮮xian3": "顯", "佛fu2": "服", "率lv4": "律", "露lou4": "漏", "炮pao2": "袍", "吐tu4": "兔", "奇ji1": "機"};
 const ttsText=w=>{let k=0;return Array.from(w.h).map(c=>{if(!isH(c))return c;const s=w.sy[k++];if(!s)return c;const o=s.o!=null?s.o:s.t;return TTSFIX[c+s.b.replace('ü','v')+s.t]||TTSFIX[c+s.b.replace('ü','v')+o]||c}).join('')};
 const sayW=w=>speak(ttsText(w),w.sy.map(s=>s.t));
 
@@ -4234,11 +4234,11 @@ const BOOKRAW=[{id:'A1',ls:1,ty:'art',src:'',
  t:'食物的屬性分寒熱？|shi2 wu4 de5 shu3 xing4 fen1 han2 re4|寒い食べ物、熱い食べ物って？',tt:[0,0],
  l:[
  ['','在台灣，中醫的概念深入飲食面，被廣泛運用在日常生活中。|zai4 tai2 wan1 zhong1 yi1 de5 gai4 nian4 shen1 ru4 yin3 shi2 mian4 bei4 guang3 fan4 yun4 yong4 zai4 ri4 chang2 sheng1 huo2 zhong1|台湾では東洋医学の考え方が食事に関しても浸透しており、日常生活に広く取り入れられています。',null,null,0],
- ['','所有的食材都能粗分為三種屬性：「讓身體降溫的食物（寒涼性）」、「讓身體暖和的食物（溫熱性）」、「兩者都不是的食物（平性）」，按照季節和身體狀況，選擇適合入口以及應該忌口的食物。|suo3 you3 de5 shi2 cai2 dou1 neng2 cu1 fen1 wei2 san1 zhong3 shu3 xing4 rang4 shen1 ti3 jiang4 wen1 de5 shi2 wu4 han2 liang2 xing4 rang4 shen1 ti3 nuan3 huo5 de5 shi2 wu4 wen1 re4 xing4 liang3 zhe3 dou1 bu4 shi4 de5 shi2 wu4 ping2 xing4 an4 zhao4 ji4 jie2 he2 shen1 ti3 zhuang4 kuang4 xuan3 ze2 shi4 he2 ru4 kou3 yi3 ji2 ying1 gai1 ji4 kou3 de5 shi2 wu4|すべての食材は、大きく分けて「体を冷やす食べ物（寒涼性）」、「体を温める食べ物（温熱性）」、「どちらでもない食べ物（平性）」の三つに分類され、季節や体調によって食べるべき物、食べない方がいい物を選ぶのです。',null,null,0],
+ ['','所有的食材都能粗分為三種屬性：「讓身體降溫的食物（寒涼性）」、「讓身體暖和的食物（溫熱性）」、「兩者都不是的食物（平性）」，按照季節和身體狀況，選擇適合入口以及應該忌口的食物。|suo3 you3 de5 shi2 cai2 dou1 neng2 cu1 fen1 wei2 san1 zhong3 shu3 xing4 rang4 shen1 ti3 jiang4 wen1 de5 shi2 wu4 han2 liang2 xing4 rang4 shen1 ti3 nuan3 huo2* de5 shi2 wu4 wen1 re4 xing4 liang3 zhe3 dou1 bu4 shi4 de5 shi2 wu4 ping2 xing4 an4 zhao4 ji4 jie2 he2 shen1 ti3 zhuang4 kuang4 xuan3 ze2 shi4 he2 ru4 kou3 yi3 ji2 ying1 gai1 ji4 kou3 de5 shi2 wu4|すべての食材は、大きく分けて「体を冷やす食べ物（寒涼性）」、「体を温める食べ物（温熱性）」、「どちらでもない食べ物（平性）」の三つに分類され、季節や体調によって食べるべき物、食べない方がいい物を選ぶのです。',null,null,0],
  ['','來舉幾個具體的例子，比如小黃瓜、苦瓜、西瓜……等瓜類，綠豆、蓮藕、蘆筍、海帶、昆布……等是寒涼性；蔥、薑、紅豆、荔枝、牛肉、羊肉……等是溫熱性；花椰菜、菜豆、香菇、玉米、豬肉、雞肉、魚肉是屬於平性。|lai2 ju3 ji3 ge4* ju4 ti3 de5 li4 zi3* bi3 ru2 xiao3 huang2 gua1 ku3 gua1 xi1 gua1 deng3 gua1 lei4 lv4 dou4 lian2 ou3 lu2 sun3 hai3 dai4 kun1 bu4 deng3 shi4 han2 liang2 xing4 cong1 jiang1 hong2 dou4 li4 zhi1 niu2 rou4 yang2 rou4 deng3 shi4 wen1 re4 xing4 hua1 ye1 cai4 cai4 dou4 xiang1 gu1 yu4 mi3 zhu1 rou4 ji1 rou4 yu2 rou4 shi4 shu3 yu2 ping2 xing4|具体的な例をいくつか挙げましょう。キュウリ、ゴーヤ、スイカなどの瓜類、緑豆、レンコン、アスパラガス、ワカメ、昆布などは寒涼性、ネギ、ショウガ、小豆、ライチ、牛肉、羊肉などは温熱性、ブロッコリー、インゲン、シイタケ、トウモロコシ、豚肉、鶏肉、魚は平性に属します。',null,null,1],
  ['','有些食材很相似，屬性卻不同，這點滿有趣的。|you3 xie1 shi2 cai2 hen3 xiang1 si4 shu3 xing4 que4 bu4 tong2 zhe4 dian3 man3 you3 qu4 de5|似たような食材でも、属性が違う場合もあるのが面白いですね。',null,null,0],
- ['','其中白蘿蔔很特別，生吃是寒涼性，煮熟之後變平性，像這樣屬性會變化的食材也不少。|qi2 zhong1 bai2 luo2 bo5 hen3 te4 bie2 sheng1 chi1 shi4 han2 liang2 xing4 zhu3 shu2 zhi1 hou4 bian4 ping2 xing4 xiang4 zhe4 yang4 shu3 xing4 hui4 bian4 hua4 de5 shi2 cai2 ye3 bu4 shao3|中には大根のように、生は寒涼性、火を通すと平性と、属性が変化する食材もあります。',null,null,0],
- ['','至於該如何食用，要看季節、身體狀況和體質，例如熱天要吃降火的寒涼性，反之，冬天適合吃讓身體暖和的溫熱性。|zhi4 yu2 gai1 ru2 he2 shi2 yong4 yao4 kan4 ji4 jie2 shen1 ti3 zhuang4 kuang4 he2 ti3 zhi2 li4 ru2 re4 tian1 yao4 chi1 jiang4 huo3 de5 han2 liang2 xing4 fan3 zhi1 dong1 tian1 shi4 he2 chi1 rang4 shen1 ti3 nuan3 huo5 de5 wen1 re4 xing4|どのように食べ分けるかは、季節、体調、体質によって変わります。例えば、暑い夏は体を冷やす寒涼性、逆に冬は体を温める温熱性がいいとされます。',null,null,1],
+ ['','其中白蘿蔔很特別，生吃是寒涼性，煮熟之後變平性，像這樣屬性會變化的食材也不少。|qi2 zhong1 bai2 luo2 bo2* hen3 te4 bie2 sheng1 chi1 shi4 han2 liang2 xing4 zhu3 shu2 zhi1 hou4 bian4 ping2 xing4 xiang4 zhe4 yang4 shu3 xing4 hui4 bian4 hua4 de5 shi2 cai2 ye3 bu4 shao3|中には大根のように、生は寒涼性、火を通すと平性と、属性が変化する食材もあります。',null,null,0],
+ ['','至於該如何食用，要看季節、身體狀況和體質，例如熱天要吃降火的寒涼性，反之，冬天適合吃讓身體暖和的溫熱性。|zhi4 yu2 gai1 ru2 he2 shi2 yong4 yao4 kan4 ji4 jie2 shen1 ti3 zhuang4 kuang4 he2 ti3 zhi2 li4 ru2 re4 tian1 yao4 chi1 jiang4 huo3 de5 han2 liang2 xing4 fan3 zhi1 dong1 tian1 shi4 he2 chi1 rang4 shen1 ti3 nuan3 huo2* de5 wen1 re4 xing4|どのように食べ分けるかは、季節、体調、体質によって変わります。例えば、暑い夏は体を冷やす寒涼性、逆に冬は体を温める温熱性がいいとされます。',null,null,1],
  ['','基本上夏天收成的食材以寒涼性居多，冬天則是溫熱性居多，所以只要吃當季的食材，自然就能攝取身體所需的東西。|ji1 ben3 shang4 xia4 tian1 shou1 cheng2 de5 shi2 cai2 yi3 han2 liang2 xing4 ju1 duo1 dong1 tian1 ze2 shi4 wen1 re4 xing4 ju1 duo1 suo3 yi3 zhi3 yao4 chi1 dang1 ji4 de5 shi2 cai2 zi4 ran2 jiu4 neng2 she4 qu3 shen1 ti3 suo3 xu1 de5 dong1 xi1*|基本的に夏に採れる食材は寒涼性が多く、冬は温熱性が多いですから、旬の食材を食せば、自然と体が必要な物を摂取できるといわれます。',null,null,0],
  ['','另外，咳嗽、感冒流鼻水或月經來的時候要避免吃寒涼性的食材，發燒或發炎的時候要避開溫熱性的，|ling4 wai4 ke2 sou4 gan3 mao4 liu2 bi2 shui3 huo4 yue4 jing1 lai2 de5 shi2 hou4* yao4 bi4 mian3 chi1 han2 liang2 xing4 de5 shi2 cai2 fa1 shao1 huo4 fa1 yan2 de5 shi2 hou4* yao4 bi4 kai1 wen1 re4 xing4 de5|そのほか、咳・鼻水の風邪や月経時には寒涼性の食材を避け、発熱時や炎症があるときは温熱性を避けます。',null,null,0],
  ['','容易手腳發冷或容易疲倦、容易水腫的人要多吃溫熱性的，容易長痘痘的人要多吃寒涼性的，不少人會自然而然地遵循這些原則。|rong2 yi4 shou3 jiao3 fa1 leng3 huo4 rong2 yi4 pi2 juan4 rong2 yi4 shui3 zhong3 de5 ren2 yao4 duo1 chi1 wen1 re4 xing4 de5 rong2 yi4 zhang3 dou4 dou4 de5 ren2 yao4 duo1 chi1 han2 liang2 xing4 de5 bu4 shao3 ren2 hui4 zi4 ran2 er2 ran2 de5 zun1 xun2 zhe4 xie1 yuan2 ze2|冷え性の人や疲れやすい人、むくみやすい人は温熱性を多めに、吹き出ものが出やすい人は寒涼性を多くとるなど、自然と意識している人が多いです。',null,null,0],
@@ -4290,12 +4290,12 @@ const BOOKRAW=[{id:'A1',ls:1,ty:'art',src:'',
  t:'家裡沒有浴缸嗎？洗衣機放哪裡？|jia1 li3 mei2 you3 yu4 gang1 ma5 xi3 yi1 ji1 fang4 na3 li3|自宅に浴槽はないの？　洗濯機はどこ？',tt:[0,0],
  l:[
  ['','對台灣人來說，家裡有沒有浴缸，說實話不是那麼重要的問題。|dui4 tai2 wan1 ren2 lai2 shuo1 jia1 li3 you3 mei2 you3 yu4 gang1 shuo1 shi2 hua4 bu4 shi4 na4 me5 zhong4 yao4 de5 wen4 ti2|台湾人にとって自宅に浴槽があるかどうかは、正直あまり重要ではありません。',null,null,0],
- ['','因為天氣很熱，本來就沒有在浴缸泡澡暖和身體的習慣，很多人認為沖澡就足夠了。|yin1 wei4 tian1 qi4 hen3 re4 ben3 lai2 jiu4 mei2 you3 zai4 yu4 gang1 pao4 zao3 nuan3 huo5 shen1 ti3 de5 xi2 guan4 hen3 duo1 ren2 ren4 wei2 chong1 zao3 jiu4 zu2 gou4 le5|暑いので、そもそも浴槽に浸かって体を温める習慣がなく、シャワーで十分だと考える人が多いからです。',null,null,0],
+ ['','因為天氣很熱，本來就沒有在浴缸泡澡暖和身體的習慣，很多人認為沖澡就足夠了。|yin1 wei4 tian1 qi4 hen3 re4 ben3 lai2 jiu4 mei2 you3 zai4 yu4 gang1 pao4 zao3 nuan3 huo2* shen1 ti3 de5 xi2 guan4 hen3 duo1 ren2 ren4 wei2 chong1 zao3 jiu4 zu2 gou4 le5|暑いので、そもそも浴槽に浸かって体を温める習慣がなく、シャワーで十分だと考える人が多いからです。',null,null,0],
  ['','再加上台灣也有很多溫泉，想泡澡的話去泡溫泉就好了，所以溫泉在冬天非常受歡迎。|zai4 jia1 shang4 tai2 wan1 ye3 you3 hen3 duo1 wen1 quan2 xiang3 pao4 zao3 de5 hua4 qu4 pao4 wen1 quan2 jiu4 hao3 le5 suo3 yi3 wen1 quan2 zai4 dong1 tian1 fei1 chang2 shou4 huan1 ying2|また台湾には温泉も多いので、お風呂に浸かりたいときは温泉に行けば事足りるわけです。ですから冬の温泉はとても人気があります。',null,null,0],
  ['','當然有浴缸的住家也不少，只是有些人會當成置物空間，實際上用於泡澡的人很少。|dang1 ran2 you3 yu4 gang1 de5 zhu4 jia1 ye3 bu4 shao3 zhi3 shi4 you3 xie1 ren2 hui4 dang4 cheng2 zhi4 wu4 kong1 jian1 shi2 ji4 shang4 yong4 yu2 pao4 zao3 de5 ren2 hen3 shao3|浴槽がある住宅ももちろんたくさんありますが、物を置くスペースと化していたり、実際に入浴に活用している人は少ないでしょう。',null,null,0],
  ['','話雖如此，台灣有泡腳的文化。|hua4 sui1 ru2 ci3 tai2 wan1 you3 pao4 jiao3 de5 wen2 hua4|とはいえ、台湾には足湯の習慣があります。',null,null,1],
  ['','在較大的塑膠盆內倒滿熱水，泡個15分鐘左右，可以促進血液循環。|zai4 jiao4 da4 de5 su4 jiao1 pen2 nei4 dao4 man3 re4 shui3 pao4 ge4* fen1 zhong1 zuo3 you4 ke3 yi3 cu4 jin4 xie3 ye4 xun2 huan2|大きめのたらいにお湯を張り、15分くらい温めると、血行を促進できます。',null,null,0],
- ['','台灣人普遍認為泡澡不需要泡到全身，腳部有暖和就夠了。|tai2 wan1 ren2 pu3 bian4 ren4 wei2 pao4 zao3 bu4 xu1 yao4 pao4 dao4 quan2 shen1 jiao3 bu4 you3 nuan3 huo5 jiu4 gou4 le5|台湾人は体全体で風呂に浸かるのではなく、脚を温めるだけで十分というのが一般的です。',null,null,0],
+ ['','台灣人普遍認為泡澡不需要泡到全身，腳部有暖和就夠了。|tai2 wan1 ren2 pu3 bian4 ren4 wei2 pao4 zao3 bu4 xu1 yao4 pao4 dao4 quan2 shen1 jiao3 bu4 you3 nuan3 huo2* jiu4 gou4 le5|台湾人は体全体で風呂に浸かるのではなく、脚を温めるだけで十分というのが一般的です。',null,null,0],
  ['','放洗衣機的地方，通常滾筒式會在廚房的流理台下方，縱長型的會放在陽台。|fang4 xi3 yi1 ji1 de5 di4 fang1 tong1 chang2 gun3 tong3 shi4 hui4 zai4 chu2 fang2 de5 liu2 li3 tai2 xia4 fang1 zong4 chang2 xing2 de5 hui4 fang4 zai4 yang2 tai2|洗濯機のある場所は、ドラム式なら台所の流し台の下辺り、縦型ならベランダが一般的です。',null,null,1],
  ['','這裡指的陽台不是會被雨淋到的地方，是放在屋簷下比較深，還可以晾衣服的地方。|zhe4 li3 zhi3 de5 yang2 tai2 bu4 shi4 hui4 bei4 yu3 lin2 dao4 de5 di4 fang1 shi4 fang4 zai4 wu1 yan2 xia4 bi3 jiao4 shen1 hai2 ke3 yi3 liang4 yi1 fu2* de5 di4 fang1|ベランダといっても雨に濡れてしまうスペースではなく、比較的大きな屋根があり、洗濯物も干せる場所に設置されています。',null,null,0],
  ['','另外，如果浴室夠寬敞，有些人也會放在浴室裡面。|ling4 wai4 ru2 guo3 yu4 shi4 gou4 kuan1 chang3 you3 xie1 ren2 ye3 hui4 fang4 zai4 yu4 shi4 li3 mian4|そのほか、浴室が広い場合は、浴室に置かれることもあります。',null,null,0],
@@ -4802,7 +4802,7 @@ const BKVRAW={'8a':`先上啤酒再說|xian1 shang4 pi2 jiu3 zai4 shuo1|とり�
 運用|yun4 yong4|活用する
 粗分|cu1 fen1|大まかに分ける
 降溫|jiang4 wen1|温度を下げる
-暖和|nuan3 huo5|暖かい；温める
+暖和|nuan3 huo2*|暖かい；温める
 按照|an4 zhao4|〜に従って
 入口|ru4 kou3|口に入れる
 以及|yi3 ji2|および
@@ -4825,7 +4825,7 @@ const BKVRAW={'8a':`先上啤酒再說|xian1 shang4 pi2 jiu3 zai4 shuo1|とり�
 卻|que4|しかし；かえって
 滿有趣的|man3 you3 qu4 de5|けっこう面白い
 其中|qi2 zhong1|その中で
-白蘿蔔|bai2 luo2 bo5|大根
+白蘿蔔|bai2 luo2 bo2*|大根
 生吃|sheng1 chi1|生で食べる
 煮熟|zhu3 shu2|煮て火を通す
 至於|zhi4 yu2|〜については
