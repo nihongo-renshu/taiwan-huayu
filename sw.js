@@ -1,6 +1,6 @@
 // 台湾華語 練習帳 — オフライン用サービスワーカー
 // アプリを更新したら VERSION の数字を1つ上げてください（古いキャッシュが入れ替わります）
-const VERSION = 'v25';
+const VERSION = 'v26';
 const APP = 'app-' + VERSION;
 const FONTS = 'fonts-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
@@ -21,5 +21,5 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   // アプリ本体：ネットにつながっていれば最新、つながらなければキャッシュ
-  e.respondWith(fetch(e.request).then(res => { const copy = res.clone(); caches.open(APP).then(c => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html'))));
+  e.respondWith(fetch(e.request).then(res => { if (res.status === 200) { const copy = res.clone(); caches.open(APP).then(c => c.put(e.request, copy)).catch(() => {}); } return res; }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html'))));
 });
