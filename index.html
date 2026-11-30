@@ -3616,7 +3616,9 @@ function hum(tones){try{ac=ac||new(window.AudioContext||window.webkitAudioContex
   o.frequency.setValueAtTime(fq(pts[0]),t0);pts.slice(1).forEach((l,j)=>o.frequency.linearRampToValueAtTime(fq(l),t0+dur*(j+1)/(pts.length-1)));
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.3,t0+.03);g.gain.setValueAtTime(.3,t0+dur-.06);g.gain.linearRampToValueAtTime(0,t0+dur);
   o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02);t0+=dur+.1})}catch(e){}}
-const sayW=w=>speak(w.h,w.sy.map(s=>s.t));
+const TTSFIX={"分fen4": "份", "係xi4": "細", "當dang4": "蕩", "為wei4": "位", "行hang2": "航", "重chong2": "蟲", "長zhang3": "掌", "種zhong4": "眾", "中zhong4": "眾", "的di2": "敵", "處chu3": "楚", "數shu3": "暑", "更geng1": "耕", "調tiao2": "條", "調diao4": "掉", "樂le4": "勒", "覺jiao4": "叫", "差cha1": "插", "差chai1": "拆", "好hao4": "號", "空kong4": "控", "量liang2": "糧", "塞se4": "色", "還huan2": "環", "相xiang4": "向", "興xing4": "杏", "正zheng1": "征", "倒dao4": "到", "供gong4": "共", "盛cheng2": "承", "角jue2": "決", "應ying4": "映", "血xie3": "寫", "給ji3": "己", "將jiang4": "匠", "切qie4": "竊", "教jiao1": "交", "假jia4": "架", "傳zhuan4": "賺", "間jian4": "見", "背bei1": "杯", "少shao4": "紹", "降xiang2": "祥", "散san3": "傘", "載zai3": "宰", "了liao3": "瞭", "似shi4": "是", "得de2": "德", "累lei3": "壘", "便pian2": "駢", "卡qia3": "恰", "強qiang3": "搶", "乾qian2": "錢", "華hua4": "化", "薄bao2": "雹", "鮮xian3": "顯", "佛fu2": "服", "率lv4": "律", "露lou4": "漏", "炮pao2": "袍", "吐tu4": "兔", "奇ji1": "機"};
+const ttsText=w=>{let k=0;return Array.from(w.h).map(c=>{if(!isH(c))return c;const s=w.sy[k++];if(!s)return c;const o=s.o!=null?s.o:s.t;return TTSFIX[c+s.b.replace('ü','v')+s.t]||TTSFIX[c+s.b.replace('ü','v')+o]||c}).join('')};
+const sayW=w=>speak(ttsText(w),w.sy.map(s=>s.t));
 
 /* --- BGM（五音音階のオルゴール風・その場で生成） --- */
 const BGM={on:false,timer:0,next:0,step:0,master:null,duck:1};
@@ -3648,7 +3650,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)bgmStop();e
 let listPlaying=false;
 function playList(ws){if(listPlaying){listPlaying=false;stopSeq();bgmDuck(false);markNow(-1);updPlayBtn();return}
  if(!ss){toast('この画面では読み上げが使えません','var(--t1)');return}
- listPlaying=true;bgmDuck(true);updPlayBtn();playSeq(ws.map(w=>w.h),i=>markNow(S.set.w.indexOf(ws[i])),()=>{listPlaying=false;bgmDuck(false);markNow(-1);updPlayBtn()})}
+ listPlaying=true;bgmDuck(true);updPlayBtn();playSeq(ws.map(w=>ttsText(w)),i=>markNow(S.set.w.indexOf(ws[i])),()=>{listPlaying=false;bgmDuck(false);markNow(-1);updPlayBtn()})}
 function markNow(i){document.querySelectorAll('.li.now,.bub.now').forEach(e=>e.classList.remove('now'));if(i<0)return;const e=document.querySelector(`.li[data-a="sayw"][data-i="${i}"],.li[data-a="sayr"][data-i="${i}"],.bub[data-a="sayw"][data-i="${i}"]`);if(e){e.classList.add('now');try{e.scrollIntoView({block:e.classList.contains('bub')?'center':'nearest',behavior:'smooth'})}catch(x){}}}
 function updPlayBtn(){const b=document.getElementById('plall');if(b)b.innerHTML=listPlaying?'■ 停止':b.dataset.lb?`${ic.spk} ${b.dataset.lb}`:`${ic.spk} 全部再生`}
 
