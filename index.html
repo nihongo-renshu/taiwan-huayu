@@ -471,6 +471,10 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .bub.bk{max-width:92%;gap:4px}.bub.bk .hz{font-size:22px;line-height:1.45}.bub.bk .zy{line-height:1.7}
 .bksp{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:900}.bksp.jp{background:var(--t4)}.bksp.tw{background:var(--t1)}
 .bkchat{margin-top:6px}
+.bktab{display:flex;gap:0;margin:0 16px 12px;border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--line)}.bktab button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font-weight:900;font-size:16px}.bktab button+button{border-left:3px solid var(--line)}.bktab button.on{background:var(--sun);color:#2b2140}
+.bkna{opacity:.55;box-shadow:none}
+.bkpara{height:10px}.bkctl .plays{flex-wrap:wrap;justify-content:flex-start}
+.bkart .zy>span,.bub.bk .zy>span,.bkt .zy>span{white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffd23f">
@@ -4207,7 +4211,9 @@ const lisF=()=>{G();return ST.lisF=Object.assign({th:'all',lv:'all'},ST.lisF||{}
 const lisR=()=>{G();return ST.lisR=ST.lisR||{}};
 function lis(){const f=lisF(),R=lisR(),L=lisAll().filter(p=>(f.th=='all'||p.th==f.th)&&(f.lv=='all'||p.lv==+f.lv));
  const ch=(k,v,t)=>`<button class="mch ${String(f[k])==String(v)?'on':''}" data-a="lisf" data-f="${k}" data-v="${v}" aria-pressed="${String(f[k])==String(v)}">${t}</button>`;
- return top('聽力','toc')+bkList()+`<div class="card mset" style="margin-top:0"><h4>テーマ</h4><div class="mrow sc">${ch('th','all','ぜんぶ')}${Object.entries(LTH).map(([k,t])=>ch('th',k,t)).join('')}</div>
+ const tab=ST.lisTab||'book',tb=`<div class="bktab">${[['book','教材'],['theme','テーマ別']].map(([k,t])=>`<button class="${tab==k?'on':''}" data-a="listab" data-v="${k}" aria-pressed="${tab==k}">${t}</button>`).join('')}</div>`;
+ if(tab=='book')return top('聽力','toc')+tb+bkIndex();
+ return top('聽力','toc')+tb+`<div class="card mset" style="margin-top:0"><h4>テーマ</h4><div class="mrow sc">${ch('th','all','ぜんぶ')}${Object.entries(LTH).map(([k,t])=>ch('th',k,t)).join('')}</div>
 <h4>難易度</h4><div class="mrow">${ch('lv','all','ぜんぶ')}${LLV.map((t,i)=>ch('lv',i,t)).join('')}</div></div>
 <div class="lisl">${L.length?L.map(p=>{const r=R[p.id];return`<button class="lisc" data-a="lisopen" data-id="${p.id}"><span class="lt" lang="zh-Hant-TW">${esc(p.t)}</span><span class="lj">${esc(p.tj)}</span><span class="lm"><em style="background:${LCOL[p.lv]}">${LLV[p.lv]}</em><em class="th">${LTH[p.th]}</em><em class="th">${p.w.length}文</em>${r?`<b class="lr ${r.best==p.q.length?'full':''}">${r.best==p.q.length?'★ ':''}${r.best}/${p.q.length}</b>`:''}</span></button>`}).join(''):'<p class="dn" style="text-align:center">この組み合わせの長文はまだありません。</p>'}</div>`}
 function lisOpen(id){const p=lisAll().find(x=>x.id==id);if(!p)return;LQ={p,ans:p.q.map(()=>-1),ord:p.q.map(()=>shuf([0,1,2,3])),txt:false,done:false};S.set={k:'lis_'+id,t:p.t,w:p.w,par:'lis'};go('lisplay')}
@@ -4222,7 +4228,20 @@ function lisAns(i,o){if(!LQ||LQ.ans[i]>=0)return;LQ.ans[i]=o;sfx(o==0?'hit':'hur
  if(LQ.ans.every(a=>a>=0)&&!LQ.done){LQ.done=true;const ok=LQ.ans.filter(a=>a==0).length,R=lisR(),r=R[LQ.p.id]||{best:0,n:0};r.n++;r.best=Math.max(r.best,ok);R[LQ.p.id]=r;save();award(ok*10);if(ok==LQ.p.q.length)confetti()}
  const y=scrollY;render();scrollTo(0,y)}
 /* --- 教材リスニング（CD音声つき会話） --- */
-const BOOKRAW=[{id:'B1',src:'CD1-01',dur:94.5,
+const BOOKRAW=[{id:'A1',ls:1,ty:'art',src:'',
+ t:'食物的屬性分寒熱？|shi2 wu4 de5 shu3 xing4 fen1 han2 re4|寒い食べ物、熱い食べ物って？',tt:[0,0],
+ l:[
+ ['','在台灣，中醫的概念深入飲食面，被廣泛運用在日常生活中。|zai4 tai2 wan1 zhong1 yi1 de5 gai4 nian4 shen1 ru4 yin3 shi2 mian4 bei4 guang3 fan4 yun4 yong4 zai4 ri4 chang2 sheng1 huo2 zhong1|台湾では東洋医学の考え方が食事に関しても浸透しており、日常生活に広く取り入れられています。',null,null,0],
+ ['','所有的食材都能粗分為三種屬性：「讓身體降溫的食物（寒涼性）」、「讓身體暖和的食物（溫熱性）」、「兩者都不是的食物（平性）」，按照季節和身體狀況，選擇適合入口以及應該忌口的食物。|suo3 you3 de5 shi2 cai2 dou1 neng2 cu1 fen1 wei2 san1 zhong3 shu3 xing4 rang4 shen1 ti3 jiang4 wen1 de5 shi2 wu4 han2 liang2 xing4 rang4 shen1 ti3 nuan3 huo5 de5 shi2 wu4 wen1 re4 xing4 liang3 zhe3 dou1 bu4 shi4 de5 shi2 wu4 ping2 xing4 an4 zhao4 ji4 jie2 he2 shen1 ti3 zhuang4 kuang4 xuan3 ze2 shi4 he2 ru4 kou3 yi3 ji2 ying1 gai1 ji4 kou3 de5 shi2 wu4|すべての食材は、大きく分けて「体を冷やす食べ物（寒涼性）」、「体を温める食べ物（温熱性）」、「どちらでもない食べ物（平性）」の三つに分類され、季節や体調によって食べるべき物、食べない方がいい物を選ぶのです。',null,null,0],
+ ['','來舉幾個具體的例子，比如小黃瓜、苦瓜、西瓜……等瓜類，綠豆、蓮藕、蘆筍、海帶、昆布……等是寒涼性；蔥、薑、紅豆、荔枝、牛肉、羊肉……等是溫熱性；花椰菜、菜豆、香菇、玉米、豬肉、雞肉、魚肉是屬於平性。|lai2 ju3 ji3 ge4* ju4 ti3 de5 li4 zi3* bi3 ru2 xiao3 huang2 gua1 ku3 gua1 xi1 gua1 deng3 gua1 lei4 lv4 dou4 lian2 ou3 lu2 sun3 hai3 dai4 kun1 bu4 deng3 shi4 han2 liang2 xing4 cong1 jiang1 hong2 dou4 li4 zhi1 niu2 rou4 yang2 rou4 deng3 shi4 wen1 re4 xing4 hua1 ye1 cai4 cai4 dou4 xiang1 gu1 yu4 mi3 zhu1 rou4 ji1 rou4 yu2 rou4 shi4 shu3 yu2 ping2 xing4|具体的な例をいくつか挙げましょう。キュウリ、ゴーヤ、スイカなどの瓜類、緑豆、レンコン、アスパラガス、ワカメ、昆布などは寒涼性、ネギ、ショウガ、小豆、ライチ、牛肉、羊肉などは温熱性、ブロッコリー、インゲン、シイタケ、トウモロコシ、豚肉、鶏肉、魚は平性に属します。',null,null,1],
+ ['','有些食材很相似，屬性卻不同，這點滿有趣的。|you3 xie1 shi2 cai2 hen3 xiang1 si4 shu3 xing4 que4 bu4 tong2 zhe4 dian3 man3 you3 qu4 de5|似たような食材でも、属性が違う場合もあるのが面白いですね。',null,null,0],
+ ['','其中白蘿蔔很特別，生吃是寒涼性，煮熟之後變平性，像這樣屬性會變化的食材也不少。|qi2 zhong1 bai2 luo2 bo5 hen3 te4 bie2 sheng1 chi1 shi4 han2 liang2 xing4 zhu3 shu2 zhi1 hou4 bian4 ping2 xing4 xiang4 zhe4 yang4 shu3 xing4 hui4 bian4 hua4 de5 shi2 cai2 ye3 bu4 shao3|中には大根のように、生は寒涼性、火を通すと平性と、属性が変化する食材もあります。',null,null,0],
+ ['','至於該如何食用，要看季節、身體狀況和體質，例如熱天要吃降火的寒涼性，反之，冬天適合吃讓身體暖和的溫熱性。|zhi4 yu2 gai1 ru2 he2 shi2 yong4 yao4 kan4 ji4 jie2 shen1 ti3 zhuang4 kuang4 he2 ti3 zhi2 li4 ru2 re4 tian1 yao4 chi1 jiang4 huo3 de5 han2 liang2 xing4 fan3 zhi1 dong1 tian1 shi4 he2 chi1 rang4 shen1 ti3 nuan3 huo5 de5 wen1 re4 xing4|どのように食べ分けるかは、季節、体調、体質によって変わります。例えば、暑い夏は体を冷やす寒涼性、逆に冬は体を温める温熱性がいいとされます。',null,null,1],
+ ['','基本上夏天收成的食材以寒涼性居多，冬天則是溫熱性居多，所以只要吃當季的食材，自然就能攝取身體所需的東西。|ji1 ben3 shang4 xia4 tian1 shou1 cheng2 de5 shi2 cai2 yi3 han2 liang2 xing4 ju1 duo1 dong1 tian1 ze2 shi4 wen1 re4 xing4 ju1 duo1 suo3 yi3 zhi3 yao4 chi1 dang1 ji4 de5 shi2 cai2 zi4 ran2 jiu4 neng2 she4 qu3 shen1 ti3 suo3 xu1 de5 dong1 xi1*|基本的に夏に採れる食材は寒涼性が多く、冬は温熱性が多いですから、旬の食材を食せば、自然と体が必要な物を摂取できるといわれます。',null,null,0],
+ ['','另外，咳嗽、感冒流鼻水或月經來的時候要避免吃寒涼性的食材，發燒或發炎的時候要避開溫熱性的，|ling4 wai4 ke2 sou4 gan3 mao4 liu2 bi2 shui3 huo4 yue4 jing1 lai2 de5 shi2 hou4* yao4 bi4 mian3 chi1 han2 liang2 xing4 de5 shi2 cai2 fa1 shao1 huo4 fa1 yan2 de5 shi2 hou4* yao4 bi4 kai1 wen1 re4 xing4 de5|そのほか、咳・鼻水の風邪や月経時には寒涼性の食材を避け、発熱時や炎症があるときは温熱性を避けます。',null,null,0],
+ ['','容易手腳發冷或容易疲倦、容易水腫的人要多吃溫熱性的，容易長痘痘的人要多吃寒涼性的，不少人會自然而然地遵循這些原則。|rong2 yi4 shou3 jiao3 fa1 leng3 huo4 rong2 yi4 pi2 juan4 rong2 yi4 shui3 zhong3 de5 ren2 yao4 duo1 chi1 wen1 re4 xing4 de5 rong2 yi4 zhang3 dou4 dou4 de5 ren2 yao4 duo1 chi1 han2 liang2 xing4 de5 bu4 shao3 ren2 hui4 zi4 ran2 er2 ran2 de5 zun1 xun2 zhe4 xie1 yuan2 ze2|冷え性の人や疲れやすい人、むくみやすい人は温熱性を多めに、吹き出ものが出やすい人は寒涼性を多くとるなど、自然と意識している人が多いです。',null,null,0],
+ ['','這種觀念是從上一代傳給下一代，在文化中深根蒂固，就算不是中醫師或專家，大家多少都有基礎的知識，實踐在日常生活中。|zhe4 zhong3 guan1 nian4 shi4 cong2 shang4 yi1 dai4 chuan2 gei3 xia4 yi1 dai4 zai4 wen2 hua4 zhong1 shen1 gen1 di4 gu4 jiu4 suan4 bu4 shi4 zhong1 yi1 shi1 huo4 zhuan1 jia1 da4 jia1 duo1 shao3 dou1 you3 ji1 chu3 de5 zhi1 shi4 shi2 jian4 zai4 ri4 chang2 sheng1 huo2 zhong1|こうした考え方は親から子へと語り継がれ、文化としても深く根付いているため、漢方医や専門家でなくとも、皆ある程度の基礎知識があり、日常生活に取り入れています。',null,null,0]
+ ]},{id:'B1',ls:1,ty:'talk',src:'CD1-01',dur:94.5,
  t:'該如何選擇看中醫或西醫？|gai1 ru2 he2 xuan3 ze2 kan4 zhong1 yi1 huo4 xi1 yi1|漢方医と西洋医、どう使い分けてるの？',tt:[0.35,4.0],
  l:[
  ['日','台灣有分中醫的醫院和西醫的醫院吧？大型醫院兩種都有，要如何作選擇呢？|tai2 wan1 you3 fen1 zhong1 yi1 de5 yi1 yuan4 he2 xi1 yi1 de5 yi1 yuan4 ba5 da4 xing2 yi1 yuan4 liang3 zhong3 dou1 you3 yao4 ru2 he2 zuo4 xuan3 ze2 ne5|台湾には漢方医の病院と西洋医の病院があるんだよね。大きな病院に行くと、どちらもあるけど、どのように使い分けてるの？',4.25,13.1],
@@ -4233,9 +4252,41 @@ const BOOKRAW=[{id:'B1',src:'CD1-01',dur:94.5,
  ['台','用刮痧治療中暑，用拔罐促進體內的排毒，有很多以中醫為基礎的治療方式喔！以前在「國術館」裡會有專精於整骨按摩的師傅，一般人曾經流行在那裡治病。國術館本來是武術道場，據說是互相治療簡單的跌打損傷之後，久病成良醫了。|yong4 gua1 sha1 zhi4 liao2 zhong4 shu3 yong4 ba2 guan4 cu4 jin4 ti3 nei4 de5 pai2 du2 you3 hen3 duo1 yi3 zhong1 yi1 wei2 ji1 chu3 de5 zhi4 liao2 fang1 shi4 o5 yi3 qian2 zai4 guo2 shu4 guan3 li3 hui4 you3 zhuan1 jing1 yu2 zheng3 gu3 an4 mo2 de5 shi1 fu4* yi1 ban1 ren2 ceng2 jing1 liu2 xing2 zai4 na4 li3 zhi4 bing4 guo2 shu4 guan3 ben3 lai2 shi4 wu3 shu4 dao4 chang3 ju4 shuo1 shi4 hu4 xiang1 zhi4 liao2 jian3 dan1 de5 die2 da3 sun3 shang1 zhi1 hou4 jiu3 bing4 cheng2 liang2 yi1 le5|暑気あたりにかっさをしたり、カッピングで体内のデトックスを促したり、東洋医学をベースにした治療法はいろいろあるね。昔、「国術館」という場所で整骨やマッサージができる腕のいい人がいて、一般人の間でもはやったことがあったんだよね。国術館は本来武術の道場なんだけど、簡単な打ち身や捻挫をお互い治しているうちに、技術が身に付いたらしい。',56.85,83.0],
  ['日','那感冒的時候該怎麼辦？|na4 gan3 mao4 de5 shi2 hou4* gai1 zen3 me5 ban4|じゃあ風邪ひいたときはどうするの？',83.45,85.95],
  ['台','當然去醫院最好，不過首先要多喝水、多睡覺，這才是最重要的！|dang1 ran2 qu4 yi1 yuan4 zui4 hao3 bu4 guo4 shou3 xian1 yao4 duo1 he1 shui3 duo1 shui4 jiao4 zhe4 cai2 shi4 zui4 zhong4 yao4 de5|もちろん病院に行くことが一番だけど、まずは水をたくさん飲んで寝ること。これが一番！',86.35,93.3]
+ ]},
+{id:'A3',ls:3,ty:'art',src:'',
+ t:'外食的人很多嗎？|wai4 shi2 de5 ren2 hen3 duo1 ma5|外食する人が多いの？',tt:[0,0],
+ l:[
+ ['','在台灣，尤其是都會區，外食人口確實比日本多很多，三餐都外食的台灣人也不少。|zai4 tai2 wan1 you2 qi2 shi4 du1 hui4 qu1 wai4 shi2 ren2 kou3 que4 shi2 bi3 ri4 ben3 duo1 hen3 duo1 san1 can1 dou1 wai4 shi2 de5 tai2 wan1 ren2 ye3 bu4 shao3|台湾の、特に都市部は、確かに日本と比べ外食人口が多いと思います。3食外食という台湾人も少なくありません。',null,null,0],
+ ['','最主要的幾個原因是有很多便宜又美味的店，下廚反而比外食還要花錢，而且外食也能省去處理垃圾的麻煩。|zui4 zhu3 yao4 de5 ji3 ge4* yuan2 yin1 shi4 you3 hen3 duo1 pian2 yi2* you4 mei3 wei4 de5 dian4 xia4 chu2 fan3 er2 bi3 wai4 shi2 hai2 yao4 hua1 qian2 er2 qie3 wai4 shi2 ye3 neng2 sheng3 qu4 chu3 li3 le4 se4 de5 ma2 fan2*|主な理由は、安く食べられるおいしい店がたくさんあること、自炊の方がかえって外食より高くつくこと、ごみ処理が不要で便利なことなどが挙げられるでしょう。',null,null,0],
+ ['','首先針對「外食很便宜」這點，具體舉例說明的話，在台北10顆水餃是40～100元，套餐在100元上下就足以飽食一頓。|shou3 xian1 zhen1 dui4 wai4 shi2 hen3 pian2 yi2* zhe4 dian3 ju4 ti3 ju3 li4 shuo1 ming2 de5 hua4 zai4 tai2 bei3 ke1 shui3 jiao3 shi4 yuan2 tao4 can1 zai4 yuan2 shang4 xia4 jiu4 zu2 yi3 bao3 shi2 yi1 dun4|まず「外食が安い」について、具体的には例えば台北では水餃子10個で40～100元、定食は100元前後で十分おなかを満たすことができます。',null,null,1],
+ ['','當然價格的差異幅度很大，一餐要花費300～1,000元的時髦咖啡廳或熱門的餐廳也不少，但是維持在低價位、美味程度仍不在話下的選項也非常多。|dang1 ran2 jia4 ge2 de5 cha1 yi4 fu2 du4 hen3 da4 yi1 can1 yao4 hua1 fei4 yuan2 de5 shi2 mao2 ka1 fei1 ting1 huo4 re4 men2 de5 can1 ting1 ye3 bu4 shao3 dan4 shi4 wei2 chi2 zai4 di1 jia4 wei4 mei3 wei4 cheng2 du4 reng2 bu4 zai4 hua4 xia4 de5 xuan3 xiang4 ye3 fei1 chang2 duo1|もちろん価格帯の幅は広く、一食300～1000元ほどするような、おしゃれなカフェや話題のレストランなども少なくないのですが、低価格に抑えられ、味もそれなりにおいしい店の選択肢もとても多いのです。',null,null,0],
+ ['','而且經常會有全家人的作息時間都不同的狀況，平常各自在便宜的小吃店解決，家庭或朋友聚會的日子才多花點錢去知名的餐廳，依照目的決定外食地點的人很多。|er2 qie3 jing1 chang2 hui4 you3 quan2 jia1 ren2 de5 zuo4 xi2 shi2 jian1 dou1 bu4 tong2 de5 zhuang4 kuang4 ping2 chang2 ge4 zi4 zai4 pian2 yi2* de5 xiao3 chi1 dian4 jie3 jue2 jia1 ting2 huo4 peng2 you3 ju4 hui4 de5 ri4 zi3* cai2 duo1 hua1 dian3 qian2 qu4 zhi1 ming2 de5 can1 ting1 yi1 zhao4 mu4 di4 jue2 ding4 wai4 shi2 di4 dian3 de5 ren2 hen3 duo1|家族各人の生活時間帯がばらばらなケースも多いので、普段の食事は各自リーズナブルな食堂で済ませ、家族や友達と食事を楽しむ日には奮発して人気のレストランで、と目的に合わせて外食の場を選んでいる人が多いようです。',null,null,0],
+ ['','接著談到「下廚比較貴」這件事，首先雞蛋和牛乳等乳製品和很多進口食品比日本來得昂貴。|jie1 zhe5 tan2 dao4 xia4 chu2 bi3 jiao4 gui4 zhe4 jian4 shi4 shou3 xian1 ji1 dan4 he2 niu2 ru3 deng3 ru3 zhi4 pin3 he2 hen3 duo1 jin4 kou3 shi2 pin3 bi3 ri4 ben3 lai2 de5 ang2 gui4|次の「自炊の方が割高」については、まず卵や牛乳などの乳製品や輸入品は日本よりも割高な物が多いです。',null,null,1],
+ ['','台灣本地產的蔬菜水果相對地價錢較低，但是一整年的濕度偏高，食材不像日本可以保存多日，必須盡快食用完畢。|tai2 wan1 ben3 di4 chan3 de5 shu1 cai4 shui3 guo3 xiang1 dui4 de5 jia4 qian2 jiao4 di1 dan4 shi4 yi1 zheng3 nian2 de5 shi1 du4 pian1 gao1 shi2 cai2 bu4 xiang4 ri4 ben3 ke3 yi3 bao3 cun2 duo1 ri4 bi4 xu1 jin4 kuai4 shi2 yong4 wan2 bi4|台湾産の野菜や果物はそれなりに安いのですが、1年を通して湿度が高いため、日本ほど食材が長持ちせず、すぐに食材を使い切る必要があります。',null,null,0],
+ ['','而且，台灣不太會像日本一樣販售為單身人士考量的小包裝蔬菜，如果不是習慣每天下廚的人，一餐很難控制在50元之內。|er2 qie3 tai2 wan1 bu4 tai4 hui4 xiang4 ri4 ben3 yi1 yang4 fan4 shou4 wei4 dan1 shen1 ren2 shi4 kao3 liang2 de5 xiao3 bao1 zhuang1 shu1 cai4 ru2 guo3 bu4 shi4 xi2 guan4 mei3 tian1 xia4 chu2 de5 ren2 yi1 can1 hen3 nan2 kong4 zhi4 zai4 yuan2 zhi1 nei4|その上、日本のように単身者向けの少量の野菜はあまり売っていませんので、毎日料理の習慣がある人でなければ、一食50元よりも安くあげることは困難だといえるでしょう。',null,null,0],
+ ['','既然費事耗時，又不能省錢的話，不如選擇外食。|ji4 ran2 fei4 shi4 hao4 shi2 you4 bu4 neng2 sheng3 qian2 de5 hua4 bu4 ru2 xuan3 ze2 wai4 shi2|手間と時間をかけて節約ができるわけでもないのなら、むしろ外食を選ぶでしょう。',null,null,0],
+ ['','關於第三點「丟垃圾」的狀況，台灣的住宅區幾乎沒有集中收集垃圾的據點，但是垃圾車出現的頻率很高，可以在每天早晚拿去定點丟，但是必須配合垃圾車出現的時間。|guan1 yu2 di4 san1 dian3 diu1 le4 se4 de5 zhuang4 kuang4 tai2 wan1 de5 zhu4 zhai2 qu1 ji1 hu1 mei2 you3 ji2 zhong1 shou1 ji2 le4 se4 de5 ju4 dian3 dan4 shi4 le4 se4 che1 chu1 xian4 de5 pin2 lv4 hen3 gao1 ke3 yi3 zai4 mei3 tian1 zao3 wan3 na2 qu4 ding4 dian3 diu1 dan4 shi4 bi4 xu1 pei4 he2 le4 se4 che1 chu1 xian4 de5 shi2 jian1|三つ目の「ごみ処理」についてですが、台湾の集合住宅のほとんどにごみの集積所がありません。その分ごみ収集車が来る頻度は高いのですが、毎日朝晩ごみ収集車が停車する場所・時間帯に合わせて捨てに行かなければならず、',null,null,1],
+ ['','這對忙碌的人來說是很辛苦的事，因此設法減少家庭垃圾也是選擇外食的主因。|zhe4 dui4 mang2 lu4 de5 ren2 lai2 shuo1 shi4 hen3 xin1 ku3 de5 shi4 yin1 ci3 she4 fa3 jian3 shao3 jia1 ting2 le4 se4 ye3 shi4 xuan3 ze2 wai4 shi2 de5 zhu3 yin1|忙しい人にとってはなかなか大変です。そのため自宅でのごみを極力減らすのは快適に過ごすための大きな要素でもあるでしょう。',null,null,0],
+ ['','另外，台灣對食品安全的重視也是年年高漲。|ling4 wai4 tai2 wan1 dui4 shi2 pin3 an1 quan2 de5 zhong4 shi4 ye3 shi4 nian2 nian2 gao1 zhang3|一方で、台湾でも食に関する関心は年々高まっています。',null,null,0],
+ ['','雖然台灣的外食環境相當豐富，打造家庭菜園或水耕栽培的人卻也在增加中。|sui1 ran2 tai2 wan1 de5 wai4 shi2 huan2 jing4 xiang1 dang1 feng1 fu4 da3 zao4 jia1 ting2 cai4 yuan2 huo4 shui3 geng1 zai1 pei2 de5 ren2 que4 ye3 zai4 zeng1 jia1 zhong1|台湾の外食環境はとても豊かですが、自宅菜園や水耕栽培をする人も増えて、',null,null,0],
+ ['','看來不管是外食或下廚，如何吃得更安心，將成為今後不可或缺的資訊吧。|kan4 lai2 bu4 guan3 shi4 wai4 shi2 huo4 xia4 chu2 ru2 he2 chi1 de5 geng4 an1 xin1 jiang1 cheng2 wei2 jin1 hou4 bu4 ke3 huo4 que1 de5 zi1 xun4 ba5|外食・自炊にかかわらず、どうすれば安全な食材を口にできるかという情報が今後ますます求められていくでしょう。',null,null,0]
+ ]},
+{id:'B3',ls:3,ty:'talk',src:'',
+ t:'早餐也是外食？|zao3 can1 ye3 shi4 wai4 shi2|もしや朝ごはんも外食？',
+ l:[
+ ['日','你說有人三餐都外食，該不會連早餐都不在家裡吃吧？|ni3 shuo1 you3 ren2 san1 can1 dou1 wai4 shi2 gai1 bu4 hui4 lian2 zao3 can1 dou1 bu4 zai4 jia1 li3 chi1 ba5|3食外食もありってことは、もしかして朝ごはんも自宅で食べないの？'],
+ ['台','在都市很多這種人喔！因為到處都有便宜又好吃的早餐店，沒有必要早起在家自己做啊！|zai4 du1 shi4 hen3 duo1 zhe4 zhong3 ren2 o5 yin1 wei4 dao4 chu4 dou1 you3 pian2 yi2* you4 hao3 chi1 de5 zao3 can1 dian4 mei2 you3 bi4 yao4 zao3 qi3 zai4 jia1 zi4 ji3 zuo4 a5|都市部はそういう人が多いよ。だって、安くておいしい朝ごはん屋がたくさんあるんだから、早起きして家で作る必要ないでしょう？'],
+ ['日','為什麼台灣會有那麼多早餐店？|wei4 shen2 me5 tai2 wan1 hui4 you3 na4 me5 duo1 zao3 can1 dian4|どうして台湾には朝ごはん屋がそんなに多いの？'],
+ ['台','配合實際上的需求才出現這麼多吧！當然以前的台灣人也是在家裡吃早餐，可是現在雙薪家庭很多，早上都很忙碌，但又不能不吃早餐，配合台灣社會風氣的需求，早餐店才會如雨後春筍般出現。|pei4 he2 shi2 ji4 shang4 de5 xu1 qiu2 cai2 chu1 xian4 zhe4 me5 duo1 ba5 dang1 ran2 yi3 qian2 de5 tai2 wan1 ren2 ye3 shi4 zai4 jia1 li3 chi1 zao3 can1 ke3 shi4 xian4 zai4 shuang1 xin1 jia1 ting2 hen3 duo1 zao3 shang4 dou1 hen3 mang2 lu4 dan4 you4 bu4 neng2 bu4 chi1 zao3 can1 pei4 he2 tai2 wan1 she4 hui4 feng1 qi4 de5 xu1 qiu2 zao3 can1 dian4 cai2 hui4 ru2 yu3 hou4 chun1 sun3 ban1 chu1 xian4|ニーズに合わせて増えたんじゃないかな。もちろん、昔は台湾人も自宅で朝食を食べていたけど、現代は共働きの夫婦も多いし、とにかく朝は忙しい。でも朝ごはんはちゃんと食べなきゃ、という台湾社会の習慣に合わせて、朝ごはん屋が雨後のたけのこのように発展したんだよ。'],
+ ['日','台灣不是還有夜市？那些店是從早到晚一直開著嗎？|tai2 wan1 bu4 shi4 hai2 you3 ye4 shi4 na4 xie1 dian4 shi4 cong2 zao3 dao4 wan3 yi1 zhi2 kai1 zhe5 ma5|台湾には夜市もあるでしょ？ お店は朝から晩までずーっと開いてるの？'],
+ ['台','每家店營業的時間不一樣，早餐店是從早上六點左右開到中午，夜市是從晚上六點左右開到深夜，一般餐廳大多開到晚上九點左右，不過有很多火鍋店會開到半夜，還有一些專門做消夜場的涼麵店喔。|mei3 jia1 dian4 ying2 ye4 de5 shi2 jian1 bu4 yi1 yang4 zao3 can1 dian4 shi4 cong2 zao3 shang4 liu4 dian3 zuo3 you4 kai1 dao4 zhong1 wu3 ye4 shi4 shi4 cong2 wan3 shang4 liu4 dian3 zuo3 you4 kai1 dao4 shen1 ye4 yi1 ban1 can1 ting1 da4 duo1 kai1 dao4 wan3 shang4 jiu3 dian3 zuo3 you4 bu4 guo4 you3 hen3 duo1 huo3 guo1 dian4 hui4 kai1 dao4 ban4 ye4 hai2 you3 yi1 xie1 zhuan1 men2 zuo4 xiao1 ye4 chang3 de5 liang2 mian4 dian4 o5|お店ごとに営業時間が違うの。朝ごはん屋は朝6時ごろからお昼ごろまでで、夜市は夜6時ごろから深夜まで。普通のレストランは夜9時ぐらいで閉まるところが多いけど、火鍋屋は夜中までやっているお店が多かったり、夜しか営業しない冷やし麺の店もあるよ。'],
+ ['日','有這麼多選擇啊，那麼應該沒有什麼人帶便當吧？|you3 zhe4 me5 duo1 xuan3 ze2 a5 na4 me5 ying1 gai1 mei2 you3 shen2 me5 ren2 dai4 bian4 dang1 ba5|選択肢が多いんだね。じゃあお弁当を持ってくる人もいない？'],
+ ['台','不同職業的狀況差滿多的，經常需要外出或工作時間不固定的人不會帶便當，但是內勤職務的人，還是有不少人會帶便當。特別為了便當而下廚的人比較少，當然也不是沒有啦，通常活用一下晚餐的剩菜，或是外食的時候吃不完打包回來，其實都很方便。|bu4 tong2 zhi2 ye4 de5 zhuang4 kuang4 cha1 man3 duo1 de5 jing1 chang2 xu1 yao4 wai4 chu1 huo4 gong1 zuo4 shi2 jian1 bu4 gu4 ding4 de5 ren2 bu4 hui4 dai4 bian4 dang1 dan4 shi4 nei4 qin2 zhi2 wu4 de5 ren2 hai2 shi4 you3 bu4 shao3 ren2 hui4 dai4 bian4 dang1 te4 bie2 wei4 le5 bian4 dang1 er2 xia4 chu2 de5 ren2 bi3 jiao4 shao3 dang1 ran2 ye3 bu4 shi4 mei2 you3 la5 tong1 chang2 huo2 yong4 yi1 xia4 wan3 can1 de5 sheng4 cai4 huo4 shi4 wai4 shi2 de5 shi2 hou4* chi1 bu4 wan2 da3 bao1 hui2 lai2 qi2 shi2 dou1 hen3 fang1 bian4|職種によって状況はかなり違う。外出や不規則な時間帯が多い職業の人はまず持ってこない。でも内勤の場合、お弁当持参派もけっこう多い。自炊している人ももちろんいるけど、お弁当のためだけに作る人は少ないかな。夕飯の余りを活用したり、外食したときに食べきれなかった持ち帰りを詰めたりしたら便利でしょう？'],
+ ['日','話說，台灣的餐廳連熱湯都可以讓人外帶吧？不讓湯漏出來的打包手法太厲害，我都看傻了。|hua4 shuo1 tai2 wan1 de5 can1 ting1 lian2 re4 tang1 dou1 ke3 yi3 rang4 ren2 wai4 dai4 ba5 bu4 rang4 tang1 lou4 chu1 lai2 de5 da3 bao1 shou3 fa3 tai4 li4 hai4 wo3 dou1 kan4 sha3 le5|そういえば、台湾のレストランでは、スープでさえもお持ち帰りさせてくれるよね。漏れないようにするのがすごく上手でびっくりした。']
  ]}];
 let BOOK=null,BK=null;
-const bkAll=()=>BOOK||(BOOK=BOOKRAW.map(p=>({...p,tw:parse(p.t,1),w:p.l.map(r=>Object.assign(parse(r[1],1),{sp:r[0],s:r[2],e:r[3]}))})));
+const bkTimed=p=>p.ty=='talk'&&!!p.tt&&p.w.every(w=>w.s!=null);
+const bkAll=()=>BOOK||(BOOK=BOOKRAW.map(p=>({...p,tw:parse(p.t,1),w:p.l.map(r=>Object.assign(parse(r[1],1),{sp:r[0],s:r[2],e:r[3],pb:r[4]}))})));
 const BA=new Audio();BA.preload='auto';const bkURL={};
 /* CD音声はアプリに含めず、各自の端末（IndexedDB）に保存する */
 const bkDB=()=>new Promise((ok,ng)=>{const r=indexedDB.open('huayu-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)});
@@ -4249,7 +4300,7 @@ const bkFmt=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padSt
 function bkIdx(t){const w=BK.p.w;if(t>=BK.p.tt[0]&&t<BK.p.tt[1])return -2;for(let i=w.length-1;i>=0;i--)if(t>=w[i].s)return t<=w[i].e+.4?i:-1;return -1}
 function bkMark(i){if(BK.mi===i)return;BK.mi=i;document.querySelectorAll('.bub.bk.now,.bkt.now').forEach(e=>e.classList.remove('now'));
  const e=i==-2?document.querySelector('.bkt'):i>=0?document.querySelector(`.bub.bk[data-i="${i}"]`):null;if(e){e.classList.add('now');if(!BA.paused)try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}}
-function bkUI(){if(!BK||S.v!='bkplay')return;const t=BA.currentTime||0,d=BA.duration||BK.p.dur,r=document.getElementById('bkpos'),m=document.getElementById('bktm');
+function bkUI(){if(!BK||S.v!='bkplay'||!bkTimed(BK.p))return;const t=BA.currentTime||0,d=BA.duration||BK.p.dur,r=document.getElementById('bkpos'),m=document.getElementById('bktm');
  if(r&&!BK.drag){r.max=d;r.value=t}if(m)m.textContent=bkFmt(t)+' / '+bkFmt(d);bkMark(BA.paused&&BK.stop==null&&!BK.hold?-1:bkIdx(t))}
 function bkBtn(){const b=document.getElementById('bkpb');if(b)b.innerHTML=BA.paused?`${ic.spk} 再生`:'<b class="bkpz">❚❚</b> 一時停止'}
 function bkTick(){if(!BK)return;if(BK.stop!=null&&BA.currentTime>=BK.stop){BK.stop=null;BK.hold=false;BA.pause()}bkUI();if(!BA.paused)requestAnimationFrame(bkTick)}
@@ -4259,20 +4310,26 @@ BA.addEventListener('ended',()=>{BK&&(BK.stop=null);bkBtn();bkUI()});
 BA.addEventListener('loadedmetadata',bkUI);
 function bkPlay(from,to){if(!bkURL[BK.p.id]){toast('先に音声ファイルを読み込んでください','var(--t1)');return}bkEnsure();if(SEQ.on){listPlaying=false;stopSeq()}try{speechSynthesis.cancel()}catch(e){}
  if(from!=null)BA.currentTime=Math.max(0,from);BK.stop=to;BK.hold=to!=null;const pr=BA.play();if(pr&&pr.catch)pr.catch(()=>toast('音声を再生できませんでした','var(--t1)'))}
-function bkOpen(id){const p=bkAll().find(x=>x.id==id);if(!p)return;if(BK&&BK.p.id!==id&&!BA.paused)BA.pause();BK={p,stop:null,mi:null,drag:false,has:null};bkLoad(p);go('bkplay')}
+function bkOpen(id){const p=bkAll().find(x=>x.id==id);if(!p)return;if(BK&&BK.p.id!==id&&!BA.paused)BA.pause();BK={p,stop:null,mi:null,drag:false,has:null};S.set={k:'bk_'+id,t:p.tw.h,w:p.w,par:'bkles'};if(bkTimed(p))bkLoad(p);go('bkplay',{les:p.ls})}
 const BKA={
  bkopen:d=>bkOpen(d.id),
+ listab:d=>{ST.lisTab=d.v;save();render()},
+ bkles:d=>go('bkles',{les:+d.n}),
  bkall:()=>{if(!BA.paused&&BK.stop==null){BA.pause();return}const end=BA.duration&&BA.currentTime>=BA.duration-.3;bkPlay(end?0:null,null)},
  bkline:d=>{const w=BK.p.w[+d.i];if(bkURL[BK.p.id])bkPlay(w.s-.1,w.e);else sayW(w)},
- bktitle:()=>{if(bkURL[BK.p.id])bkPlay(BK.p.tt[0],BK.p.tt[1]);else sayW(BK.p.tw)},
+ bktitle:()=>{if(bkTimed(BK.p)&&bkURL[BK.p.id])bkPlay(BK.p.tt[0],BK.p.tt[1]);else sayW(BK.p.tw)},
  bkdel:()=>{const p=BK.p;BA.pause();bkDel(p.id).then(()=>{if(bkURL[p.id]){URL.revokeObjectURL(bkURL[p.id]);delete bkURL[p.id]}BA.removeAttribute('src');BA.dataset.k='';BK.has=false;toast('音声を削除しました','var(--t3)');render()})},
  bkrate:d=>{ST.bkRate=+d.v;save();BA.playbackRate=ST.bkRate;const y=scrollY;render();scrollTo(0,y)},
  bkja:()=>{ST.bkJ=!ST.bkJ;save();const y=scrollY;render();scrollTo(0,y)},
  bkback:()=>{bkPlay(Math.max(0,(BA.currentTime||0)-5),null)}
 };
-function bkList(){const L=bkAll();if(!L.length)return'';return`<p class="sec">教材の会話（CD音声つき）</p><div class="lisl">${L.map(p=>`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm"><em class="th">${esc(p.src)}</em><em class="th">会話 ${p.w.length}文</em><em class="th">${ic.spk}CD音声対応</em></span></button>`).join('')}</div><p class="sec">聽力クイズ</p>`}
-function bkplay(){if(!BK)return lis();const p=BK.p,ja=ST.bkJ===true,r=ST.bkRate||1,has=!!bkURL[p.id],t=has&&BA.dataset.k===p.id?BA.currentTime||0:0,d=has&&BA.dataset.k===p.id&&BA.duration||p.dur;
- const ctl=has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
+const BKTY={art:['記事','本文を読む'],talk:['会話','CD音声つき']};
+const bkLes=()=>[...new Set(bkAll().map(p=>p.ls))].sort((a,b)=>a-b);
+function bkIndex(){const L=bkLes();return L.length?`<div class="lisl">${L.map(n=>{const ps=bkAll().filter(p=>p.ls==n);return`<button class="lisc" data-a="bkles" data-n="${n}"><span class="lt">第${n}課</span><span class="lj" lang="zh-Hant-TW">${ps.map(p=>esc(p.tw.h)).join('／')}</span><span class="lm">${['art','talk'].map(t=>ps.some(p=>p.ty==t)?`<em class="th">${BKTY[t][0]}</em>`:'').join('')}</span></button>`}).join('')}</div>`:'<p class="dn" style="text-align:center">教材はまだありません。</p>'}
+function bkles(){const n=S.les||1,ps=bkAll().filter(p=>p.ls==n);
+ return top(`第${n}課`,'lis')+`<div class="lisl" style="margin-top:4px">${['art','talk'].map(t=>{const p=ps.find(x=>x.ty==t);return p?`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lm"><em style="background:${t=='talk'?'var(--t1)':'var(--t4)'};color:#fff">${BKTY[t][0]}</em></span><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm"><em class="th">${t=='talk'?(bkTimed(p)?`${ic.spk}${esc(p.src)}`:'合成音声'):'本文のみ'}</em><em class="th">${p.w.length}文</em></span></button>`:`<div class="lisc bkna"><span class="lm"><em class="th">${BKTY[t][0]}</em></span><span class="lj">準備中</span></div>`}).join('')}</div>`}
+function bkplay(){if(!BK)return lis();if(BK.p.ty=='art')return bkart();const p=BK.p,ja=ST.bkJ===true,r=ST.bkRate||1,has=!!bkURL[p.id],t=has&&BA.dataset.k===p.id?BA.currentTime||0:0,d=has&&BA.dataset.k===p.id&&BA.duration||p.dur;
+ const tm=bkTimed(p),ctl=!tm?`<div class="card bkctl"><div class="plays" style="margin:0"><button class="pb" id="plall" data-a="playall">${ic.spk} 合成音声で会話を聞く</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button></div><p class="bkhint">この会話はCD音声に未対応です。文をタップすると合成音声で読み上げます。</p></div>`:has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
 <input type="range" id="bkpos" class="bkpos" min="0" max="${d}" step="0.1" value="${t}" aria-label="再生位置">
 <div class="bkrow2"><span class="bkl">速さ</span>${[[.6,'ゆっくり'],[.8,'少しゆっくり'],[1,'ふつう']].map(([v,l])=>`<button class="mch ${r==v?'on':''}" data-a="bkrate" data-v="${v}" aria-pressed="${r==v}">${l}</button>`).join('')}</div>
 <p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`
@@ -4280,18 +4337,25 @@ function bkplay(){if(!BK)return lis();const p=BK.p,ja=ST.bkJ===true,r=ST.bkRate|
  :`<div class="card bkctl"><p class="bkmsg">CD音声はアプリに入っていません。お手持ちの <b>${esc(p.src)}</b> の音声ファイル（mp3など）を読み込むと、このスマホに保存されて再生できるようになります。</p>
 <label class="pb bkfile">${ic.spk} 音声ファイルを読み込む<input type="file" id="bkfile" accept="audio/*,.mp3,.m4a,.wav" hidden></label>
 <p class="bkhint">読み込むまでは、文をタップすると合成音声で読み上げます。</p></div>`;
- return top('教材リスニング','lis')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを再生"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm"><em class="th">${esc(p.src)}</em><em class="th">会話 ${p.w.length}文</em></span></div>
+ return top(`第${BK.p.ls}課 会話`,'bkles')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを再生"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm">${p.src?`<em class="th">${esc(p.src)}</em>`:''}<em class="th">会話 ${p.w.length}文</em></span></div>
 ${ctl}
 <div class="bkrow2 bkopt"><button class="mch ${ja?'on':''}" data-a="bkja" aria-pressed="${ja}">訳 ${ja?'表示中':'非表示'}</button><button class="mch ${lpy()?'on':''}" data-a="lpy" aria-pressed="${lpy()}">ピンイン ${lpy()?'表示中':'非表示'}</button></div>
-<div class="chat bkchat">${p.w.map((w,i)=>`<button class="bub bk ${w.sp=='台'?'r':''}" data-a="bkline" data-i="${i}"><small class="sp"><b class="bksp ${w.sp=='台'?'tw':'jp'}">${esc(w.sp)}</b></small><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span>${lpy()?`<span class="py">${pyC(w)}</span>`:''}<span class="zy">${zyS(w)}</span>${ja?`<small class="ja">${esc(w.j)}</small>`:''}</button>`).join('')}</div>
-${has?`<div class="row" style="justify-content:center;margin:16px 16px 0"><button class="btn" data-a="bkdel">この端末から音声を削除</button></div>`:''}
-<div class="row" style="justify-content:center;margin:16px"><button class="btn" data-a="nav" data-v="lis">もどる</button></div>`}
+<div class="chat bkchat">${p.w.map((w,i)=>`<button class="bub bk ${w.sp=='台'?'r':''}" data-a="${tm?'bkline':'sayw'}" data-i="${i}"><small class="sp"><b class="bksp ${w.sp=='台'?'tw':'jp'}">${esc(w.sp)}</b></small><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span>${lpy()?`<span class="py">${pyC(w)}</span>`:''}<span class="zy">${zyS(w)}</span>${ja?`<small class="ja">${esc(w.j)}</small>`:''}</button>`).join('')}</div>
+${tm&&has?`<div class="row" style="justify-content:center;margin:16px 16px 0"><button class="btn" data-a="bkdel">この端末から音声を削除</button></div>`:''}
+<div class="row" style="justify-content:center;margin:16px"><button class="btn" data-a="nav" data-v="bkles">もどる</button></div>`}
+function bkart(){const p=BK.p,ja=ST.bkJ===true;
+ return top(`第${p.ls}課 記事`,'bkles')+`<div class="lishd"><button class="bkt" data-a="bktitle" aria-label="タイトルを読み上げ"><span class="lt" lang="zh-Hant-TW">${hzC(p.tw)}</span>${lpy()?`<span class="bpy">${pyC(p.tw)}</span>`:''}<span class="zy bzy">${zyS(p.tw)}</span></button>${ja?`<span class="lj">${esc(p.tw.j)}</span>`:''}<span class="lm"><em class="th">本文のみ</em><em class="th">${p.w.length}文</em></span></div>
+<div class="plays" style="margin:4px 16px 4px"><button class="pb" id="plall" data-a="playall">${ic.spk} 合成音声で全部読む</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button></div>
+<div class="bkrow2 bkopt"><button class="mch ${ja?'on':''}" data-a="bkja" aria-pressed="${ja}">訳 ${ja?'表示中':'非表示'}</button><button class="mch ${lpy()?'on':''}" data-a="lpy" aria-pressed="${lpy()}">ピンイン ${lpy()?'表示中':'非表示'}</button></div>
+<p class="bkhint" style="padding:0 16px;margin-bottom:8px">文をタップすると合成音声で読み上げます。</p>
+<div class="list bkart">${p.w.map((w,i)=>`${w.pb&&i?'<div class="bkpara"></div>':''}<button class="li sent" data-a="sayw" data-i="${i}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div>${ja?`<small>${esc(w.j)}</small>`:''}</span></button>`).join('')}</div>
+<div class="row" style="justify-content:center;margin:16px"><button class="btn" data-a="nav" data-v="bkles">もどる</button></div>`}
 app.addEventListener('input',e=>{if(e.target.id=='bkpos'&&BK){bkEnsure();BK.drag=true;BA.currentTime=+e.target.value;BK.stop=null;BK.hold=false;const m=document.getElementById('bktm');if(m)m.textContent=bkFmt(+e.target.value)+' / '+bkFmt(BA.duration||BK.p.dur)}});
 app.addEventListener('change',e=>{if(e.target.id=='bkpos'&&BK){BK.drag=false;bkUI()}});
 app.addEventListener('change',e=>{if(e.target.id!='bkfile'||!BK)return;const f=e.target.files&&e.target.files[0];if(!f)return;const p=BK.p;
  bkPut(p.id,f).then(()=>{bkSet(p,f);BK.has=true;toast('音声を保存しました','var(--t3)');render()}).catch(()=>{bkSet(p,f);BK.has=true;toast('保存できなかったので、今回だけ再生できます','var(--t1)');render()})});
 try{indexedDB.deleteDatabase('huayu-mine')}catch(e){}
-function render(){app.innerHTML=({lis,lisplay,bkplay,monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();if(S.v=='bkplay'&&BK){bkBtn();BK.mi=null;bkUI()}}
+function render(){app.innerHTML=({lis,lisplay,bkplay,bkles,monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();if(S.v=='bkplay'&&BK&&bkTimed(BK.p)){bkBtn();BK.mi=null;bkUI()}}
 function go(v,o={}){if(v!=='bkplay'&&!BA.paused)BA.pause();if(SEQ.on){listPlaying=false;stopSeq();bgmDuck(false)}S={...S,...o,v};render();window.scrollTo(0,0)}
 function startQuiz(k){const set=k=='srch'?S.srSet:k=='weak'||k=='weakall'?weakSet(k=='weakall'):k=='today'?todaySet():k=='ta'?taSet():findSet(k);if(!set.w.length){go(k.startsWith('weak')?'weak':S.v);return}if(S.set!==set)S.lf=set.levels?0:-1;const w=curList(set).slice().sort(()=>Math.random()-.5).slice(0,set.ta?200:10);go('quiz',{set,q:w,i:0,p:[],sc:0,miss:[],combo:0});if(set.ta)taStart();setTimeout(()=>sayW(S.q[0]),250)}
 function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:var(--t${i%4+1});animation-delay:${Math.random()*.3}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),1600)}
