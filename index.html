@@ -2898,7 +2898,447 @@ const EX12=`還有|hai2 you3|それから・まだある
 時期|shi2 qi2|時期
 套|tao4|〜セット・〜着（スーツ）`;
 const ADDW5={"basicw:1": "還有 拜託", "basicw:2": "或者 不然", "basicw:3": "區別 過程 細節 關鍵 比方 順序 社會", "adv:2": "首先 剛好 通常", "adv:3": "難道 千萬 即使 無論 並且 然而 基本上 拼命 偶然 四處", "study:1": "國中 放學 文具", "study:2": "班長 詞典 初級 文法 春假 筆記", "study:3": "測試 詞彙 口試 動詞 筆試 實驗 報到 口語", "verb:2": "成為 點頭 排 提 記住 騙", "verb:3": "尊重 商量 招手 誤會 遵守 轉身 允許 調整 保存 放棄 逃 閉 安慰 防止 包括 保留 實現 停止 報警 模仿 碰見 對待 說服", "adj:2": "粗心 適合 糟糕 熱情 流利 傻", "adj:3": "友好 合理 黑暗 高級 便利 相似 耐心 公平", "feel:2": "夢想 感到 倒楣 難受", "feel:3": "印象 感情 感受 表情 氣氛 恨", "ingr:2": "花生 火腿", "ingr:3": "麵粉", "tastes:2": "夾 濃 泡", "jobs:2": "醫師", "jobs:3": "專家", "work:3": "人員", "job:2": "影本 表格 目標 申請", "job:3": "工資 名單 規定 接待 行業 經營 外行 出席 分析 技術", "country:2": "國際 首都", "country:3": "外交", "money:2": "收入 日用品", "money:3": "損失 印章 金額 包裝 風險", "trip:1": "門票", "trip:2": "夜景 身分證", "fest:1": "元旦", "fest:2": "過節", "weather:3": "氣象 水災 災難", "geo:2": "地面", "geo:3": "港口 天然", "place2:2": "商場", "place2:3": "窗口 建築 郊外", "dir:2": "地下 外頭", "dir:3": "中央", "trans:2": "乘客 人行道", "trans:3": "道路", "home:2": "電扇 床單", "home:3": "玻璃 地毯", "wear:2": "扇子", "wear:3": "尺寸", "chores:1": "家事", "chores:2": "沖 刷", "health:2": "吐 傷 維他命", "health:3": "手術", "bodyp:2": "汗", "bodyp:3": "身材", "sport:1": "遊戲", "sport:2": "愛好", "sport:3": "裁判", "friend:3": "少年", "net:2": "郵件", "net:3": "傳單 標題 放大 收看 電視台 事件 詩 悲劇", "time:2": "當時", "time:3": "定期 提前 時期", "meas:3": "套"};
-const ADDW2={"sport:1": "歌", "time:2": "日期", "job:2": "活動", "adv:3": "永遠", "verb:1": "停 轉", "verb:2": "感謝 出生 影響 進步", "adj:1": "夠 大聲", "basicw:2": "聲音 關係 有空", "net:3": "政治"};for(const kt in ADDW2)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW2[kt]).trim();for(const kt in ADDW3)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW3[kt]).trim();for(const kt in ADDW4)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW4[kt]).trim();for(const kt in ADDW5)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW5[kt]).trim();
+const EX13=`東西|dong1 xi1*|もの
+可是|ke3 shi4|でも
+這樣|zhe4 yang4|このように
+哪些|na3 xie1|どれ（複数）
+請問|qing3 wen4|おたずねします
+加油|jia1 you2|がんばれ
+那樣|na4 yang4|あのように
+比如|bi3 ru2|たとえば
+結果|jie2 guo3|結果・結局
+例子|li4 zi3*|例
+好處|hao3 chu4|よい点
+壞處|huai4 chu4|悪い点
+想法|xiang3 fa3|考え
+主要|zhu3 yao4|主な・主に
+人們|ren2 men2*|人々
+一切|yi1 qie4|すべて
+根據|gen1 ju4|〜によると・根拠
+優點|you1 dian3|長所
+道理|dao4 li3|道理
+話題|hua4 ti2|話題
+內容|nei4 rong2|内容
+目的|mu4 di4|目的
+意外|yi4 wai4|意外・事故
+意義|yi4 yi4|意義
+重點|zhong4 dian3|ポイント
+理想|li3 xiang3|理想
+自由|zi4 you2|自由
+秘密|mi4 mi4|秘密
+慢慢|man4 man4|ゆっくり
+趕快|gan3 kuai4|急いで
+忽然|hu1 ran2|ふいに
+互相|hu4 xiang1|お互いに
+立刻|li4 ke4|すぐに
+好好|hao3 hao3|ちゃんと・よく
+差一點|cha4 yi1 dian3|もう少しで
+至少|zhi4 shao3|少なくとも
+順便|shun4 bian4|ついでに
+曾經|ceng2 jing1|かつて
+重新|chong2 xin1|改めて
+實在|shi2 zai4|本当に
+十分|shi2 fen1|非常に
+只有|zhi3 you3|〜だけ
+準時|zhun3 shi2|時間どおりに
+只要|zhi3 yao4|〜さえすれば
+無法|wu2 fa3|〜できない
+特地|te4 di4|わざわざ
+反而|fan3 er2|かえって
+甚至|shen4 zhi4|さらには
+似乎|si4 hu1|〜らしい
+簡直|jian3 zhi2|まるで
+畢竟|bi4 jing4|なんといっても
+絕對|jue2 dui4|絶対に
+幸好|xing4 hao3|幸い
+因此|yin1 ci3|そのため
+於是|yu2 shi4|そこで
+由於|you2 yu2|〜により
+暫時|zan4 shi2|しばらく
+不斷|bu4 duan4|絶えず
+不管|bu4 guan3|〜にかかわらず
+相當|xiang1 dang1|かなり
+前年|qian2 nian2|おととし
+秒|miao3|秒
+目前|mu4 qian2|目下
+之前|zhi1 qian2|〜の前
+之後|zhi1 hou4|〜の後
+日子|ri4 zi3*|日・暮らし
+改天|gai3 tian1|後日
+年齡|nian2 ling2|年齢
+年代|nian2 dai4|年代
+古代|gu3 dai4|古代
+當天|dang1 tian1|その日
+歲|sui4|〜歳
+以上|yi3 shang4|以上
+以下|yi3 xia4|以下
+公尺|gong1 chi3|メートル
+公分|gong1 fen1|センチ
+公克|gong1 ke4|グラム
+斤|jin1|斤（約600g）
+坪|ping2|坪（面積）
+層|ceng2|〜階・〜層
+場|chang3|〜回（試合・映画）
+根|gen1|〜本（細いもの）
+朵|duo3|〜輪（花）
+篇|pian1|〜編（文章）
+頓|dun4|〜回（食事）
+堂|tang2|〜コマ（授業）
+串|chuan4|〜房・〜串
+架|jia4|〜機・〜台
+男|nan2|男
+女|nv3|女
+人|ren2|人
+兒童|er2 tong2|児童
+舅媽|jiu4 ma1|おば（母の兄弟の妻）
+夫婦|fu1 fu4|夫婦
+家長|jia1 zhang3|保護者
+各位|ge4 wei4|みなさん
+女士|nv3 shi4|〜さん（女性）・レディ
+本人|ben3 ren2|本人
+姑娘|gu1 niang2*|娘さん
+敵人|di2 ren2|敵
+騙子|pian4 zi3*|詐欺師
+青少年|qing1 shao4 nian2|青少年
+明星|ming2 xing1|スター
+歌星|ge1 xing1|人気歌手
+商人|shang1 ren2|商人
+主婦|zhu3 fu4|主婦
+教練|jiao4 lian4|コーチ
+職員|zhi2 yuan2|職員
+主任|zhu3 ren4|主任
+助理|zhu4 li3|アシスタント
+字|zi4|字
+筆|bi3|ペン
+高中|gao1 zhong1|高校
+考|kao3|試験を受ける
+對話|dui4 hua4|対話
+會話|hui4 hua4|会話
+課文|ke4 wen2|本文
+生字|sheng1 zi4|新出単語
+聽力|ting1 li4|リスニング
+念書|nian4 shu1|勉強する
+用功|yong4 gong1|よく勉強する
+名詞|ming2 ci2|名詞
+教育|jiao4 yu4|教育
+研究|yan2 jiu4|研究
+資料|zi1 liao4|資料
+課程|ke4 cheng2|課程
+課堂|ke4 tang2|教室・授業
+禮堂|li3 tang2|講堂
+知識|zhi1 shi4|知識
+微笑|wei2 xiao4|ほほえむ
+輕鬆|qing1 song1|気楽な
+幸運|xing4 yun4|幸運な
+嚇一跳|xia4 yi1 tiao4|びっくりする
+煩惱|fan2 nao3|悩む
+驕傲|jiao1 ao4|誇り・傲慢な
+得意|de2 yi4|得意げな
+激動|ji1 dong4|興奮する
+痛苦|tong4 ku3|苦痛
+失戀|shi1 lian4|失恋する
+戀愛|lian4 ai4|恋愛
+發脾氣|fa1 pi2 qi4|かんしゃくを起こす
+願望|yuan4 wang4|願い
+運氣|yun4 qi4|運
+信心|xin4 xin1|自信
+自信|zi4 xin4|自信
+帥|shuai4|かっこいい
+難看|nan2 kan4|みっともない
+醜|chou3|醜い
+有意思|you3 yi4 si1*|おもしろい
+怪|guai4|変な
+豐富|feng1 fu4|豊富な
+正確|zheng4 que4|正確な
+急|ji2|急いでいる
+親切|qin1 qie4|親切な
+嚴重|yan2 zhong4|深刻な
+仔細|zi3 xi4|細かい・注意深い
+兇|xiong1|こわい・きつい
+整齊|zheng3 qi2|きちんとした
+平安|ping2 an1|無事な
+相同|xiang1 tong2|同じ
+相反|xiang1 fan3|反対の
+陌生|mo4 sheng1|見知らぬ
+熟悉|shu2 xi1|よく知っている
+誇張|kua1 zhang1|大げさな
+糊塗|hu2 tu2*|ぼんやりした
+明顯|ming2 xian3|明らかな
+偉大|wei3 da4|偉大な
+古老|gu3 lao3|古い
+樂觀|le4 guan1|楽観的な
+寶貴|bao3 gui4|貴重な
+良好|liang2 hao3|良好な
+可惡|ke3 wu4|憎らしい
+詳細|xiang2 xi4|詳しい
+優秀|you1 xiu4|優秀な
+幽默|you1 mo4|ユーモアのある
+英俊|ying1 jun4|ハンサムな
+開朗|kai1 lang3|ほがらかな
+大方|da4 fang1|気前がいい
+謙虛|qian1 xu1|謙虚な
+孝順|xiao4 shun4|親孝行な
+懂事|dong3 shi4|ものわかりがいい
+獨特|du2 te4|独特な
+珍貴|zhen1 gui4|貴重な
+有效|you3 xiao4|有効な
+美好|mei3 hao3|すばらしい
+迷人|mi2 ren2|魅力的な
+激烈|ji1 lie4|激しい
+普遍|pu3 bian4|一般的な
+低|di1|低い
+強|qiang2|強い
+弱|ruo4|弱い
+窮|qiong2|貧しい
+醒|xing3|目が覚める
+飛|fei1|飛ぶ
+貼|tie1|貼る
+分開|fen1 kai1|分ける・離れる
+流汗|liu2 han4|汗をかく
+改變|gai3 bian4|変える
+摸|mo1|さわる
+翻|fan1|めくる・ひっくり返す
+遇到|yu4 dao4|出会う
+陪|pei2|付き添う
+查|cha2|調べる
+聊|liao2|おしゃべりする
+得到|de2 dao4|得る
+填|tian2|記入する
+剩|sheng4|残る
+破|po4|破れる・破れた
+擺|bai3|並べる・置く
+吵架|chao3 jia4|口げんかする
+抽|chou1|（たばこを）吸う・引く
+吹|chui1|吹く
+存|cun2|ためる・保存する
+訂|ding4|予約する
+敢|gan3|〜する勇気がある
+趕|gan3|急ぐ・追う
+活|huo2|生きる
+擠|ji3|混む・押し込む
+繼續|ji4 xu4|続ける
+舉手|ju3 shou3|手を挙げる
+練|lian4|練習する
+碰到|peng4 dao4|出くわす
+讓|rang4|〜させる・ゆずる
+扔|reng1|投げる・捨てる
+燒|shao1|燃やす・熱が出る
+抬|tai2|持ち上げる
+推|tui1|押す
+完成|wan2 cheng2|完成する
+響|xiang3|鳴る
+想到|xiang3 dao4|思いつく
+演|yan3|演じる
+養|yang3|飼う・養う
+咬|yao3|かむ
+照|zhao4|照らす・（写真を）撮る
+指|zhi3|指さす
+祝|zhu4|祈る・祝う
+抓|zhua1|つかむ
+長大|zhang3 da4|大きくなる
+拍|pai1|たたく・撮る
+辦|ban4|処理する
+碰|peng4|ぶつかる・さわる
+罵|ma4|ののしる
+代替|dai4 ti4|代わりにする
+提供|ti2 gong1|提供する
+溝通|gou1 tong1|意思疎通する
+購買|gou4 mai3|購入する
+參考|can1 kao3|参考にする
+接觸|jie1 chu4|接する
+理解|li3 jie3|理解する
+吸引|xi1 yin3|引きつける
+培養|pei2 yang3|育てる
+替|ti4|〜のために・代わる
+接受|jie1 shou4|受け入れる
+發明|fa1 ming2|発明する
+失去|shi1 qu4|失う
+保護|bao3 hu4|保護する
+避免|bi4 mian3|避ける
+答應|da1 ying4*|承諾する
+負責|fu4 ze2|責任を負う
+改善|gai3 shan4|改善する
+蓋|gai4|建てる・ふたをする
+趕上|gan3 shang4|間に合う
+合作|he2 zuo4|協力する
+加入|jia1 ru4|加入する
+減少|jian3 shao3|減らす
+增加|zeng1 jia1|増える
+降低|jiang4 di1|下げる
+提高|ti2 gao1|高める
+舉行|ju3 xing2|行う（式などを）
+舉辦|ju3 ban4|開催する
+拒絕|ju4 jue2|断る
+克服|ke4 fu2|克服する
+利用|li4 yong4|利用する
+聯絡|lian2 luo4|連絡する
+領|ling3|受け取る
+批評|pi1 ping2|批判する
+破壞|po4 huai4|壊す
+欺負|qi1 fu4*|いじめる
+搶|qiang3|奪う
+請教|qing3 jiao4|教えを請う
+忍|ren3|がまんする
+認得|ren4 de2*|見覚えがある
+通過|tong1 guo4|通る・合格する
+推薦|tui1 jian4|推薦する
+想像|xiang3 xiang4|想像する
+欣賞|xin1 shang3|鑑賞する
+修改|xiu1 gai3|修正する
+尋找|xun2 zhao3|探す
+邀請|yao1 qing3|招待する
+引起|yin3 qi3|引き起こす
+原諒|yuan2 liang4|許す
+閱讀|yue4 du2|読む（読解）
+造成|zao4 cheng2|引き起こす
+摘|zhai1|摘む
+掌握|zhang3 wo4|把握する
+招待|zhao1 dai4|もてなす
+證明|zheng4 ming2|証明する
+追求|zhui1 qiu2|追い求める
+等待|deng3 dai4|待つ
+抵達|di3 da2|到着する
+調查|diao4 cha2|調査する
+訪問|fang3 wen4|訪問する
+創造|chuang4 zao4|創造する
+存在|cun2 zai4|存在する
+思考|si1 kao3|考える
+形容|xing2 rong2|形容する
+祝福|zhu4 fu2|祝福する
+米飯|mi3 fan4|ごはん
+麵條|mian4 tiao2|麺
+西餐|xi1 can1|洋食
+中餐|zhong1 can1|中華料理
+米粉|mi3 fen3|ビーフン
+餅|bing3|（平たい）焼き菓子・おやき
+紅豆|hong2 dou4|あずき
+奶|nai3|ミルク
+冰塊|bing1 kuai4|氷
+蔬菜|shu1 cai4|野菜
+餐桌|can1 zhuo1|食卓
+瓶子|ping2 zi3*|びん
+流血|liu2 xie3|出血する
+體力|ti3 li4|体力
+毛病|mao2 bing4|故障・持病・悪い癖
+營養|ying2 yang3|栄養
+身高|shen1 gao1|身長
+體重|ti3 zhong4|体重
+眼淚|yan3 lei4|涙
+身上|shen1 shang4|体に・身につけて
+全身|quan2 shen1|全身
+上衣|shang4 yi1|上着・トップス
+皮鞋|pi2 xie2|革靴
+香水|xiang1 shui3|香水
+口袋|kou3 dai4|ポケット
+服裝|fu2 zhuang1|服装
+鬧鐘|nao4 zhong1|目覚まし時計
+馬桶|ma3 tong3|便器
+櫃子|gui4 zi3*|戸棚
+院子|yuan4 zi3*|中庭
+書架|shu1 jia4|本棚
+箱子|xiang1 zi3*|箱・スーツケース
+音響|yin1 xiang3|オーディオ
+廣場|guang3 chang3|広場
+卡車|ka3 che1|トラック
+公路|gong1 lu4|道路（幹線）
+鐵路|tie3 lu4|鉄道
+車禍|che1 huo4|交通事故
+班機|ban1 ji1|（飛行機の）便
+輪胎|lun2 tai1|タイヤ
+航空|hang2 kong1|航空
+海灘|hai3 tan1|ビーチ
+草地|cao3 di4|芝生
+樹木|shu4 mu4|樹木
+田|tian2|田畑
+玫瑰|mei2 gui1*|バラ
+植物|zhi2 wu4|植物
+碼頭|ma3 tou2|埠頭
+草原|cao3 yuan2|草原
+土地|tu3 di4|土地
+山區|shan1 qu1|山間部
+陽光|yang2 guang1|日光
+陰|yin1|曇った
+外邊|wai4 bian1|外側
+裡邊|li3 bian1|内側
+東北|dong1 bei3|北東
+西北|xi1 bei3|北西
+東南|dong1 nan2|南東
+西南|xi1 nan2|南西
+中部|zhong1 bu4|中部
+底下|di3 xia4|下
+東方|dong1 fang1|東方
+西方|xi1 fang1|西洋・西方
+周圍|zhou1 wei2|周り
+身邊|shen1 bian1|身の回り・そば
+面前|mian4 qian2|目の前
+遊客|you2 ke4|観光客
+地點|di4 dian3|場所
+古蹟|gu3 ji1|史跡
+地攤|di4 tan1|露店
+蟲子|chong2 zi3*|虫
+講價|jiang3 jia4|値段交渉する
+零用錢|ling2 yong4 qian2|おこづかい
+省錢|sheng3 qian2|節約する
+牌子|pai2 zi3*|ブランド・看板
+物價|wu4 jia4|物価
+產品|chan3 pin3|製品
+品質|pin3 zhi2|品質
+投資|tou2 zi1|投資する
+發財|fa1 cai2|金持ちになる
+生意|sheng1 yi4*|商売
+部門|bu4 men2|部署
+能力|neng2 li4|能力
+商業|shang1 ye4|商業
+貿易|mao4 yi4|貿易
+經費|jing1 fei4|経費
+手續|shou3 xu4|手続き
+證書|zheng4 shu1|証明書
+責任|ze2 ren4|責任
+任務|ren4 wu4|任務
+事業|shi4 ye4|事業
+設備|she4 bei4|設備
+效果|xiao4 guo3|効果
+電池|dian4 chi2|電池
+連續劇|lian2 xu4 ju4|連続ドラマ
+信箱|xin4 xiang1|郵便受け・メールボックス
+郵票|you2 piao4|切手
+相機|xiang4 ji1|カメラ
+日記|ri4 ji4|日記
+笑話|xiao4 hua4|冗談・笑い話
+廣告|guang3 gao4|広告
+收音機|shou1 yin1 ji1|ラジオ
+海報|hai3 bao4|ポスター
+錄音|lu4 yin1|録音する
+戲劇|xi4 ju4|演劇
+相聲|xiang4 sheng1*|漫才（相声）
+聽眾|ting1 zhong4|聴衆
+讀者|du2 zhe3|読者
+慢跑|man4 pao3|ジョギング
+野餐|ye3 can1|ピクニック
+娃娃|wa2 wa2|人形
+球賽|qiu2 sai4|球技の試合
+球員|qiu2 yuan2|選手
+功夫|gong1 fu1*|カンフー・腕前
+合唱|he2 chang4|合唱
+樂團|yue4 tuan2|バンド
+演出|yan3 chu1|公演する
+觀眾|guan1 zhong4|観客
+節日|jie2 ri4|祝日
+婚禮|hun1 li3|結婚式
+傳統|chuan2 tong3|伝統
+約會|yue1 hui4|デート
+煙火|yan1 huo3|花火
+團圓|tuan2 yuan2|（家族が）集まる
+風俗|feng1 su2|風習
+紀念|ji4 nian4|記念
+宗教|zong1 jiao4|宗教
+佛教|fo2 jiao4|仏教
+基督教|ji1 du1 jiao4|キリスト教
+國王|guo2 wang2|国王
+總統|zong3 tong3|総統・大統領
+人民|ren2 min2|人民`;
+const ADDW6={"basicw:1": "東西 可是 這樣 哪些 請問 加油", "basicw:2": "那樣 比如 結果 例子 好處 壞處 想法 主要 人們", "basicw:3": "一切 根據 優點 道理 話題 內容 目的 意外 意義 重點 理想 自由 秘密", "adv:1": "慢慢 趕快", "adv:2": "忽然 互相 立刻 好好 差一點 至少 順便 曾經 重新 實在 十分 只有 準時", "adv:3": "只要 無法 特地 反而 甚至 似乎 簡直 畢竟 絕對 幸好 因此 於是 由於 暫時 不斷 不管 相當", "time:1": "前年 秒", "time:2": "目前 之前 之後 日子 改天 年齡", "time:3": "年代 古代 當天", "number:1": "歲", "number:2": "以上 以下 公尺 公分 公克 斤", "number:3": "坪", "meas:2": "層 場 根", "meas:3": "朵 篇 頓 堂 串 架", "family:1": "男 女 人", "family:2": "兒童 舅媽", "family:3": "夫婦 家長", "friend:2": "各位 女士", "friend:3": "本人 姑娘 敵人 騙子 青少年", "jobs:2": "明星 歌星 商人 主婦", "jobs:3": "教練", "work:2": "職員", "work:3": "主任 助理", "study:1": "字 筆 高中 考", "study:2": "對話 會話 課文 生字 聽力 念書 用功", "study:3": "名詞 教育 研究 資料 課程 課堂 禮堂 知識", "feel:2": "微笑 輕鬆 幸運 嚇一跳", "feel:3": "煩惱 驕傲 得意 激動 痛苦 失戀 戀愛 發脾氣 願望 運氣 信心 自信", "adj:1": "帥 難看 醜 有意思", "adj:2": "怪 豐富 正確 急 親切 嚴重 仔細 兇 整齊 平安 相同 相反", "adj:3": "陌生 熟悉 誇張 糊塗 明顯 偉大 古老 樂觀 寶貴 良好 可惡 詳細 優秀 幽默 英俊 開朗 大方 謙虛 孝順 懂事 獨特 珍貴 有效 美好 迷人 激烈 普遍", "opp:1": "低", "opp:2": "強 弱 窮", "verb:1": "醒 飛", "verb:2": "貼 分開 流汗 改變 摸 翻 遇到 陪 查 聊 得到 填 剩 破 擺 吵架 抽 吹 存 訂 敢 趕 活 擠 繼續 舉手 練 碰到 讓 扔 燒 抬 推 完成 響 想到 演 養 咬 照 指 祝 抓 長大 拍 辦 碰 罵", "verb:3": "代替 提供 溝通 購買 參考 接觸 理解 吸引 培養 替 接受 發明 失去 保護 避免 答應 負責 改善 蓋 趕上 合作 加入 減少 增加 降低 提高 舉行 舉辦 拒絕 克服 利用 聯絡 領 批評 破壞 欺負 搶 請教 忍 認得 通過 推薦 想像 欣賞 修改 尋找 邀請 引起 原諒 閱讀 造成 摘 掌握 招待 證明 追求 等待 抵達 調查 訪問 創造 存在 思考 形容 祝福", "dish:1": "米飯", "dish:2": "麵條 西餐 中餐 米粉", "snack:2": "餅", "sweet:2": "紅豆", "drink:1": "奶", "drink:2": "冰塊", "ingr:2": "蔬菜", "tastes:2": "餐桌 瓶子", "health:2": "流血", "health:3": "體力 毛病 營養", "bodyp:2": "身高 體重 眼淚 身上", "bodyp:3": "全身", "wear:1": "上衣", "wear:2": "皮鞋 香水 口袋", "wear:3": "服裝", "home:1": "鬧鐘", "home:2": "馬桶 櫃子 院子 書架 箱子", "home:3": "音響", "place2:2": "廣場", "trans:2": "卡車", "trans:3": "公路 鐵路 車禍 班機 輪胎 航空", "geo:2": "海灘 草地 樹木 田 玫瑰 植物", "geo:3": "碼頭 草原 土地 山區", "weather:2": "陽光 陰", "dir:1": "外邊 裡邊", "dir:2": "東北 西北 東南 西南 中部 底下", "dir:3": "東方 西方 周圍 身邊 面前", "trip:2": "遊客 地點", "trip:3": "古蹟", "shops:2": "地攤", "animal:2": "蟲子", "money:2": "講價 零用錢 省錢 牌子", "money:3": "物價 產品 品質 投資 發財", "job:2": "生意 部門 能力", "job:3": "商業 貿易 經費 手續 證書 責任 任務 事業 設備 效果", "net:2": "電池 連續劇 信箱 郵票 相機 日記 笑話 廣告", "net:3": "收音機 海報 錄音 戲劇 相聲 聽眾 讀者", "sport:1": "慢跑 野餐 娃娃", "sport:2": "球賽 球員 功夫", "sport:3": "合唱 樂團 演出 觀眾", "fest:2": "節日 婚禮 傳統 約會 煙火", "fest:3": "團圓 風俗 紀念 宗教 佛教 基督教", "country:2": "國王", "country:3": "總統 人民"};
+const ADDW2={"sport:1": "歌", "time:2": "日期", "job:2": "活動", "adv:3": "永遠", "verb:1": "停 轉", "verb:2": "感謝 出生 影響 進步", "adj:1": "夠 大聲", "basicw:2": "聲音 關係 有空", "net:3": "政治"};for(const kt in ADDW2)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW2[kt]).trim();for(const kt in ADDW3)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW3[kt]).trim();for(const kt in ADDW4)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW4[kt]).trim();for(const kt in ADDW5)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW5[kt]).trim();for(const kt in ADDW6)ADDW[kt]=((ADDW[kt]||'')+' '+ADDW6[kt]).trim();
 for(const kt in ADDW){const [k,t]=kt.split(':');for(const c of CAT)for(const g of c.g)if(g[0]==k){if(LVX[k]){g[2]=g[2]+' | '+LVX[k];delete LVX[k]}const p=g[2].split('|').map(x=>x.trim());while(p.length<3)p.push('');p[t-1]=(p[t-1]+' '+ADDW[kt]).trim();while(p.length&&!p[p.length-1])p.pop();g[2]=p.join(' | ')}}
 CAT.forEach(c=>c.g.forEach(g=>{if(g[0]=='net')g[1]='スマホ・ネット・読み物'}));
 /* --- 単語の解析 --- */
@@ -2906,7 +3346,7 @@ const DICT={};
 const isH=c=>/[㐀-鿿]/.test(c);
 const parse=(r,keep)=>{const[h,p,j]=r.split('|');const sy=p.split(' ').map(x=>{const n=x.endsWith('*');x=x.replace('*','');return{b:x.slice(0,-1).replace('v','ü'),t:+x.slice(-1),n}});const w={h,ch:Array.from(h).filter(isH),sy,j};if(!keep)DICT[h]=DICT[h]||w;return w};
 LV.forEach((l,i)=>{l.k='lv'+(i+1);l.id=i+1;l.t=`Lv.${i+1} ${l.n}`;l.par='base';l.w=l.d.split('\n').map(r=>parse(r))});
-[EX,EX2,EX3,EX4,EX5,EX6,EX8,EX9,EX10,EX11,EX12].forEach(x=>x.split('\n').forEach(r=>parse(r)));
+[EX,EX2,EX3,EX4,EX5,EX6,EX8,EX9,EX10,EX11,EX12,EX13].forEach(x=>x.split('\n').forEach(r=>parse(r)));
 const GS=[];
 CAT.forEach(c=>{c.sets=c.g.map(([k,n,l,note])=>{if(LVX[k])l=l+' | '+LVX[k];const z={k:'g_'+k,t:n,col:c.col,par:'cat:'+c.k,note,sent:c.sent||c.talk,talk:c.talk,
  w:c.talk?l.split('\n').map(r=>{const i=r.indexOf('|');const w=parse(r.slice(i+1),1);w.sp=r.slice(0,i);return w}):c.sent?l.split('\n').map(r=>parse(r,1)):l.replace(/\|/g,' ').split(/\s+/).filter(Boolean).map(h=>DICT[h]).filter(Boolean)};if(!c.sent&&!c.talk&&l.includes('|')){z.levels=l.split('|').map(x=>x.trim().split(/\s+/).filter(Boolean).map(h=>DICT[h]).filter(Boolean))}GS.push(z);return z})});
