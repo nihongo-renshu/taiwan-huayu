@@ -5296,7 +5296,7 @@ const BKVRAW={'8a':`先上啤酒再說|xian1 shang4 pi2 jiu3 zai4 shuo1|とり�
 作結|zuo4 jie2|締めくくる
 放置|fang4 zhi4|置く
 自助吧|zi4 zhu4 ba1|セルフサービスコーナー`};
-const BKV={};Object.entries(BKVRAW).forEach(([n,l])=>{const ln=parseInt(n),ty=n.slice(-1),z={k:'bkv'+n,t:`第${ln}課 ${ty=='a'?'記事':'会話'}の単語・表現`,ls:ln,ty,col:'var(--t2)',par:'bkles',w:l.split('\n').map(r=>{const h=r.split('|')[0];return DICT[h]||parse(r)})};BKV[n]=z;GS.push(z)});
+const BKV={};Object.entries(BKVRAW).forEach(([n,l])=>{const ln=parseInt(n),ty=n.slice(-1),z={k:'bkv'+n,t:`第${ln}課 ${ty=='a'?'記事':'会話'}の単語・表現`,ls:ln,ty,col:'var(--t2)',par:'bkles',w:l.split('\n').map(r=>{const h=r.split('|')[0];return DICT[h]||parse(r)})};z.neu=z.w.some(w=>w.sy.some(s=>s.t==5));BKV[n]=z;GS.push(z)});
 let BOOK=null,BK=null;
 const bkTimed=p=>p.ty=='talk'&&!!p.tt&&p.w.every(w=>w.s!=null);
 const bkAll=()=>BOOK||(BOOK=BOOKRAW.map(p=>({...p,tw:parse(p.t,1),w:p.l.map(r=>Object.assign(parse(r[1],1),{sp:r[0],s:r[2],e:r[3],pb:r[4]}))})));
