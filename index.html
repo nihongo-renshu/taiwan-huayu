@@ -473,7 +473,7 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .bkchat{margin-top:6px}
 .bktab{display:flex;gap:0;margin:0 16px 12px;border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--line)}.bktab button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font-weight:900;font-size:16px}.bktab button+button{border-left:3px solid var(--line)}.bktab button.on{background:var(--sun);color:#2b2140}
 .bkna{opacity:.55;box-shadow:none}
-.bkpara{height:10px}.bkctl .plays{flex-wrap:wrap;justify-content:flex-start}
+.bkpara{height:10px}.lisc.bkvc{margin:-4px 0 6px 18px;padding:8px 12px;box-shadow:0 3px 0 var(--line);border-width:2.5px}.lisc.bkvc .lj{font-size:13px}.lisc.bkvc .lm{width:100%;align-items:center}.lisc.bkvc .stars{margin-left:auto}.bkctl .plays{flex-wrap:wrap;justify-content:flex-start}
 .bkart .zy>span,.bub.bk .zy>span,.bkt .zy>span{white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -4283,9 +4283,84 @@ const BOOKRAW=[{id:'A1',ls:1,ty:'art',src:'',
  ['日','有這麼多選擇啊，那麼應該沒有什麼人帶便當吧？|you3 zhe4 me5 duo1 xuan3 ze2 a5 na4 me5 ying1 gai1 mei2 you3 shen2 me5 ren2 dai4 bian4 dang1 ba5|選択肢が多いんだね。じゃあお弁当を持ってくる人もいない？',71.45,76.5],
  ['台','不同職業的狀況差滿多的，經常需要外出或工作時間不固定的人不會帶便當，但是內勤職務的人，還是有不少人會帶便當。特別為了便當而下廚的人比較少，當然也不是沒有啦，通常活用一下晚餐的剩菜，或是外食的時候吃不完打包回來，其實都很方便。|bu4 tong2 zhi2 ye4 de5 zhuang4 kuang4 cha1 man3 duo1 de5 jing1 chang2 xu1 yao4 wai4 chu1 huo4 gong1 zuo4 shi2 jian1 bu4 gu4 ding4 de5 ren2 bu4 hui4 dai4 bian4 dang1 dan4 shi4 nei4 qin2 zhi2 wu4 de5 ren2 hai2 shi4 you3 bu4 shao3 ren2 hui4 dai4 bian4 dang1 te4 bie2 wei4 le5 bian4 dang1 er2 xia4 chu2 de5 ren2 bi3 jiao4 shao3 dang1 ran2 ye3 bu4 shi4 mei2 you3 la5 tong1 chang2 huo2 yong4 yi1 xia4 wan3 can1 de5 sheng4 cai4 huo4 shi4 wai4 shi2 de5 shi2 hou4* chi1 bu4 wan2 da3 bao1 hui2 lai2 qi2 shi2 dou1 hen3 fang1 bian4|職種によって状況はかなり違う。外出や不規則な時間帯が多い職業の人はまず持ってこない。でも内勤の場合、お弁当持参派もけっこう多い。自炊している人ももちろんいるけど、お弁当のためだけに作る人は少ないかな。夕飯の余りを活用したり、外食したときに食べきれなかった持ち帰りを詰めたりしたら便利でしょう？',76.9,101.95],
  ['日','話說，台灣的餐廳連熱湯都可以讓人外帶吧？不讓湯漏出來的打包手法太厲害，我都看傻了。|hua4 shuo1 tai2 wan1 de5 can1 ting1 lian2 re4 tang1 dou1 ke3 yi3 rang4 ren2 wai4 dai4 ba5 bu4 rang4 tang1 lou4 chu1 lai2 de5 da3 bao1 shou3 fa3 tai4 li4 hai4 wo3 dou1 kan4 sha3 le5|そういえば、台湾のレストランでは、スープでさえもお持ち帰りさせてくれるよね。漏れないようにするのがすごく上手でびっくりした。',102.7,112.0]
+ ]},
+{id:'B5',ls:5,ty:'talk',src:'CD1-05',dur:98.7,
+ t:'濕氣太重，打掃衛浴很辛苦？|shi1 qi4 tai4 zhong4 da3 sao3 wei4 yu4 hen3 xin1 ku3|湿気が高いと水回りの掃除が大変？',tt:[0.4,4.05],
+ l:[
+ ['日','台灣濕氣這麼重，要花很多心力打掃衛浴空間吧？|tai2 wan1 shi1 qi4 zhe4 me5 zhong4 yao4 hua1 hen3 duo1 xin1 li4 da3 sao3 wei4 yu4 kong1 jian1 ba5|湿気が高いから、水回りの掃除は特に気を使うんじゃない？',4.57,9.9],
+ ['台','其實沒有特別在意耶！頂多做到經常打掃，把水氣擦掉而已。|qi2 shi2 mei2 you3 te4 bie2 zai4 yi4 ye2 ding3 duo1 zuo4 dao4 jing1 chang2 da3 sao3 ba3 shui3 qi4 ca1 diao4 er2 yi3|特に意識したことはないけど、こまめに掃除したり水分を拭き取ったりするぐらいかな。',10.17,16.4],
+ ['日','不過跟日本比起來，台灣在廚房裝烘碗機的機率好高喔！|bu4 guo4 gen1 ri4 ben3 bi3 qi3 lai2 tai2 wan1 zai4 chu2 fang2 zhuang1 hong1 wan3 ji1 de5 ji1 lv4 hao3 gao1 o5|そういえば日本に比べると、台湾の台所には食器乾燥機が付いている確率が高いよね。',16.64,22.5],
+ ['台','最近很多家庭式系統廚具都會內裝，因為很難自然放乾。|zui4 jin4 hen3 duo1 jia1 ting2 shi4 xi4 tong3 chu2 ju4 dou1 hui4 nei4 zhuang1 yin1 wei4 hen3 nan2 zi4 ran2 fang4 gan1|ファミリータイプだと最近は付いていることが多いかな。自然乾燥しづらいから。',22.55,28.95],
+ ['日','廚餘也很難清理嗎？|chu2 yu2 ye3 hen3 nan2 qing1 li3 ma5|生ごみの処理も大変？',29.0,31.3],
+ ['台','在台灣每天早晚都會有垃圾車來收可燃垃圾，垃圾車來的時候，大家要親自出去丟，只要不錯過時機，家裡就不會囤積垃圾。而且某些大樓會有冷凍廚餘的設備。|zai4 tai2 wan1 mei3 tian1 zao3 wan3 dou1 hui4 you3 le4 se4 che1 lai2 shou1 ke3 ran2 le4 se4 le4 se4 che1 lai2 de5 shi2 hou4* da4 jia1 yao4 qin1 zi4 chu1 qu4 diu1 zhi3 yao4 bu4 cuo4 guo4 shi2 ji1 jia1 li3 jiu4 bu4 hui4 tun2 ji1 le4 se4 er2 qie3 mou3 xie1 da4 lou2 hui4 you3 leng3 dong4 chu2 yu2 de5 she4 bei4|台湾は毎朝、毎晩、可燃ごみ用のごみ収集車が来るの。収集車が来たら、みんなそれぞれ直接捨てに行くわけだけど、そのタイミングを外さなければ家にごみはたまらないよ。あとは、建物によっては生ごみを冷凍してくれる設備があることも。',31.34,48.1],
+ ['日','哇！好方便，有動腦筋在想呢！不過需要直接去丟，代表沒有垃圾場嗎？|wa1 hao3 fang1 bian4 you3 dong4 nao3 jin1 zai4 xiang3 ne5 bu4 guo4 xu1 yao4 zhi2 jie1 qu4 diu1 dai4 biao3 mei2 you3 le4 se4 chang3 ma5|へえ、便利だね。さすが考えられてる。でも、直接捨てに行くってことは、ごみ集積所はないの？',48.13,56.7],
+ ['台','嗯，台灣沒有像日本那樣給社區統一丟垃圾的地方。某些社區大樓會有室內的垃圾分類場，交由管理員處理，不過大多數人還是要親自去丟。|en4 tai2 wan1 mei2 you3 xiang4 ri4 ben3 na4 yang4 gei3 she4 qu1 tong3 yi1 diu1 le4 se4 de5 di4 fang1 mou3 xie1 she4 qu1 da4 lou2 hui4 you3 shi4 nei4 de5 le4 se4 fen1 lei4 chang3 jiao1 you2 guan3 li3 yuan2 chu3 li3 bu4 guo4 da4 duo1 shu4 ren2 hai2 shi4 yao4 qin1 zi4 qu4 diu1|うん、日本のような地域ごとに捨てられる場所はないよ。一部の住宅は、建物内に設けられた分別場所があって、管理人が出してくれることもあるけど、各人が出しに行くのが一般的。',57.05,71.75],
+ ['日','而且台灣是不是有淋浴間和廁所很近的浴室？洗澡的時候會把馬桶弄濕的那種程度。|er2 qie3 tai2 wan1 shi4 bu4* shi4 you3 lin2 yu4 jian1 he2 ce4 suo3 hen3 jin4 de5 yu4 shi4 xi3 zao3 de5 shi2 hou4* hui4 ba3 ma3 tong3 nong4 shi1 de5 na4 zhong3 cheng2 du4|それから台湾には、シャワーとトイレがすごく近い浴室もあるよね。シャワーしたら、便器濡れちゃうってレベルの。',72.36,80.7],
+ ['台','洗澡可以順便清洗廁所，不覺得很方便嗎？|xi3 zao3 ke3 yi3 shun4 bian4 qing1 xi3 ce4 suo3 bu4 jue2 de2* hen3 fang1 bian4 ma5|シャワーするたび、トイレも掃除できて便利だと思わない？',81.54,85.6],
+ ['日','欸，是這樣嗎？我沒想過。|ei4 shi4 zhe4 yang4 ma5 wo3 mei2 xiang3 guo4|あ、そういうこと？ 考えもしなかった。',85.6,88.85],
+ ['台','反而像日本那種獨立的廁所，在世界上才是很少見的吧。|fan3 er2 xiang4 ri4 ben3 na4 zhong3 du2 li4 de5 ce4 suo3 zai4 shi4 jie4 shang4 cai2 shi4 hen3 shao3 jian4 de5 ba5|日本みたいに、トイレだけ独立してる方が、世界的に見て珍しいと思う。',89.14,94.3],
+ ['日','這麼說來，好像是這樣沒錯。|zhe4 me5 shuo1 lai2 hao3 xiang4 shi4 zhe4 yang4 mei2 cuo4|そういわれてみればそうだね。',94.3,97.35]
+ ]},
+{id:'A6',ls:6,ty:'art',src:'',
+ t:'不吃冷掉的飯嗎？|bu4 chi1 leng3 diao4 de5 fan4 ma5|冷めたご飯は食べられないの？',tt:[0,0],
+ l:[
+ ['','冷掉的飯菜，台灣人的確不愛吃。|leng3 diao4 de5 fan4 cai4 tai2 wan1 ren2 di2 que4 bu4 ai4 chi1|冷めたご飯は、確かに台湾人は好きではありません。',null,null,0],
+ ['','因為對台灣人而言，飯就是要熱騰騰的。|yin1 wei4 dui4 tai2 wan1 ren2 er2 yan2 fan4 jiu4 shi4 yao4 re4 teng1 teng1 de5|なぜなら、台湾人にとってご飯とはほかほかと温かいものだからです。',null,null,0],
+ ['','現在所謂的「台灣菜」，多少有受到日本的影響，主要以福建菜為基礎，融合中國各地菜系的元素。|xian4 zai4 suo3 wei4 de5 tai2 wan1 cai4 duo1 shao3 you3 shou4 dao4 ri4 ben3 de5 ying3 xiang3 zhu3 yao4 yi3 fu2 jian4 cai4 wei2 ji1 chu3 rong2 he2 zhong1 guo2 ge4 di4 cai4 xi4 de5 yuan2 su4|現在のいわゆる「台湾料理」は、日本の影響を少なからず受けつつも、主に福建料理をベースに、その他中国各地の要素が取り入れられたもの。',null,null,0],
+ ['','因此除了稱為「冷盤」的前菜以外，基本上都是煮過的熱食，而且用的油比日本料理多，可以說是以熱食為前提發展出來的菜色；|yin1 ci3 chu2 le5 cheng1 wei2 leng3 pan2 de5 qian2 cai4 yi3 wai4 ji1 ben3 shang4 dou1 shi4 zhu3 guo4 de5 re4 shi2 er2 qie3 yong4 de5 you2 bi3 ri4 ben3 liao4 li3 duo1 ke3 yi3 shuo1 shi4 yi3 re4 shi2 wei2 qian2 ti2 fa1 zhan3 chu1 lai2 de5 cai4 se4|そのため「冷盤」と呼ばれる前菜以外は、火を通した温かい料理が基本です。そもそも和食と比べると油の量も多く、温かい状態でいただくことを想定して発展した料理だからともいえるでしょう。',null,null,0],
+ ['','從衛生方面來看，很多人也認為加熱過的熟食比較能安心食用。|cong2 wei4 sheng1 fang1 mian4 lai2 kan4 hen3 duo1 ren2 ye3 ren4 wei2 jia1 re4 guo4 de5 shu2 shi2 bi3 jiao4 neng2 an1 xin1 shi2 yong4|衛生的な面からも、いったん火を通し、温かい状態で食べる方が安全と考える人も多いです。',null,null,0],
+ ['','當然台灣人也吃生菜沙拉、生魚片和壽司，不過這些生食被接受是因為被定位為異國料理，不然台灣人不會特別吃生冷的食物。|dang1 ran2 tai2 wan1 ren2 ye3 chi1 sheng1 cai4 sha1 la1 sheng1 yu2 pian4 he2 shou4 si1 bu4 guo4 zhe4 xie1 sheng1 shi2 bei4 jie1 shou4 shi4 yin1 wei4 bei4 ding4 wei4 wei2 yi4 guo2 liao4 li3 bu4 ran2 tai2 wan1 ren2 bu4 hui4 te4 bie2 chi1 sheng1 leng3 de5 shi2 wu4|もちろんサラダ、刺身、寿司も食べますが、あくまで外国料理という位置付けだからこそ受け入れられるのであって、そうでなければわざわざ冷えたものは食べません。',null,null,1],
+ ['','而且冷食或冷飲容易發寒，對身體不好，這種想法相當普遍，所以喝水也偏好溫水或熱水。|er2 qie3 leng3 shi2 huo4 leng3 yin3 rong2 yi4 fa1 han2 dui4 shen1 ti3 bu4 hao3 zhe4 zhong3 xiang3 fa3 xiang1 dang1 pu3 bian4 suo3 yi3 he1 shui3 ye3 pian1 hao4 wen1 shui3 huo4 re4 shui3|そもそも冷たい料理、飲み物は体を冷やすのでよくないという考え方も浸透しているため、水も常温か白湯が好まれます。',null,null,0],
+ ['','就算在炎熱的夏季，也有很多人會選擇去冰。|jiu4 suan4 zai4 yan2 re4 de5 xia4 ji4 ye3 you3 hen3 duo1 ren2 hui4 xuan3 ze2 qu4 bing1|たとえ真夏の暑い日でも、氷は入れないという人が多いです。',null,null,0],
+ ['','順帶一提，在台灣很多人習慣吃熱的飯糰，而且便當也要加熱過才吃，跟日本最不同的地方，應該是親手做的便當也一定要加熱這點吧。|shun4 dai4 yi1 ti2 zai4 tai2 wan1 hen3 duo1 ren2 xi2 guan4 chi1 re4 de5 fan4 tuan2 er2 qie3 bian4 dang1 ye3 yao4 jia1 re4 guo4 cai2 chi1 gen1 ri4 ben3 zui4 bu4 tong2 de5 di4 fang1 ying1 gai1 shi4 qin1 shou3 zuo4 de5 bian4 dang1 ye3 yi1 ding4 yao4 jia1 re4 zhe4 dian3 ba5|ちなみに台湾では、おにぎりを温めて食べる人が多いですが、お弁当も温めてからいただきます。特に日本と大きく違うのは、手作りのお弁当も必ず温めるという点でしょう。',null,null,1],
+ ['','最常見的是蒸氣加熱，便當盒的材質是不鏽鋼或玻璃，學校或公司常備有大型蒸爐，早上先各自把便當放進去，到中午差不多就熱好了。|zui4 chang2 jian4 de5 shi4 zheng1 qi4 jia1 re4 bian4 dang1 he2 de5 cai2 zhi2 shi4 bu4 xiu4 gang1 huo4 bo1 li2 xue2 xiao4 huo4 gong1 si1 chang2 bei4 you3 da4 xing2 zheng1 lu2 zao3 shang4 xian1 ge4 zi4 ba3 bian4 dang1 fang4 jin4 qu4 dao4 zhong1 wu3 cha4 bu4 duo1 jiu4 re4 hao3 le5|蒸して温めるのが一般的なため、弁当箱の素材はステンレスかガラス製。学校や会社などには、大型の蒸し器が備えられており、そこに各々が朝弁当箱を入れておくと、お昼時にちょうど温められているといった具合です。',null,null,0],
+ ['','加熱的時間比微波爐長，但是飯菜比較不會變太硬，熱好的便當從蒸爐中傳出濃郁的菜飯香，這也是台灣的日常風景。|jia1 re4 de5 shi2 jian1 bi3 wei2 bo1 lu2 chang2 dan4 shi4 fan4 cai4 bi3 jiao4 bu4 hui4 bian4 tai4 ying4 re4 hao3 de5 bian4 dang1 cong2 zheng1 lu2 zhong1 chuan2 chu1 nong2 yu4 de5 cai4 fan4 xiang1 zhe4 ye3 shi4 tai2 wan1 de5 ri4 chang2 feng1 jing3|温める時間は電子レンジより長くかかりますが、硬くなることもなく、温められたお弁当の濃厚な匂いがそこかしこから漂ってくるのが、台湾の日常風景です。',null,null,0]
+ ]},
+{id:'B6',ls:6,ty:'talk',src:'CD1-06',dur:86.42,
+ t:'無論如何都會按時用餐是真的嗎？|wu2 lun4 ru2 he2 dou1 hui4 an4 shi2 yong4 can1 shi4 zhen1 de5 ma5|何があっても食事はちゃんとするって本当？',tt:[0.33,4.25],
+ l:[
+ ['日','在台灣用餐似乎不只是溫度，連時間都很講究的樣子。好像有很多餐廳在用餐時間以外都不營業。|zai4 tai2 wan1 yong4 can1 si4 hu1 bu4 zhi3 shi4 wen1 du4 lian2 shi2 jian1 dou1 hen3 jiang3 jiu4 de5 yang4 zi3* hao3 xiang4 you3 hen3 duo1 can1 ting1 zai4 yong4 can1 shi2 jian1 yi3 wai4 dou1 bu4 ying2 ye4|台湾の食事は、温度だけじゃなくて時間にもこだわりがあるみたい。普通のレストランは、食事時の時間以外は営業してないことが多いよね。',4.73,15.45],
+ ['台','正常吃飯是生活的基本原則，每天按時吃飯很重要啊！|zheng4 chang2 chi1 fan4 shi4 sheng1 huo2 de5 ji1 ben3 yuan2 ze2 mei3 tian1 an4 shi2 chi1 fan4 hen3 zhong4 yao4 a5|食事をきちんと取ることは、生活の基本条件。毎日規則正しい時間に食事することは大切でしょう？',15.59,21.0],
+ ['日','可是不會因為加班或特殊狀況錯過用餐時間嗎？|ke3 shi4 bu4 hui4 yin1 wei4 jia1 ban1 huo4 te4 shu1 zhuang4 kuang4 cuo4 guo4 yong4 can1 shi2 jian1 ma5|でも例えば残業したり、特殊な状況で食事時を逃すことはないの？',21.11,26.85],
+ ['台','要加班的話，有時公司會用公費叫外送的便當。既然要加班，就要先吃飽才行。反正台灣有很多便當店和餐廳，外食環境很充實，不用多花時間就能填飽肚子。|yao4 jia1 ban1 de5 hua4 you3 shi2 gong1 si1 hui4 yong4 gong1 fei4 jiao4 wai4 song4 de5 bian4 dang1 ji4 ran2 yao4 jia1 ban1 jiu4 yao4 xian1 chi1 bao3 cai2 xing2 fan3 zheng4 tai2 wan1 you3 hen3 duo1 bian4 dang1 dian4 he2 can1 ting1 wai4 shi2 huan2 jing4 hen3 chong1 shi2 bu4 yong4 duo1 hua1 shi2 jian1 jiu4 neng2 tian2 bao3 du4 zi3*|残業時は、費用は会社持ちで弁当を出前してもらったりするかな。残業するなら、まず腹ごしらえしてから。いずれにしても弁当屋もレストランもたくさんあって外食環境が充実してるから、時間をかけずにお腹を満たすことができるんだ。',26.9,44.15],
+ ['日','那台灣人在用餐時間以外都不吃東西嗎？|na4 tai2 wan1 ren2 zai4 yong4 can1 shi2 jian1 yi3 wai4 dou1 bu4 chi1 dong1 xi1* ma5|じゃあ台湾人は、食事時以外は食べないの？',44.8,49.3],
+ ['台','當然要看狀況，能夠正常吃三餐，不被工作影響是最理想的，但有時候也會吃消夜。所以台灣不管在哪個城市都有夜市，也有很多營業到深夜的店。|dang1 ran2 yao4 kan4 zhuang4 kuang4 neng2 gou4 zheng4 chang2 chi1 san1 can1 bu4 bei4 gong1 zuo4 ying3 xiang3 shi4 zui4 li3 xiang3 de5 dan4 you3 shi2 hou4* ye3 hui4 chi1 xiao1 ye4 suo3 yi3 tai2 wan1 bu4 guan3 zai4 na3 ge4* cheng2 shi4 dou1 you3 ye4 shi4 ye3 you3 hen3 duo1 ying2 ye4 dao4 shen1 ye4 de5 dian4|それはもちろん場合によるよ。基本の3食は仕事に影響されず取れる環境が理想だけど、夜食を食べることもあるよ。だから台湾にはどんな街にも夜市があるし、深夜まで営業してるお店もたくさんあるの。',49.7,67.1],
+ ['日','我知道其中有些店只有晚上才營業，好有趣喔！話說連大部分的便利商店都設有座位區，這點太方便了。|wo3 zhi1 dao4 qi2 zhong1 you3 xie1 dian4 zhi3 you3 wan3 shang4 cai2 ying2 ye4 hao3 you3 qu4 o5 hua4 shuo1 lian2 da4 bu4 fen4 de5 bian4 li4 shang1 dian4 dou1 she4 you3 zuo4 wei4 qu1 zhe4 dian3 tai4 fang1 bian4 le5|中には、夜しか営業してない食堂とかもあって面白いよね。そういえば、コンビニまでほとんどの店舗にイートインスペースがあって、すごく便利。',68.05,79.5],
+ ['台','對啊！只要想吃東西，24小時隨時都可以吃喔！|dui4 a5 zhi3 yao4 xiang3 chi1 dong1 xi1* xiao3 shi2 sui2 shi2 dou1 ke3 yi3 chi1 o5|そう！ 食べようと思えば24時間いつでも食事できるんだよ。',79.6,84.85]
+ ]},
+{id:'A7',ls:7,ty:'art',src:'',
+ t:'各地的口味不同嗎？|ge4 di4 de5 kou3 wei4 bu4 tong2 ma5|地域で味は違うの？',tt:[0,0],
+ l:[
+ ['','台灣人重視飲食生活，在這裡想吃什麼都找得到。|tai2 wan1 ren2 zhong4 shi4 yin3 shi2 sheng1 huo2 zai4 zhe4 li3 xiang3 chi1 shen2 me5 dou1 zhao3 de5 dao4|台湾人は飲食を重視しています。ここでは、食べたい物すべてを見つけることができます。',null,null,0],
+ ['','餐飲的主軸是中菜，主食是米飯和麵食。|can1 yin3 de5 zhu3 zhou2 shi4 zhong1 cai4 zhu3 shi2 shi4 mi3 fan4 he2 mian4 shi2|飲食の主軸は中華料理で、主食は米と小麦粉料理です。',null,null,0],
+ ['','台菜以中國大陸沿海的福建菜為基礎，後來日本料理的鐵板燒、便當、海鮮料理也傳入台灣。|tai2 cai4 yi3 zhong1 guo2 da4 lu4 yan2 hai3 de5 fu2 jian4 cai4 wei2 ji1 chu3 hou4 lai2 ri4 ben3 liao4 li3 de5 tie3 ban3 shao1 bian4 dang1 hai3 xian1 liao4 li3 ye3 chuan2 ru4 tai2 wan1|台湾料理は中国大陸沿岸の福建料理をベースとし、後に日本料理の鉄板焼き、弁当、海鮮料理なども台湾に伝わりました。',null,null,0],
+ ['','戰後中國大陸的八大菜系隨著移民在台灣生根，彷彿對照的香辣四川菜和甜淡江浙菜也不缺，小籠包、牛肉麵、燒餅油條……等，今日已成為代表台灣的食物。|zhan4 hou4 zhong1 guo2 da4 lu4 de5 ba1 da4 cai4 xi4 sui2 zhe5 yi2 min2 zai4 tai2 wan1 sheng1 gen1 fang3 fu2 dui4 zhao4 de5 xiang1 la4 si4 chuan1 cai4 he2 tian2 dan4 jiang1 zhe4 cai4 ye3 bu4 que1 xiao3 long2 bao1 niu2 rou4 mian4 shao1 bing3 you2 tiao2 deng3 jin1 ri4 yi3 cheng2 wei2 dai4 biao3 tai2 wan1 de5 shi2 wu4|戦後、中国大陸の八大料理は移民とともに台湾に定着し、ピリ辛の四川料理や甘めで薄味の江浙料理のようなものと照らし合わせても欠けることなく、小籠包、牛肉麺、揚げパン入り焼餅などは、今日の台湾を代表する食べ物になりました。',null,null,0],
+ ['','在小小的台灣，各地的口味不太一樣，大致而言，就是「南甜北鹹」。|zai4 xiao3 xiao3 de5 tai2 wan1 ge4 di4 de5 kou3 wei4 bu4 tai4 yi1 yang4 da4 zhi4 er2 yan2 jiu4 shi4 nan2 tian2 bei3 xian2|小さな台湾では、地域によって好みの味が少し異なります。大まかには「南は甘く、北は塩辛い」と言われます。',null,null,1],
+ ['','比如有名的滷肉飯、肉粽或麵線，南部的調味明顯偏甜；因為南部產蔗糖，調味時加上一匙糖，或是澆上甜甜的肉燥，正是南部的特色。|bi3 ru2 you3 ming2 de5 lu3 rou4 fan4 rou4 zong4 huo4 mian4 xian4 nan2 bu4 de5 tiao2 wei4 ming2 xian3 pian1 tian2 yin1 wei4 nan2 bu4 chan3 zhe4 tang2 tiao2 wei4 shi2 jia1 shang4 yi1 chi2 tang2 huo4 shi4 jiao1 shang4 tian2 tian2 de5 rou4 zao4 zheng4 shi4 nan2 bu4 de5 te4 se4|例えば、有名な豚肉のそぼろかけご飯、ちまき、「麺線（ミェンシェン）」は、南部の味付けが明らかに甘いです。なぜなら南部は砂糖キビの産地のため、料理の際に砂糖を一さじ、あるいは甘いそぼろをかけるのがまさに南部の特徴だからです。',null,null,0],
+ ['','而且台南常被比喻為台灣的京都，飲食文化多元又深厚，處處是道地的古早味。|er2 qie3 tai2 nan2 chang2 bei4 bi3 yu4 wei2 tai2 wan1 de5 jing1 du1 yin3 shi2 wen2 hua4 duo1 yuan2 you4 shen1 hou4 chu4 chu4 shi4 dao4 di4 de5 gu3 zao3 wei4|それに台南は、よく台湾の京都と言われ、飲食文化は多様で奥深く、至る所に本場の伝統的な味があります。',null,null,0],
+ ['','另外，珍珠奶茶發源地之一的台中，有聊天殺時間的泡茶文化，近年很流行主題式餐廳，裝潢講求氣派有創意。|ling4 wai4 zhen1 zhu1 nai3 cha2 fa1 yuan2 di4 zhi1 yi1 de5 tai2 zhong1 you3 liao2 tian1 sha1 shi2 jian1 de5 pao4 cha2 wen2 hua4 jin4 nian2 hen3 liu2 xing2 zhu3 ti2 shi4 can1 ting1 zhuang1 huang2 jiang3 qiu2 qi4 pai4 you3 chuang4 yi4|そのほかタピオカミルクティーの発祥地の一つである台中ではおしゃべりをして時間をつぶすお茶文化があり、最近はゴージャスで個性あるインテリアにこだわったテーマレストランがはやっています。',null,null,0],
+ ['','相對於台南的保守，台中人喜歡追求新鮮事物，淘汰老店的速度也很快，新發明的夜市小吃或連鎖餐廳的新品牌，經常會在台中先開店，通過台中人的檢驗之後，再前進台北或其他縣市，據說這樣比較不會失敗。|xiang1 dui4 yu2 tai2 nan2 de5 bao3 shou3 tai2 zhong1 ren2 xi3 huan1 zhui1 qiu2 xin1 xian1 shi4 wu4 tao2 tai4 lao3 dian4 de5 su4 du4 ye3 hen3 kuai4 xin1 fa1 ming2 de5 ye4 shi4 xiao3 chi1 huo4 lian2 suo3 can1 ting1 de5 xin1 pin3 pai2 jing1 chang2 hui4 zai4 tai2 zhong1 xian1 kai1 dian4 tong1 guo4 tai2 zhong1 ren2 de5 jian3 yan4 zhi1 hou4 zai4 qian2 jin4 tai2 bei3 huo4 qi2 ta1 xian4 shi4 ju4 shuo1 zhe4 yang4 bi3 jiao4 bu4 hui4 shi1 bai4|保守派な南部と比較すると、台中人は新しい物の追求を好み、古い店が淘汰されるスピードも非常に速いです。新たに考え出された夜市の軽食やチェーンレストランの新しいブランドは、まず、よく台中に店舗をオープンし、台中人のお眼鏡にかなった後に、台北や他の都市へとさらなる展開をします。このようにすると、わりと失敗しないそうです。',null,null,0],
+ ['','此外，新竹和苗栗的部分地區有傳統的客家菜；|ci3 wai4 xin1 zhu2 he2 miao2 li4 de5 bu4 fen4 di4 qu1 you3 chuan2 tong3 de5 ke4 jia1 cai4|このほか、新竹と苗栗の一部の地域では、伝統的な客家料理があります。',null,null,1],
+ ['','西部的嘉義和東部的台東都以產稻米聞名，嘉義火雞肉飯和台東的池上飯包是在地名產；|xi1 bu4 de5 jia1 yi4 he2 dong1 bu4 de5 tai2 dong1 dou1 yi3 chan3 dao4 mi3 wen2 ming2 jia1 yi4 huo3 ji1 rou4 fan4 he2 tai2 dong1 de5 chi2 shang4 fan4 bao1 shi4 zai4 di4 ming2 chan3|西部の嘉義（かぎ）と東部の台東は米の産地として有名です。嘉義のターキーご飯と台東の池上弁当は地元の名物です。',null,null,0],
+ ['','北部的基隆和南部的高雄各有大型漁港，最有名的當然就是新鮮海產。|bei3 bu4 de5 ji1 long2 he2 nan2 bu4 de5 gao1 xiong2 ge4 you3 da4 xing2 yu2 gang3 zui4 you3 ming2 de5 dang1 ran2 jiu4 shi4 xin1 xian1 hai3 chan3|北部の基隆（キールン）、南部の高雄にはそれぞれ大きな漁港があるので、もちろん最も有名なのは新鮮な魚介類です。',null,null,0],
+ ['','麵包也是在日治時期傳入台灣，所以台灣的烘培業走日式路線，麵包多為口感鬆軟、多奶油、多餡料；如果是歐陸以穀類原味為主的硬麵包，通常會標示「歐式麵包」。|mian4 bao1 ye3 shi4 zai4 ri4 zhi4 shi2 qi2 chuan2 ru4 tai2 wan1 suo3 yi3 tai2 wan1 de5 hong1 pei2 ye4 zou3 ri4 shi4 lu4 xian4 mian4 bao1 duo1 wei2 kou3 gan3 song1 ruan3 duo1 nai3 you2 duo1 xian4 liao4 ru2 guo3 shi4 ou1 lu4 yi3 gu3 lei4 yuan2 wei4 wei2 zhu3 de5 ying4 mian4 bao1 tong1 chang2 hui4 biao1 shi4 ou1 shi4 mian4 bao1|パンも日本統治時代に台湾に伝わりました。そのため、台湾の製パン業は日本式の路線を歩み、ほとんどのパンは柔らかく、バターや餡がたくさん入っています。もしヨーロッパの穀類本来の味が主な堅いパンなら、普通は「ヨーロッパ風のパン」と表示されます。',null,null,1],
+ ['','經典台式麵包是鹹麵包，尤其鬆軟麵皮上鋪滿蔥花的「香蔥麵包」和甜美乃滋加上豬肉鬆的「肉鬆麵包」是台灣人的最愛。|jing1 dian3 tai2 shi4 mian4 bao1 shi4 xian2 mian4 bao1 you2 qi2 song1 ruan3 mian4 pi2 shang4 pu1 man3 cong1 hua1 de5 xiang1 cong1 mian4 bao1 he2 tian2 mei3 nai3 zi1 jia1 shang4 zhu1 rou4 song1 de5 rou4 song1 mian4 bao1 shi4 tai2 wan1 ren2 de5 zui4 ai4|典型的な台湾風パンは塩辛いパンで、特に柔らかいパンの外側をネギで覆った「ネギパン」と、甘いマヨネーズに豚肉のでんぶを加えた「ローソンパン」は台湾人の一番のお気に入りです。',null,null,0]
+ ]},
+{id:'B7',ls:7,ty:'talk',src:'CD1-07',dur:135.0,
+ t:'一年四季都吃火鍋？|yi1 nian2 si4 ji4 dou1 chi1 huo3 guo1|一年中、鍋を食べるの？',tt:[0.35,2.98],
+ l:[
+ ['日','「火鍋」是什麼口味？|huo3 guo1 shi4 shen2 me5 kou3 wei4|「火鍋」は何味？',3.45,5.6],
+ ['台','「火鍋」是鍋物料理的中文，所以是總稱喔！火鍋本身沒有特定的味道，你喜歡吃哪種火鍋？|huo3 guo1 shi4 guo1 wu4 liao4 li3 de5 zhong1 wen2 suo3 yi3 shi4 zong3 cheng1 o5 huo3 guo1 ben3 shen1 mei2 you3 te4 ding4 de5 wei4 dao4 ni3 xi3 huan1 chi1 na3 zhong3 huo3 guo1|「火鍋」は鍋料理の中国語で、つまり総称だから鍋自体に決まった味はないんだよ。どんな鍋が好き？',6.32,16.5],
+ ['日','我喜歡麻辣鍋，中間隔成兩半，一邊辣一邊不辣那種。|wo3 xi3 huan1 ma2 la4 guo1 zhong1 jian1 ge2 cheng2 liang3 ban4 yi1 bian1 la4 yi1 bian1 bu4 la4 na4 zhong3|麻辣鍋が好き。真ん中で二つに分かれてて、一つは辛くてもう一つは辛くないってやつ。',17.07,23.5],
+ ['台','麻辣鍋好吃耶！中間分一半的又叫鴛鴦鍋。其他常見的火鍋還有涮涮鍋、酸菜白肉鍋、羊肉爐、薑母鴨、石頭火鍋、臭豆腐鍋等，日本的壽喜燒和雞肉鍋、泰式酸辣鍋、瑞士巧克力鍋也很有人氣。|ma2 la4 guo1 hao3 chi1 ye2 zhong1 jian1 fen1 yi1 ban4 de5 you4 jiao4 yuan1 yang1 guo1 qi2 ta1 chang2 jian4 de5 huo3 guo1 hai2 you3 shuan4 shuan4 guo1 suan1 cai4 bai2 rou4 guo1 yang2 rou4 lu2 jiang1 mu3 ya1 shi2 tou2 huo3 guo1 chou4 dou4 fu3 guo1 deng3 ri4 ben3 de5 shou4 xi3 shao1 he2 ji1 rou4 guo1 tai4 shi4 suan1 la4 guo1 rui4 shi4 qiao3 ke4 li4 guo1 ye3 hen3 you3 ren2 qi4|麻辣鍋はおいしいよね。真ん中で半分に分けたものは、鴛鴦鍋（おしどりなべ）って言うんだよ。そのほか一般的な鍋は、しゃぶしゃぶ、酸菜白肉鍋、ヤギ肉の鍋、アヒル肉とショウガの鍋、石焼き鍋、臭豆腐鍋など。日本のすき焼きや水炊き、トムヤムクン、スイスのチョコレートフォンデュも人気があるよ。',23.95,48.5],
+ ['日','台灣的冬天比夏天短，火鍋店不會很難經營嗎？|tai2 wan1 de5 dong1 tian1 bi3 xia4 tian1 duan3 huo3 guo1 dian4 bu4 hui4 hen3 nan2 jing1 ying2 ma5|台湾の冬は夏よりも短いから、お鍋屋さんは経営が大変じゃない？',49.02,54.2],
+ ['台','之前經濟部統計台灣一年的火鍋市場規模超過一百億元，因為台灣人愛外食又愛聚餐，幾乎一年四季都吃火鍋，不分南北不分天氣。|zhi1 qian2 jing1 ji4 bu4 tong3 ji4 tai2 wan1 yi1 nian2 de5 huo3 guo1 shi4 chang3 gui1 mo2 chao1 guo4 yi1 bai3 yi4 yuan2 yin1 wei4 tai2 wan1 ren2 ai4 wai4 shi2 you4 ai4 ju4 can1 ji1 hu1 yi1 nian2 si4 ji4 dou1 chi1 huo3 guo1 bu4 fen1 nan2 bei3 bu4 fen1 tian1 qi4|過去の経済部の統計によると、台湾の鍋市場の規模は年間100億元以上なんだって。台湾人は外食も会食も大好きだから、一年の四季を通して火鍋を食べるし、北や南、天候に関係なく鍋を食べるんだよ。',54.57,72.0],
+ ['日','真的嗎？一年四季都吃？|zhen1 de5 ma5 yi1 nian2 si4 ji4 dou1 chi1|本当に？ 一年中食べるの？',72.13,74.88],
+ ['台','對啊！愛吃火鍋的程度，甚至為了解決想吃卻湊不到人的情況，使得個人小火鍋在台灣也很盛行。一人一鍋的好處，除了服務到單身貴族，同桌可以點不同口味的鍋底，也可以輕鬆約吃全素的朋友同行，不用互相配合。|dui4 a5 ai4 chi1 huo3 guo1 de5 cheng2 du4 shen4 zhi4 wei4 le5 jie3 jue2 xiang3 chi1 que4 cou4 bu4 dao4 ren2 de5 qing2 kuang4 shi3 de5 ge4 ren2 xiao3 huo3 guo1 zai4 tai2 wan1 ye3 hen3 sheng4 xing2 yi1 ren2 yi1 guo1 de5 hao3 chu4 chu2 le5 fu2 wu4 dao4 dan1 shen1 gui4 zu2 tong2 zhuo1 ke3 yi3 dian3 bu4 tong2 kou3 wei4 de5 guo1 di3 ye3 ke3 yi3 qing1 song1 yue1 chi1 quan2 su4 de5 peng2 you3 tong2 xing2 bu4 yong4 hu4 xiang1 pei4 he2|そうだよ。鍋が好きすぎて、食べたいけど人数が足りないという状況を解決するために、個人用の一人鍋も人気があるくらい。一人一鍋のメリットは、シングル貴族以外、同じテーブルで違う味を注文することができることだね。ビーガン（菜食主義の一種）の友達と一緒に行っても、お互いに合わせなくていいの。',74.94,95.05],
+ ['日','說得也是，對素食者而言很方便。還有什麼特別的台灣火鍋文化嗎？|shuo1 de5 ye3 shi4 dui4 su4 shi2 zhe3 er2 yan2 hen3 fang1 bian4 hai2 you3 shen2 me5 te4 bie2 de5 tai2 wan1 huo3 guo1 wen2 hua4 ma5|そうか。ベジタリアンにとってもすごく便利。ほかに特別な台湾の鍋文化はある？',95.84,103.25],
+ ['台','吃火鍋的時候不太喝酒，會喝酸梅汁，解膩降火。醬料大多是自助式，依照個人喜好調配，其中以魚乾、蝦米、蔥、蒜所製成的「沙茶醬」是台式火鍋必備的醬料。白飯和烏龍麵是途中吃，最後是以冰淇淋作結，很多火鍋店有放置冰淇淋的吃到飽自助吧。|chi1 huo3 guo1 de5 shi2 hou4* bu4 tai4 he1 jiu3 hui4 he1 suan1 mei2 zhi1 jie3 ni4 jiang4 huo3 jiang4 liao4 da4 duo1 shi4 zi4 zhu4 shi4 yi1 zhao4 ge4 ren2 xi3 hao4 tiao2 pei4 qi2 zhong1 yi3 yu2 gan1 xia1 mi3 cong1 suan4 suo3 zhi4 cheng2 de5 sha1 cha2 jiang4 shi4 tai2 shi4 huo3 guo1 bi4 bei4 de5 jiang4 liao4 bai2 fan4 he2 wu1 long2 mian4 shi4 tu2 zhong1 chi1 zui4 hou4 shi4 yi3 bing1 qi2 lin2 zuo4 jie2 hen3 duo1 huo3 guo1 dian4 you3 fang4 zhi4 bing1 qi2 lin2 de5 chi1 dao4 bao3 zi4 zhu4 ba1|鍋を食べるときは、お酒をあまり飲まない。酸っぱい梅ジュースを飲んで、油を分解して体内の熱を下げるんだ。タレはほとんどセルフサービスで、個人のお好みで調合する。中でも、干物、エビ、タマネギ、ニンニクで作られた「沙茶醬（サーチャージャン）」は、台湾の鍋には欠かせない調味料なんだよ。ご飯とうどんは途中で食べて、最後にアイスクリームで締める。アイスクリーム食べ放題の鍋屋さんも多いんだ。',103.87,133.5]
  ]}];
-const BKVRAW={1:`中醫|zhong1 yi1|東洋医学；漢方医
-西醫|xi1 yi1|西洋医学；西洋医
+const BKVRAW={'1a':`中醫|zhong1 yi1|東洋医学；漢方医
 屬性|shu3 xing4|属性
 寒涼性|han2 liang2 xing4|（東洋医学で）体を冷やす性質
 溫熱性|wen1 re4 xing4|（東洋医学で）体を温める性質
@@ -4299,7 +4374,7 @@ const BKVRAW={1:`中醫|zhong1 yi1|東洋医学；漢方医
 水腫|shui3 zhong3|むくみ
 痘痘|dou4 dou4|にきび；吹き出物
 遵循|zun1 xun2|（原則などに）従う
-實踐|shi2 jian4|実践する
+實踐|shi2 jian4|実践する`,'1t':`西醫|xi1 yi1|西洋医学；西洋医
 緊急|jin3 ji2|緊急の
 見效|jian4 xiao4|効き目が現れる
 預防|yu4 fang2|予防する
@@ -4311,7 +4386,7 @@ const BKVRAW={1:`中醫|zhong1 yi1|東洋医学；漢方医
 拔罐|ba2 guan4|カッピング
 中暑|zhong4 shu3|熱中症；暑気あたり
 跌打損傷|die2 da3 sun3 shang1|打ち身や捻挫などのけが
-久病成良醫|jiu3 bing4 cheng2 liang2 yi1|長く患うと自然に医術に詳しくなる`,3:`外食|wai4 shi2|外食する
+久病成良醫|jiu3 bing4 cheng2 liang2 yi1|長く患うと自然に医術に詳しくなる`,'3a':`外食|wai4 shi2|外食する
 下廚|xia4 chu2|（台所で）料理をする
 都會區|du1 hui4 qu1|都市部
 價位|jia4 wei4|価格帯
@@ -4327,21 +4402,116 @@ const BKVRAW={1:`中醫|zhong1 yi1|東洋医学；漢方医
 耗時|hao4 shi2|時間がかかる
 據點|ju4 dian3|拠点
 頻率|pin2 lv4|頻度
-忙碌|mang2 lu4|忙しい
 高漲|gao1 zhang3|高まる
 不可或缺|bu4 ke3 huo4 que1|欠かせない
-資訊|zi1 xun4|情報
+資訊|zi1 xun4|情報`,'3t':`到處|dao4 chu4|至る所
+需求|xu1 qiu2|需要；ニーズ
 雙薪家庭|shuang1 xin1 jia1 ting2|共働きの家庭
+忙碌|mang2 lu4|忙しい
 風氣|feng1 qi4|風潮；習慣
 雨後春筍|yu3 hou4 chun1 sun3|雨後のたけのこ
 營業|ying2 ye4|営業する
 消夜|xiao1 ye4|夜食
+職務|zhi2 wu4|職務
 內勤|nei4 qin2|内勤
+活用|huo2 yong4|活用する
 剩菜|sheng4 cai4|残り物のおかず
 打包|da3 bao1|（食べ残しなどを）持ち帰り用に包む
 外帶|wai4 dai4|持ち帰り；テイクアウト
-厲害|li4 hai4|すごい`};
-const BKV={};Object.entries(BKVRAW).forEach(([n,l])=>{const z={k:'bkv'+n,t:`第${n}課の単語`,col:'var(--t2)',par:'bkles',w:l.split('\n').map(r=>{const h=r.split('|')[0];return DICT[h]||parse(r)})};BKV[n]=z;GS.push(z)});
+厲害|li4 hai4|すごい`,'5t':`濕氣|shi1 qi4|湿気
+心力|xin1 li4|労力；気力
+衛浴|wei4 yu4|バス・トイレ；水回り
+頂多|ding3 duo1|せいぜい
+烘碗機|hong1 wan3 ji1|食器乾燥機
+機率|ji1 lv4|確率
+系統廚具|xi4 tong3 chu2 ju4|システムキッチン
+廚餘|chu2 yu2|生ごみ
+可燃|ke3 ran2|燃やせる；可燃
+錯過|cuo4 guo4|逃す
+時機|shi2 ji1|タイミング
+囤積|tun2 ji1|ため込む
+動腦筋|dong4 nao3 jin1|頭を働かせる
+社區|she4 qu1|地域；住宅地
+管理員|guan3 li3 yuan2|管理人
+淋浴間|lin2 yu4 jian1|シャワールーム
+馬桶|ma3 tong3|便器
+順便|shun4 bian4|ついでに
+獨立|du2 li4|独立した
+少見|shao3 jian4|珍しい`,'6a':`熱騰騰|re4 teng1 teng1|ほかほかと熱い
+所謂|suo3 wei4|いわゆる
+融合|rong2 he2|融合する
+元素|yuan2 su4|要素
+冷盤|leng3 pan2|前菜；オードブル
+熱食|re4 shi2|温かい食事
+前提|qian2 ti2|前提
+菜色|cai4 se4|料理の種類
+衛生|wei4 sheng1|衛生
+熟食|shu2 shi2|火を通した食べ物
+定位|ding4 wei4|位置づける
+異國料理|yi4 guo2 liao4 li3|外国料理
+生冷|sheng1 leng3|生もの・冷たいもの
+偏好|pian1 hao4|〜を好む
+去冰|qu4 bing1|氷抜き
+順帶一提|shun4 dai4 yi1 ti2|ちなみに
+不鏽鋼|bu4 xiu4 gang1|ステンレス
+蒸爐|zheng1 lu2|蒸し器
+微波爐|wei2 bo1 lu2|電子レンジ
+濃郁|nong2 yu4|（香りが）濃厚な`,'6t':`用餐|yong4 can1|食事をする
+講究|jiang3 jiu4|こだわる
+按時|an4 shi2|時間通りに
+原則|yuan2 ze2|原則
+加班|jia1 ban1|残業する
+特殊|te4 shu1|特殊な
+公費|gong1 fei4|会社の経費；公費
+外送|wai4 song4|出前；デリバリー
+既然|ji4 ran2|〜する以上
+反正|fan3 zheng4|いずれにせよ
+充實|chong1 shi2|充実している
+填飽肚子|tian2 bao3 du4 zi3*|お腹を満たす
+理想|li3 xiang3|理想的な
+座位區|zuo4 wei4 qu1|イートインスペース
+隨時|sui2 shi2|いつでも`,'7a':`重視|zhong4 shi4|重視する
+主軸|zhu3 zhou2|主軸
+麵食|mian4 shi2|小麦粉料理
+沿海|yan2 hai3|沿岸
+菜系|cai4 xi4|（地方ごとの）料理の系統
+生根|sheng1 gen1|根付く
+彷彿|fang3 fu2|まるで〜のようだ
+南甜北鹹|nan2 tian2 bei3 xian2|南は甘く北は塩辛い
+蔗糖|zhe4 tang2|ショ糖
+調味|tiao2 wei4|味付けする
+比喻|bi3 yu4|たとえる
+道地|dao4 di4|本場の
+古早味|gu3 zao3 wei4|昔ながらの味
+主題式餐廳|zhu3 ti2 shi4 can1 ting1|テーマレストラン
+裝潢|zhuang1 huang2|内装
+氣派|qi4 pai4|堂々として立派な
+淘汰|tao2 tai4|淘汰する
+連鎖|lian2 suo3|チェーン（店）
+品牌|pin3 pai2|ブランド
+聞名|wen2 ming2|名高い
+漁港|yu2 gang3|漁港
+鬆軟|song1 ruan3|ふんわり柔らかい
+餡料|xian4 liao4|（パンなどの）具；餡
+肉鬆|rou4 song1|肉でんぶ`,'7t':`總稱|zong3 cheng1|総称
+鴛鴦鍋|yuan1 yang1 guo1|おしどり鍋
+涮涮鍋|shuan4 shuan4 guo1|しゃぶしゃぶ
+薑母鴨|jiang1 mu3 ya1|アヒル肉とショウガの鍋
+經營|jing1 ying2|経営する
+規模|gui1 mo2|規模
+聚餐|ju4 can1|会食する
+湊|cou4|（人数などを）集める
+盛行|sheng4 xing2|流行している
+單身貴族|dan1 shen1 gui4 zu2|シングル貴族
+鍋底|guo1 di3|鍋のスープ
+全素|quan2 su4|完全な菜食
+素食者|su4 shi2 zhe3|ベジタリアン
+解膩|jie3 ni4|脂っこさを和らげる
+醬料|jiang4 liao4|タレ
+自助式|zi4 zhu4 shi4|セルフサービス
+沙茶醬|sha1 cha2 jiang4|沙茶醬（サーチャージャン）
+吃到飽|chi1 dao4 bao3|食べ放題`};
+const BKV={};Object.entries(BKVRAW).forEach(([n,l])=>{const ln=parseInt(n),ty=n.slice(-1),z={k:'bkv'+n,t:`第${ln}課 ${ty=='a'?'記事':'会話'}の単語`,ls:ln,ty,col:'var(--t2)',par:'bkles',w:l.split('\n').map(r=>{const h=r.split('|')[0];return DICT[h]||parse(r)})};BKV[n]=z;GS.push(z)});
 let BOOK=null,BK=null;
 const bkTimed=p=>p.ty=='talk'&&!!p.tt&&p.w.every(w=>w.s!=null);
 const bkAll=()=>BOOK||(BOOK=BOOKRAW.map(p=>({...p,tw:parse(p.t,1),w:p.l.map(r=>Object.assign(parse(r[1],1),{sp:r[0],s:r[2],e:r[3],pb:r[4]}))})));
@@ -4360,7 +4530,7 @@ function bkMark(i){if(BK.mi===i)return;BK.mi=i;document.querySelectorAll('.bub.b
  const e=i==-2?document.querySelector('.bkt'):i>=0?document.querySelector(`.bub.bk[data-i="${i}"]`):null;if(e){e.classList.add('now');if(!BA.paused)try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}}
 function bkUI(){if(!BK||S.v!='bkplay'||!bkTimed(BK.p))return;const t=BA.currentTime||0,d=BA.duration||BK.p.dur,r=document.getElementById('bkpos'),m=document.getElementById('bktm');
  if(r&&!BK.drag){r.max=d;r.value=t}if(m)m.textContent=bkFmt(t)+' / '+bkFmt(d);bkMark(BA.paused&&BK.stop==null&&!BK.hold?-1:bkIdx(t))}
-function bkBtn(){const b=document.getElementById('bkpb');if(b)b.innerHTML=BA.paused?`${ic.spk} 再生`:'<b class="bkpz">❚❚</b> 一時停止'}
+function bkBtn(){const b=document.getElementById('bkpb');if(b)b.innerHTML=BA.paused?`${ic.spk} 全部再生`:'<b class="bkpz">❚❚</b> 一時停止'}
 function bkTick(){if(!BK)return;if(BK.stop!=null&&BA.currentTime>=BK.stop){BK.stop=null;BK.hold=false;BA.pause()}bkUI();if(!BA.paused)requestAnimationFrame(bkTick)}
 BA.addEventListener('play',()=>{bgmDuck(true);bkBtn();requestAnimationFrame(bkTick)});
 BA.addEventListener('pause',()=>{bgmDuck(false);bkBtn();bkUI()});
@@ -4384,14 +4554,15 @@ const BKA={
 };
 const BKTY={art:['記事','本文を読む'],talk:['会話','CD音声つき']};
 const bkLes=()=>[...new Set(bkAll().map(p=>p.ls))].sort((a,b)=>a-b);
-function bkIndex(){const L=bkLes();return L.length?`<div class="lisl">${L.map(n=>{const ps=bkAll().filter(p=>p.ls==n);return`<button class="lisc" data-a="bkles" data-n="${n}"><span class="lt">第${n}課</span><span class="lj" lang="zh-Hant-TW">${ps.map(p=>esc(p.tw.h)).join('／')}</span><span class="lm">${['art','talk'].map(t=>ps.some(p=>p.ty==t)?`<em class="th">${BKTY[t][0]}</em>`:'').join('')}${BKV[n]?'<em class="th">単語帳</em>':''}</span></button>`}).join('')}</div>`:'<p class="dn" style="text-align:center">教材はまだありません。</p>'}
+function bkIndex(){const L=bkLes();return L.length?`<div class="lisl">${L.map(n=>{const ps=bkAll().filter(p=>p.ls==n);return`<button class="lisc" data-a="bkles" data-n="${n}"><span class="lt">第${n}課</span><span class="lj" lang="zh-Hant-TW">${ps.map(p=>esc(p.tw.h)).join('／')}</span><span class="lm">${['art','talk'].map(t=>ps.some(p=>p.ty==t)?`<em class="th">${BKTY[t][0]}</em>`:'').join('')}${BKV[n+'a']||BKV[n+'t']?'<em class="th">単語帳</em>':''}</span></button>`}).join('')}</div>`:'<p class="dn" style="text-align:center">教材はまだありません。</p>'}
 function bkles(){const n=S.les||1,ps=bkAll().filter(p=>p.ls==n);
- return top(`第${n}課`,'lis')+`<div class="lisl" style="margin-top:4px">${['art','talk'].map(t=>{const p=ps.find(x=>x.ty==t);return p?`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lm"><em style="background:${t=='talk'?'var(--t1)':'var(--t4)'};color:#fff">${BKTY[t][0]}</em></span><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm">${t=='talk'&&bkTimed(p)?`<em class="th">${ic.spk}${esc(p.src)}</em>`:''}<em class="th">${p.w.length}文</em></span></button>`:`<div class="lisc bkna"><span class="lm"><em class="th">${BKTY[t][0]}</em></span><span class="lj">準備中</span></div>`}).join('')}${BKV[n]?`<button class="lisc" data-a="open" data-k="bkv${n}"><span class="lm"><em style="background:var(--t2);color:#2b2140">単語帳</em></span><span class="lt">第${n}課の単語</span><span class="lj" lang="zh-Hant-TW">${BKV[n].w.slice(0,5).map(w=>esc(w.h)).join('・')} …</span><span class="lm"><em class="th">${BKV[n].w.length}語</em><span class="stars">${stars(bestS('bkv'+n))}</span></span></button>`:''}</div>`}
-const bkTTS=()=>`<div class="card bkctl"><div class="bkrow"><button class="pb" id="plall" data-a="playall" data-lb="再生">${listPlaying?'■ 停止':`${ic.spk} 再生`}</button></div>
+ const vc=(t)=>{const z=BKV[n+(t=='art'?'a':'t')];return z?`<button class="lisc bkvc" data-a="open" data-k="${z.k}"><span class="lm"><em style="background:var(--t2);color:#2b2140">単語帳</em><em class="th">${z.w.length}語</em><span class="stars">${stars(bestS(z.k))}</span></span><span class="lj" lang="zh-Hant-TW">${z.w.slice(0,6).map(w=>esc(w.h)).join('・')} …</span></button>`:''};
+ return top(`第${n}課`,'lis')+`<div class="lisl" style="margin-top:4px">${['art','talk'].map(t=>{const p=ps.find(x=>x.ty==t);return(p?`<button class="lisc" data-a="bkopen" data-id="${p.id}"><span class="lm"><em style="background:${t=='talk'?'var(--t1)':'var(--t4)'};color:#fff">${BKTY[t][0]}</em></span><span class="lt" lang="zh-Hant-TW">${esc(p.tw.h)}</span><span class="lj">${esc(p.tw.j)}</span><span class="lm">${t=='talk'&&bkTimed(p)?`<em class="th">${ic.spk}${esc(p.src)}</em>`:''}<em class="th">${p.w.length}文</em></span></button>`:`<div class="lisc bkna"><span class="lm"><em class="th">${BKTY[t][0]}</em></span><span class="lj">準備中</span></div>`)+vc(t)}).join('')}</div>`}
+const bkTTS=()=>`<div class="card bkctl"><div class="bkrow"><button class="pb" id="plall" data-a="playall" data-lb="全部再生">${listPlaying?'■ 停止':`${ic.spk} 全部再生`}</button></div>
 <div class="bkrow2"><span class="bkl">速さ</span>${[[1,'ゆっくり'],[0,'ふつう']].map(([v,l])=>`<button class="mch ${!!ST.slow==!!v?'on':''}" data-a="bkslow" data-v="${v}" aria-pressed="${!!ST.slow==!!v}">${l}</button>`).join('')}</div>
 <p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`;
 function bkplay(){if(!BK)return lis();if(BK.p.ty=='art')return bkart();const p=BK.p,ja=ST.bkJ===true,r=ST.bkRate||1,has=!!bkURL[p.id],t=has&&BA.dataset.k===p.id?BA.currentTime||0:0,d=has&&BA.dataset.k===p.id&&BA.duration||p.dur;
- const tm=bkTimed(p),ctl=!tm?bkTTS():has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
+ const tm=bkTimed(p),ctl=!tm?bkTTS():has?`<div class="card bkctl"><div class="bkrow"><button class="pb" id="bkpb" data-a="bkall">${ic.spk} 全部再生</button><button class="pb alt" data-a="bkback" aria-label="5秒もどる">↺ 5秒</button><span class="bktm" id="bktm">${bkFmt(t)} / ${bkFmt(d)}</span></div>
 <input type="range" id="bkpos" class="bkpos" min="0" max="${d}" step="0.1" value="${t}" aria-label="再生位置">
 <div class="bkrow2"><span class="bkl">速さ</span>${[[.6,'ゆっくり'],[.8,'少しゆっくり'],[1,'ふつう']].map(([v,l])=>`<button class="mch ${r==v?'on':''}" data-a="bkrate" data-v="${v}" aria-pressed="${r==v}">${l}</button>`).join('')}</div>
 <p class="bkhint">文をタップすると、その文だけ再生します。</p></div>`
