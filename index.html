@@ -474,7 +474,7 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .est{font-weight:900;margin-bottom:10px}
 .esr{display:flex;align-items:center;gap:8px;margin:6px 0}.esl{width:62px}.esb{flex:1;height:14px;border-radius:7px;background:var(--line2,rgba(0,0,0,.08));overflow:hidden;border:2px solid var(--line)}.esb i{display:block;height:100%}.esn{width:58px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}.esn small{display:block;font-size:11px;color:var(--sub);font-weight:700}
 .esc{display:inline-block;padding:3px 9px;border-radius:10px;border:2px solid var(--line);font-size:13px;font-weight:900}
-.esm{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.esm b{margin-left:auto;font-size:16px}.esa{font-size:13px;color:var(--sub);font-weight:700}.esx{width:100%;font-size:12px;color:var(--sub)}
+.esm{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.esm b{margin-left:auto;font-size:16px}.esa{font-size:13px;color:var(--sub);font-weight:700}.esx{width:100%;font-size:12px;color:var(--sub)}.esbk{width:100%;min-height:40px;font-size:14px;margin-top:2px}
 .esg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .esk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.esh{font-size:30px;font-weight:900;line-height:1.1}.esz{font-size:12px;font-weight:700}.esk small{font-size:11px;color:var(--sub)}
 
@@ -3938,18 +3938,22 @@ function esRec(w,ans){const E=esDB();let k=0;const ch=Array.from(w.h).filter(isH
   if(c){const C=E.c[c]=E.c[c]||{a:0,m:0,t,b:s.b,w:''};C.a++;C.t=t;C.b=s.b;if(!ok){C.m++;C.w=w.h}}});
  if(w.sy.length==2){const key=w.sy.map(s=>s.t).join('-'),P=E.p[key]=E.p[key]||{a:0,m:0,w:''};P.a++;if(!w.sy.every((s,i)=>ans[i]==s.t)){P.m++;P.w=w.h}}
  save()}
+const ESP={};
+function esPairSet(key){if(ESP[key])return ESP[key];const[a,b]=key.split('-').map(Number),seen=new Set(),w=[];
+ Object.values(DICT).forEach(x=>{if(x.sy.length!=2||Array.from(x.h).filter(isH).length!=2||x.h.length!=2||seen.has(x.h))return;if(x.sy[0].t==a&&x.sy[1].t==b){seen.add(x.h);w.push(x)}});
+ return ESP[key]={k:'esp'+key,t:`${TNS[a]}＋${TNS[b]}の単語`,w,par:'errs',col:'var(--t4)',neu:a==5||b==5}}
 const esChip=t=>`<span class="esc t${t}" style="color:${t==2||t==3?'#2b2140':'#fff'}">${TNS[t]}</span>`;
 function errs(){const E=esDB(),tot=Object.values(E.t).reduce((a,b)=>a+b.a,0);
  if(!tot)return top('間違えやすいパターン','weak')+`<div class="card"><p class="dn" style="margin:0">まだ記録がありません。声調クイズを解くと、間違えやすい声調や漢字がここに集まります。</p></div>`;
  const pc=(m,a)=>a?Math.round((a-m)/a*100):0;
  const tones=[1,2,3,4,5].filter(t=>E.t[t]&&E.t[t].a).map(t=>{const T=E.t[t],r=pc(T.m,T.a);return`<div class="esr"><span class="esl">${esChip(t)}</span><span class="esb"><i class="t${t}" style="width:${r}%"></i></span><span class="esn">${r}%<small>${T.a}回</small></span></div>`}).join('');
  const mix=Object.entries(E.m).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>{const[t,a]=k.split('>');return`<div class="esm">${esChip(t)}<span class="esa">を</span>${esChip(a)}<span class="esa">と答えた</span><b>${n}回</b></div>`}).join('');
- const pats=Object.entries(E.p).filter(([k,P])=>P.a>=3&&P.m).map(([k,P])=>[k,P,pc(P.m,P.a)]).sort((a,b)=>a[2]-b[2]).slice(0,6).map(([k,P,r])=>{const[a,b]=k.split('-');return`<div class="esm">${esChip(a)}<span class="esa">＋</span>${esChip(b)}<span class="esa">正答率</span><b>${r}%</b><small class="esx" lang="zh-Hant-TW">${P.w?'例：'+esc(P.w):''}（${P.a}回）</small></div>`}).join('');
- const chars=Object.entries(E.c).filter(([c,C])=>C.m).sort((a,b)=>b[1].m-a[1].m||a[1].a-b[1].a).slice(0,20).map(([c,C])=>`<button class="esk" data-a="sayx" data-h="${esc(c)}" data-t="${C.t}"><span class="esh c${C.t}" lang="zh-Hant-TW">${esc(c)}</span><span class="esz c${C.t}">${zy(C.b,C.t)}</span><small>${C.m}/${C.a}回ミス</small>${C.w?`<small lang="zh-Hant-TW">${esc(C.w)}</small>`:''}</button>`).join('');
+ const pats=Object.entries(E.p).filter(([k,P])=>P.a>=3&&P.m).map(([k,P])=>[k,P,pc(P.m,P.a)]).sort((a,b)=>a[2]-b[2]).slice(0,6).map(([k,P,r])=>{const[a,b]=k.split('-');return`<div class="esm">${esChip(a)}<span class="esa">＋</span>${esChip(b)}<span class="esa">正答率</span><b>${r}%</b><small class="esx" lang="zh-Hant-TW">${P.w?'例：'+esc(P.w):''}（${P.a}回）</small><button class="btn esbk" data-a="open" data-k="esp${k}">この組み合わせの単語帳（${esPairSet(k).w.length}語）▶</button></div>`}).join('');
+ const chars=Object.entries(E.c).filter(([c,C])=>C.m).sort((a,b)=>b[1].m-a[1].m||a[1].a-b[1].a).slice(0,20).map(([c,C])=>`<button class="esk" data-a="essr" data-q="${esc(c)}"><span class="esh c${C.t}" lang="zh-Hant-TW">${esc(c)}</span><span class="esz c${C.t}">${zy(C.b,C.t)}</span><small>${C.m}/${C.a}回ミス</small>${C.w?`<small lang="zh-Hant-TW">${esc(C.w)}</small>`:''}</button>`).join('');
  return top('間違えやすいパターン','weak')+`<div class="card"><div class="est">声調ごとの正答率</div>${tones}<p class="dn" style="margin:8px 0 0">全${tot}音節の記録から集計しています。</p></div>
  ${mix?`<div class="card"><div class="est">よくある取り違え</div>${mix}</div>`:''}
  ${pats?`<div class="card"><div class="est">苦手な2音節の組み合わせ</div>${pats}</div>`:''}
- ${chars?`<div class="card"><div class="est">間違えやすい漢字</div><p class="dn" style="margin:0 0 8px">タップすると読み上げます。</p><div class="esg">${chars}</div></div>`:''}
+ ${chars?`<div class="card"><div class="est">間違えやすい漢字</div><p class="dn" style="margin:0 0 8px">タップすると、その漢字を使った単語を検索します。</p><div class="esg">${chars}</div></div>`:''}
  <div class="row" style="justify-content:center;margin:8px 16px 24px"><button class="btn" data-a="esclr">記録をリセット</button></div>`}
 /* --- 声調の変化 --- */
 const EX7=`洗手|xi3 shou3|手を洗う
@@ -4050,7 +4054,7 @@ function tares(){return top('タイムアタック結果','my')+`<div class="car
 const bkCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(ST))));
 function restore(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(typeof o!='object')throw 0;Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,o);save();return true}catch(e){return false}}
 
-const findSet=k=>LV.find(l=>l.k==k)||GS.find(c=>c.k==k)||Object.values(CB).find(c=>c.k==k);
+const findSet=k=>(k.startsWith('esp')?esPairSet(k.slice(3)):null)||LV.find(l=>l.k==k)||GS.find(c=>c.k==k)||Object.values(CB).find(c=>c.k==k);
 [...LV,...GS,...Object.values(CB)].forEach(z=>z.neu=z.w.some(w=>w.sy.some(s=>s.t==5)));
 const tcmp=(a,b)=>a.sy.length-b.sy.length||a.sy.map(x=>x.t).join('').localeCompare(b.sy.map(x=>x.t).join(''));
 [...LV.slice(1),...GS.filter(z=>!z.sent&&!z.sandhi)].forEach(z=>{z.w=z.w.slice().sort(tcmp);if(z.levels)z.levels=z.levels.map(a=>a.slice().sort(tcmp))});
@@ -4059,9 +4063,9 @@ const JTW=(()=>{const m={};`亜亞 悪惡 圧壓 囲圍 医醫 壱壹 隠隱 栄
 const kata2hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 let SIDX=null;
 function srIndex(){if(SIDX)return SIDX;const W=new Map(),T=[];
- for(const z of GS){if(!z.k.startsWith('g_'))continue;
+ for(const z of GS){if(!z.k.startsWith('g_')&&!z.k.startsWith('bkv'))continue;
   if(z.sent){for(const w of z.w)T.push({w,lab:z.t,s:1});continue}
-  (z.levels||[z.w]).forEach((L,li)=>L.forEach(w=>{const lab=z.t+(z.levels?'・'+LVN[li]:'');if(!W.has(w.h))W.set(w.h,{w,lab:[lab]});else{const r=W.get(w.h);if(!r.lab.includes(lab))r.lab.push(lab)}}))}
+  (z.levels||[z.w]).forEach((L,li)=>L.forEach(w=>{const lab=z.t.replace('の単語・表現','')+(z.levels?'・'+LVN[li]:'');if(!W.has(w.h))W.set(w.h,{w,lab:[lab]});else{const r=W.get(w.h);if(!r.lab.includes(lab))r.lab.push(lab)}}))}
  const pre=r=>{const w=r.w;r.pyb=w.sy.map(s=>s.b).join('');r.pyt=w.sy.map(s=>s.b+s.t).join('');r.zys=w.sy.map(s=>zy(s.b,s.t)).join('');r.zyn=r.zys.replace(/[ˊˇˋ˙]/g,'');r.jj=kata2hira(w.j||'');return r};
  SIDX={W:[...W.values()].map(pre),T:T.map(pre)};return SIDX}
 function srCands(q){let c=[''];for(const ch of Array.from(q)){const alt=[...new Set([ch,...Array.from(JTW[ch]||'')])];const n=[];for(const p of c)for(const a of alt)n.push(p+a);c=n.slice(0,64)}return c}
@@ -4093,7 +4097,7 @@ function srHTML(){const r=srRun(S.sq);if(!r){SRW=[];return`<div class="srh"><p>�
  +(mean.length?head('意味が一致',r.mean.length)+`<div class="list">${srRows(mean,null,hz.length)}</div>`:'')
  +(sent.length?head('文・会話',r.sent.length)+`<div class="list">${srRows(sent,r.cands,hz.length+mean.length,1)}</div>`:'')
  +(tot>CAP*2?`<p class="dn" style="text-align:center">多いので一部だけ表示しています。もう少し詳しく入力してください。</p>`:'')}
-function srch(){return top('検索','toc')+`<div class="srbox"><span class="srico" aria-hidden="true">${ic.search}</span><input id="sq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="例：學・食べる・xue・ㄒㄩㄝ" value="${esc(S.sq||'')}" aria-label="検索"><button class="srclr" data-a="srclr" aria-label="消す" ${S.sq?'':'hidden'}>×</button></div>${pyBtn()}<div id="sr">${srHTML()}</div>`}
+function srch(){return top('検索',S.srBack||'toc')+`<div class="srbox"><span class="srico" aria-hidden="true">${ic.search}</span><input id="sq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="例：學・食べる・xue・ㄒㄩㄝ" value="${esc(S.sq||'')}" aria-label="検索"><button class="srclr" data-a="srclr" aria-label="消す" ${S.sq?'':'hidden'}>×</button></div>${pyBtn()}<div id="sr">${srHTML()}</div>`}
 function srInit(){const i=document.getElementById('sq');if(!i)return;if(!S.sq||S.srFocus){i.focus();S.srFocus=0}
  let tm;i.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.sq=i.value;document.getElementById('sr').innerHTML=srHTML();const c=document.querySelector('.srclr');if(c)c.hidden=!S.sq},120)};
  i.onkeydown=e=>{if(e.key=='Enter')i.blur()}}
@@ -5360,6 +5364,7 @@ function bkPlay(from,to){if(!bkURL[BK.p.id]){toast('先に音声ファイルを�
 function bkOpen(id){const p=bkAll().find(x=>x.id==id);if(!p)return;if(BK&&BK.p.id!==id&&!BA.paused)BA.pause();BK={p,stop:null,mi:null,drag:false,has:null};S.set={k:'bk_'+id,t:p.tw.h,w:p.w,par:'bkles'};if(bkTimed(p))bkLoad(p);go('bkplay',{les:p.ls})}
 const BKA={
  bkopen:d=>bkOpen(d.id),
+ essr:d=>{S.sq=d.q;S.srBack='errs';go('srch')},
  esclr:()=>{if(!confirm('間違いの記録をリセットしますか？'))return;ST.es=null;save();render()},
  listab:d=>{ST.lisTab=d.v;save();render()},
  bkles:d=>go('bkles',{les:+d.n}),
@@ -5421,7 +5426,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  const a=b.dataset.a,d=b.dataset;if(BKA[a]){BKA[a](d);return}
  if(a=='nav'){if(d.v.startsWith('cat:'))go('cat',{cat:CAT.find(c=>c.k==d.v.slice(4))});else go(d.v)}else if(a=='cat')go('cat',{cat:CAT.find(c=>c.k==d.c)});else if(a=='open'){const z=findSet(d.k);go('learn',{set:z,lf:z.levels?0:-1})}else if(a=='lf'){S.lf=+d.i;render()}else if(a=='quiz')startQuiz(d.k);
  else if(a=='say1')speak(d.h,[+d.t]);else if(a=='hum')hum([+d.t]);else if(a=='humab')hum(S.set.ab);
- else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'?d.v:+d.v;save();render()}else if(a=='mty'){const c=mcfg(),i=c.tys.indexOf(d.v);if(i>=0){if(c.tys.length>1)c.tys.splice(i,1);else toast('1つは選んでください','var(--t1)')}else c.tys.push(d.v);save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msayc'){if(MG&&MG.ph!='ask')sayW(MG.qs[MG.i].ch[+d.i])}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='lisf'){const f=lisF();f[d.f]=d.v;save();render()}else if(a=='lisopen')lisOpen(d.id);else if(a=='lisans')lisAns(+d.q,+d.o);else if(a=='listxt'){if(LQ){LQ.txt=true;const y=scrollY;render();scrollTo(0,y)}}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
+ else if(a=='sayw')sayW(S.set.w[+d.i]);else if(a=='sayr')sayW(SRW[+d.i]);else if(a=='srgo'){S.srFocus=1;S.srBack='toc';go('srch')}else if(a=='srex'){S.sq=d.q;render()}else if(a=='srclr'){S.sq='';S.srFocus=1;render()}else if(a=='mset'){const c=mcfg();c[d.f]=d.f=='st'?d.v:+d.v;save();render()}else if(a=='mty'){const c=mcfg(),i=c.tys.indexOf(d.v);if(i>=0){if(c.tys.length>1)c.tys.splice(i,1);else toast('1つは選んでください','var(--t1)')}else c.tys.push(d.v);save();render()}else if(a=='mstart')monStart();else if(a=='mpick')monPick(+d.t);else if(a=='mundo'){if(MG&&MG.ph=='ask'){MG.p.pop();render()}}else if(a=='mch')monChoose(+d.i);else if(a=='mplay'){if(MG)sayW(MG.qs[MG.i].w)}else if(a=='mnext')monNext();else if(a=='mquit'){clearTimeout(mTmr);if(MG)MG.tok++;go('monhome')}else if(a=='msayc'){if(MG&&MG.ph!='ask')sayW(MG.qs[MG.i].ch[+d.i])}else if(a=='msay'){if(MG)sayW(MG.miss[+d.i])}else if(a=='lisf'){const f=lisF();f[d.f]=d.v;save();render()}else if(a=='lisopen')lisOpen(d.id);else if(a=='lisans')lisAns(+d.q,+d.o);else if(a=='listxt'){if(LQ){LQ.txt=true;const y=scrollY;render();scrollTo(0,y)}}else if(a=='srplay'){if(S.srSet){S.set=S.srSet;playList(S.srSet.w)}}else if(a=='saym')sayW(S.miss[+d.i]);
  else if(a=='play')sayW(S.q[S.i]);else if(a=='humq')hum(S.q[S.i].sy.map(s=>s.t));
  else if(a=='slow'){ST.slow=!ST.slow;save();render()}
  else if(a=='pick')pick(+d.t);else if(a=='undo'){S.p.pop();render()}else if(a=='next')next();
