@@ -4092,7 +4092,7 @@ function srHTML(){const r=srRun(S.sq);if(!r){SRW=[];return`<div class="srh"><p>�
  const tot=r.hz.length+r.mean.length;
  if(!tot&&!r.sent.length)return`<div class="srh"><p>「${esc(r.q)}」は見つかりませんでした。</p><p class="dn">別の漢字や、ひらがなの意味でも試してみてください。</p></div>`;
  const head=(t,n)=>`<h3 class="srt">${t}<small>${n}件</small></h3>`;
- return(tot?`<div class="srbar"><button class="pb" id="plall" data-a="srplay">${ic.spk} 全部再生</button><button class="btn go srq" style="background:var(--t4)" data-a="quiz" data-k="srch">${hz.length&&mean.length?`漢字一致の${hz.length}語でクイズ`:`この結果でクイズ`} ▶</button></div>`:'')
+ return(tot?`<div class="srbar"><button class="pb" id="plall" data-a="srplay">${ic.spk} 全部再生</button><button class="btn go srq" style="background:var(--t4)" data-a="quiz" data-k="srch">${hz.length&&mean.length?`漢字一致でクイズ`:`この結果でクイズ`} ▶</button></div>`:'')
  +(hz.length?head(Array.from(r.q).some(isH)?'漢字が一致':'読みが一致',r.hz.length)+`<div class="list">${srRows(hz,r.cands,0)}</div>`:'')
  +(mean.length?head('意味が一致',r.mean.length)+`<div class="list">${srRows(mean,null,hz.length)}</div>`:'')
  +(sent.length?head('文・会話',r.sent.length)+`<div class="list">${srRows(sent,r.cands,hz.length+mean.length,1)}</div>`:'')
