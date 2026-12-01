@@ -474,7 +474,7 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .est{font-weight:900;margin-bottom:10px}
 .esr{display:flex;align-items:center;gap:8px;margin:6px 0}.esl{width:62px}.esb{flex:1;height:14px;border-radius:7px;background:var(--line2,rgba(0,0,0,.08));overflow:hidden;border:2px solid var(--line)}.esb i{display:block;height:100%}.esn{width:58px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}.esn small{display:block;font-size:11px;color:var(--sub);font-weight:700}
 .esc{display:inline-block;padding:3px 9px;border-radius:10px;border:2px solid var(--line);font-size:13px;font-weight:900}
-.esm{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.esm b{margin-left:auto;font-size:16px}.esa{font-size:13px;color:var(--sub);font-weight:700}.esx{width:100%;font-size:12px;color:var(--sub)}.esbk{width:100%;min-height:40px;font-size:14px;margin-top:2px}
+.esm{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.esm b{margin-left:auto;font-size:16px}.esa{font-size:13px;color:var(--sub);font-weight:700}.esx{width:100%;font-size:12px;color:var(--sub)}.esp{display:flex;align-items:center;gap:8px;width:100%;padding:9px 2px;background:none;border:0;border-top:2px solid var(--line2,rgba(0,0,0,.08));color:var(--ink);text-align:left}.esp:first-of-type{border-top:0}.espc{display:flex;gap:4px;flex:none}.espx{flex:1;min-width:0;font-size:12px;color:var(--sub);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.esp b{font-size:16px;font-variant-numeric:tabular-nums}.espg{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-size:12px;background:var(--card)}
 .esg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .esk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.esh{font-size:30px;font-weight:900;line-height:1.1}.esz{font-size:12px;font-weight:700}.esk small{font-size:11px;color:var(--sub)}
 
@@ -3948,11 +3948,11 @@ function errs(){const E=esDB(),tot=Object.values(E.t).reduce((a,b)=>a+b.a,0);
  const pc=(m,a)=>a?Math.round((a-m)/a*100):0;
  const tones=[1,2,3,4,5].filter(t=>E.t[t]&&E.t[t].a).map(t=>{const T=E.t[t],r=pc(T.m,T.a);return`<div class="esr"><span class="esl">${esChip(t)}</span><span class="esb"><i class="t${t}" style="width:${r}%"></i></span><span class="esn">${r}%<small>${T.a}回</small></span></div>`}).join('');
  const mix=Object.entries(E.m).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>{const[t,a]=k.split('>');return`<div class="esm">${esChip(t)}<span class="esa">を</span>${esChip(a)}<span class="esa">と答えた</span><b>${n}回</b></div>`}).join('');
- const pats=Object.entries(E.p).filter(([k,P])=>P.a>=3&&P.m).map(([k,P])=>[k,P,pc(P.m,P.a)]).sort((a,b)=>a[2]-b[2]).slice(0,6).map(([k,P,r])=>{const[a,b]=k.split('-');return`<div class="esm">${esChip(a)}<span class="esa">＋</span>${esChip(b)}<span class="esa">正答率</span><b>${r}%</b><small class="esx" lang="zh-Hant-TW">${P.w?'例：'+esc(P.w):''}（${P.a}回）</small><button class="btn esbk" data-a="open" data-k="esp${k}">この組み合わせの単語帳（${esPairSet(k).w.length}語）▶</button></div>`}).join('');
+ const pats=Object.entries(E.p).filter(([k,P])=>P.a>=3&&P.m).map(([k,P])=>[k,P,pc(P.m,P.a)]).sort((a,b)=>a[2]-b[2]).slice(0,6).map(([k,P,r])=>{const[a,b]=k.split('-');return`<button class="esp" data-a="open" data-k="esp${k}" aria-label="${TNS[a]}＋${TNS[b]}の単語帳を開く"><span class="espc">${esChip(a)}${esChip(b)}</span><span class="espx" lang="zh-Hant-TW">${P.w?esc(P.w)+'・':''}${P.a}回</span><b>${r}%</b><span class="espg" aria-hidden="true">▶</span></button>`}).join('');
  const chars=Object.entries(E.c).filter(([c,C])=>C.m).sort((a,b)=>b[1].m-a[1].m||a[1].a-b[1].a).slice(0,20).map(([c,C])=>`<button class="esk" data-a="essr" data-q="${esc(c)}"><span class="esh c${C.t}" lang="zh-Hant-TW">${esc(c)}</span><span class="esz c${C.t}">${zy(C.b,C.t)}</span><small>${C.m}/${C.a}回ミス</small>${C.w?`<small lang="zh-Hant-TW">${esc(C.w)}</small>`:''}</button>`).join('');
  return top('間違えやすいパターン','weak')+`<div class="card"><div class="est">声調ごとの正答率</div>${tones}<p class="dn" style="margin:8px 0 0">全${tot}音節の記録から集計しています。</p></div>
  ${mix?`<div class="card"><div class="est">よくある取り違え</div>${mix}</div>`:''}
- ${pats?`<div class="card"><div class="est">苦手な2音節の組み合わせ</div>${pats}</div>`:''}
+ ${pats?`<div class="card"><div class="est">苦手な2音節の組み合わせ</div><p class="dn" style="margin:0 0 4px">正答率の低い順。タップすると同じ組み合わせの単語帳が開きます。</p>${pats}</div>`:''}
  ${chars?`<div class="card"><div class="est">間違えやすい漢字</div><p class="dn" style="margin:0 0 8px">タップすると、その漢字を使った単語を検索します。</p><div class="esg">${chars}</div></div>`:''}
  <div class="row" style="justify-content:center;margin:8px 16px 24px"><button class="btn" data-a="esclr">記録をリセット</button></div>`}
 /* --- 声調の変化 --- */
@@ -4088,11 +4088,11 @@ let SRW=[];
 function srRows(list,cs,off,sent){return list.map((r,i)=>{const w=r.w;return`<button class="li ${sent?'sent':''}" data-a="sayr" data-i="${off+i}"><span class="hz" lang="zh-Hant-TW">${srHz(w,cs)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div><small>${esc(w.j||'')}</small>${noteOf(w)?`<small class="n">${noteOf(w)}</small>`:''}<span class="srl">${(Array.isArray(r.lab)?r.lab.slice(0,2):[r.lab]).map(l=>`<em>${esc(l)}</em>`).join('')}${Array.isArray(r.lab)&&r.lab.length>2?`<em>ほか${r.lab.length-2}</em>`:''}</span></span></button>`}).join('')}
 function srHTML(){const r=srRun(S.sq);if(!r){SRW=[];return`<div class="srh"><p>漢字・意味・ピンイン・注音で探せます</p><div class="srx">${['學','食べる','xue','ㄒㄩㄝ','気'].map(x=>`<button data-a="srex" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="dn">日本の漢字（学・気・売 など）は台湾の字体（學・氣・賣）に読み替えて探します。</p></div>`}
  const CAP=150,hz=r.hz.slice(0,CAP),mean=r.mean.slice(0,CAP),sent=r.sent.slice(0,40);SRW=[...hz,...mean,...sent].map(x=>x.w);
- const words=[...hz,...mean].map(x=>x.w);S.srSet={k:'srch',t:'検索「'+r.q+'」',w:words,par:'srch',col:'var(--t4)',neu:words.some(x=>x.sy.some(y=>y.t==5))};
+ const words=(hz.length?hz:mean).map(x=>x.w);S.srSet={k:'srch',t:'検索「'+r.q+'」',w:words,par:'srch',col:'var(--t4)',neu:words.some(x=>x.sy.some(y=>y.t==5))};
  const tot=r.hz.length+r.mean.length;
  if(!tot&&!r.sent.length)return`<div class="srh"><p>「${esc(r.q)}」は見つかりませんでした。</p><p class="dn">別の漢字や、ひらがなの意味でも試してみてください。</p></div>`;
  const head=(t,n)=>`<h3 class="srt">${t}<small>${n}件</small></h3>`;
- return(tot?`<div class="srbar"><button class="pb" id="plall" data-a="srplay">${ic.spk} 全部再生</button><button class="btn go srq" style="background:var(--t4)" data-a="quiz" data-k="srch">この結果でクイズ ▶</button></div>`:'')
+ return(tot?`<div class="srbar"><button class="pb" id="plall" data-a="srplay">${ic.spk} 全部再生</button><button class="btn go srq" style="background:var(--t4)" data-a="quiz" data-k="srch">${hz.length&&mean.length?`漢字一致の${hz.length}語でクイズ`:`この結果でクイズ`} ▶</button></div>`:'')
  +(hz.length?head(Array.from(r.q).some(isH)?'漢字が一致':'読みが一致',r.hz.length)+`<div class="list">${srRows(hz,r.cands,0)}</div>`:'')
  +(mean.length?head('意味が一致',r.mean.length)+`<div class="list">${srRows(mean,null,hz.length)}</div>`:'')
  +(sent.length?head('文・会話',r.sent.length)+`<div class="list">${srRows(sent,r.cands,hz.length+mean.length,1)}</div>`:'')
