@@ -84,7 +84,7 @@ button:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .ok{background:var(--t3)}.ng{background:var(--t1)}
 .py{font-size:18px;font-weight:700}
 .zy{font-size:17px;font-weight:700;color:var(--sub)}
-.fix{font-size:13px;font-weight:700}
+.fix{font-size:13px;font-weight:700}.fix.yr{color:var(--sub);font-weight:700;white-space:nowrap}.fix.yr s{text-decoration-thickness:2px}
 .mean{font-size:17px;font-weight:700;margin:4px 0 6px}
 .dn{font-size:13px;color:var(--sub);margin:0 0 10px}
 .plays{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
@@ -471,6 +471,13 @@ background:#fff linear-gradient(#0000 calc(50% - 1px),#2b214022 calc(50% - 1px) 
 .bub.bk{max-width:92%;gap:4px}.bub.bk .hz{font-size:22px;line-height:1.45}.bub.bk .zy{line-height:1.7}
 .bksp{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:900}.bksp.jp{background:var(--t4)}.bksp.tw{background:var(--t1)}
 .bkchat{margin-top:6px}
+.est{font-weight:900;margin-bottom:10px}
+.esr{display:flex;align-items:center;gap:8px;margin:6px 0}.esl{width:62px}.esb{flex:1;height:14px;border-radius:7px;background:var(--line2,rgba(0,0,0,.08));overflow:hidden;border:2px solid var(--line)}.esb i{display:block;height:100%}.esn{width:58px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}.esn small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.esc{display:inline-block;padding:3px 9px;border-radius:10px;border:2px solid var(--line);font-size:13px;font-weight:900}
+.esm{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.esm b{margin-left:auto;font-size:16px}.esa{font-size:13px;color:var(--sub);font-weight:700}.esx{width:100%;font-size:12px;color:var(--sub)}
+.esg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.esk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.esh{font-size:30px;font-weight:900;line-height:1.1}.esz{font-size:12px;font-weight:700}.esk small{font-size:11px;color:var(--sub)}
+
 .bktab{display:flex;gap:0;margin:0 16px 12px;border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--line)}.bktab button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font-weight:900;font-size:16px}.bktab button+button{border-left:3px solid var(--line)}.bktab button.on{background:var(--sun);color:#2b2140}
 .bkna{opacity:.55;box-shadow:none}
 .bkpara{height:10px}.lisc .bkvm{width:100%;align-items:center}.lisc .bkvm .stars{margin-left:auto}.bkctl .plays{flex-wrap:wrap;justify-content:flex-start}
@@ -3880,10 +3887,10 @@ function quiz(){const z=S.set,w=S.q[S.i],n=w.sy.length,done=S.p.length==n;
  return top(z.ta?z.t:z.t+' クイズ',z.par)+(z.ta?`<div class="tah"><span>残り <b id="tm">${Math.max(0,Math.ceil((S.taEnd-Date.now())/1000))}</b> 秒</span><span>正解 <b>${S.sc}</b></span><span>${S.combo>1?S.combo+'連続！':''}</span></div>`:`<div class="prog"><i style="width:${S.i/S.q.length*100}%"></i></div>`)+`
 <div class="card"><div class="meta"><span>${z.ta?(S.i+1)+'問目':(S.i+1)+' / '+S.q.length}</span><span>正解 ${S.sc}</span></div>
 <div class="word ${n>5?'cmp':''}" lang="zh-Hant-TW">${w.sy.map((s,k)=>{const p=S.p[k];return`<div class="syl"><div class="hz ${ST.chars||done?'':'q'} ${done?'c'+s.t:''}">${ST.chars||done?esc(w.ch[k]):'？'}</div>
-<div class="slot ${!done&&k==S.p.length?'cur':''} ${p?'t'+p:''}" ${p?`data-t="${p}"`:''}>${p?cv(p,n>5?40:60,n>5?28:40,4,p==2||p==3?'#2b2140':'#fff')+`<em>${TN[p]}</em>`:''}${done?`<span class="mk ${res[k]?'ok':'ng'}" aria-label="${res[k]?'正解':'不正解'}">${res[k]?'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'}</span>`:''}</div>
+${(()=>{const dt=done?s.t:p;return`<div class="slot ${!done&&k==S.p.length?'cur':''} ${dt?'t'+dt:''}" ${dt?`data-t="${dt}"`:''}>${dt?cv(dt,n>5?40:60,n>5?28:40,4,dt==2||dt==3?'#2b2140':'#fff')+`<em>${TN[dt]}</em>`:''}`})()}${done?`<span class="mk ${res[k]?'ok':'ng'}" aria-label="${res[k]?'正解':'不正解'}">${res[k]?'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'}</span>`:''}</div>
 ${ST.py||done?`<div class="py ${done?'c'+s.t:''}">${done?pyMark(s.b,s.t):s.b}</div>`:''}
 ${ST.zy||done?`<div class="zy ${done?'c'+s.t:''}">${zy(s.b,done?s.t:1)}</div>`:''}
-${done&&!res[k]?`<div class="fix c${s.t}">正解 ${TN[s.t]}</div>`:''}</div>`}).join('')}</div>
+${done&&!res[k]?`<div class="fix yr" aria-label="あなたの答え ${TN[p]}"><s>${TN[p]}</s></div>`:''}</div>`}).join('')}</div>
 <div class="mean">${esc(w.j)}</div>${done&&noteOf(w)?`<div class="dn">${noteOf(w)}</div>`:''}
 <div class="plays"><button class="pb" data-a="play">${ic.spk}もう一度</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button><button class="pb alt" data-a="humq" aria-label="トーン音">${ic.wave}</button></div></div>
 ${done&&z.ta?`<div class="fb ${allOk?'t3':'t1'}" style="color:${allOk?'#2b2140':'#fff'}">${allOk?'正解！':'残念…'}</div>`:done?`<div class="fb ${allOk?'t3':'t1'}" style="color:${allOk?'#2b2140':'#fff'}">${allOk?'正解！ 好棒！':'おしい！ 正しい声調を聞いてみよう'}</div>
@@ -3917,10 +3924,33 @@ function weak(){const all=weakAll(),due=weakDue(),db=weakDB();
  const nx=all.filter(w=>db[w.h].d>Date.now()).map(w=>db[w.h].d).sort((a,b)=>a-b)[0];
  return top('復習','toc')+`<div class="card"><div class="wst"><div><b>${due.length}</b><span>今日の復習</span></div><div><b>${all.length}</b><span>苦手単語</span></div></div>
  ${due.length?`<button class="btn go" style="background:var(--t1);width:100%;margin-top:12px" data-a="quiz" data-k="weak">今日の復習をはじめる ▶</button>`:all.length?`<p class="dn" style="margin:12px 0 0">今日の復習はおわりました。次は${new Date(nx).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}に出題します。</p>`:`<p class="dn" style="margin:12px 0 0">クイズでまちがえた単語がここに集まります。</p>`}
- ${all.length?`<button class="btn" style="width:100%;margin-top:10px" data-a="quiz" data-k="weakall">苦手単語を全部練習</button>`:''}</div>
+ ${all.length?`<button class="btn" style="width:100%;margin-top:10px" data-a="quiz" data-k="weakall">苦手単語を全部練習</button>`:''}<button class="btn" style="width:100%;margin-top:10px" data-a="nav" data-v="errs">間違えやすいパターンを見る</button></div>
  ${all.length?pyBtn():''}<div class="note" style="margin-top:0">クイズでまちがえた単語は、すぐここで復習できます。正解するたびに次の出題までの間隔が 1日→3日→7日 と延び、4回正解すると卒業です。</div>
  ${all.length?`<div class="list">${all.sort((a,b)=>db[a.h].d-db[b.h].d).map(w=>`<button class="li" data-a="sayx" data-h="${esc(w.h)}" data-t="${w.sy.map(s=>s.t).join('')}"><span class="hz" lang="zh-Hant-TW">${hzC(w)}</span><span class="tx">${lpy()?`<div>${pyC(w)}</div>`:''}<div class="zy">${zyS(w)}</div><small>${esc(w.j)}</small></span><span class="boxd" aria-label="卒業まであと${BOX.length-db[w.h].b}回">${BOX.map((_,i)=>`<i class="${i<db[w.h].b?'on':''}"></i>`).join('')}</span></button>`).join('')}</div>`:''}`}
 
+
+/* --- 間違えやすいパターン --- */
+const TNS=['','一聲','二聲','三聲','四聲','輕聲'];
+function esDB(){ST.es=ST.es||{t:{},m:{},c:{},p:{}};return ST.es}
+function esRec(w,ans){const E=esDB();let k=0;const ch=Array.from(w.h).filter(isH);
+ w.sy.forEach((s,i)=>{const t=s.t,a=ans[i],ok=a==t,c=ch[i]||'';
+  const T=E.t[t]=E.t[t]||{a:0,m:0};T.a++;if(!ok){T.m++;E.m[t+'>'+a]=(E.m[t+'>'+a]||0)+1}
+  if(c){const C=E.c[c]=E.c[c]||{a:0,m:0,t,b:s.b,w:''};C.a++;C.t=t;C.b=s.b;if(!ok){C.m++;C.w=w.h}}});
+ if(w.sy.length==2){const key=w.sy.map(s=>s.t).join('-'),P=E.p[key]=E.p[key]||{a:0,m:0,w:''};P.a++;if(!w.sy.every((s,i)=>ans[i]==s.t)){P.m++;P.w=w.h}}
+ save()}
+const esChip=t=>`<span class="esc t${t}" style="color:${t==2||t==3?'#2b2140':'#fff'}">${TNS[t]}</span>`;
+function errs(){const E=esDB(),tot=Object.values(E.t).reduce((a,b)=>a+b.a,0);
+ if(!tot)return top('間違えやすいパターン','weak')+`<div class="card"><p class="dn" style="margin:0">まだ記録がありません。声調クイズを解くと、間違えやすい声調や漢字がここに集まります。</p></div>`;
+ const pc=(m,a)=>a?Math.round((a-m)/a*100):0;
+ const tones=[1,2,3,4,5].filter(t=>E.t[t]&&E.t[t].a).map(t=>{const T=E.t[t],r=pc(T.m,T.a);return`<div class="esr"><span class="esl">${esChip(t)}</span><span class="esb"><i class="t${t}" style="width:${r}%"></i></span><span class="esn">${r}%<small>${T.a}回</small></span></div>`}).join('');
+ const mix=Object.entries(E.m).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>{const[t,a]=k.split('>');return`<div class="esm">${esChip(t)}<span class="esa">を</span>${esChip(a)}<span class="esa">と答えた</span><b>${n}回</b></div>`}).join('');
+ const pats=Object.entries(E.p).filter(([k,P])=>P.a>=3&&P.m).map(([k,P])=>[k,P,pc(P.m,P.a)]).sort((a,b)=>a[2]-b[2]).slice(0,6).map(([k,P,r])=>{const[a,b]=k.split('-');return`<div class="esm">${esChip(a)}<span class="esa">＋</span>${esChip(b)}<span class="esa">正答率</span><b>${r}%</b><small class="esx" lang="zh-Hant-TW">${P.w?'例：'+esc(P.w):''}（${P.a}回）</small></div>`}).join('');
+ const chars=Object.entries(E.c).filter(([c,C])=>C.m).sort((a,b)=>b[1].m-a[1].m||a[1].a-b[1].a).slice(0,20).map(([c,C])=>`<button class="esk" data-a="sayx" data-h="${esc(c)}" data-t="${C.t}"><span class="esh c${C.t}" lang="zh-Hant-TW">${esc(c)}</span><span class="esz c${C.t}">${zy(C.b,C.t)}</span><small>${C.m}/${C.a}回ミス</small>${C.w?`<small lang="zh-Hant-TW">${esc(C.w)}</small>`:''}</button>`).join('');
+ return top('間違えやすいパターン','weak')+`<div class="card"><div class="est">声調ごとの正答率</div>${tones}<p class="dn" style="margin:8px 0 0">全${tot}音節の記録から集計しています。</p></div>
+ ${mix?`<div class="card"><div class="est">よくある取り違え</div>${mix}</div>`:''}
+ ${pats?`<div class="card"><div class="est">苦手な2音節の組み合わせ</div>${pats}</div>`:''}
+ ${chars?`<div class="card"><div class="est">間違えやすい漢字</div><p class="dn" style="margin:0 0 8px">タップすると読み上げます。</p><div class="esg">${chars}</div></div>`:''}
+ <div class="row" style="justify-content:center;margin:8px 16px 24px"><button class="btn" data-a="esclr">記録をリセット</button></div>`}
 /* --- 声調の変化 --- */
 const EX7=`洗手|xi3 shou3|手を洗う
 很好|hen3 hao3|とても良い
@@ -5330,6 +5360,7 @@ function bkPlay(from,to){if(!bkURL[BK.p.id]){toast('先に音声ファイルを�
 function bkOpen(id){const p=bkAll().find(x=>x.id==id);if(!p)return;if(BK&&BK.p.id!==id&&!BA.paused)BA.pause();BK={p,stop:null,mi:null,drag:false,has:null};S.set={k:'bk_'+id,t:p.tw.h,w:p.w,par:'bkles'};if(bkTimed(p))bkLoad(p);go('bkplay',{les:p.ls})}
 const BKA={
  bkopen:d=>bkOpen(d.id),
+ esclr:()=>{if(!confirm('間違いの記録をリセットしますか？'))return;ST.es=null;save();render()},
  listab:d=>{ST.lisTab=d.v;save();render()},
  bkles:d=>go('bkles',{les:+d.n}),
  bkall:()=>{if(!BA.paused&&BK.stop==null){BA.pause();return}const end=BA.duration&&BA.currentTime>=BA.duration-.3;bkPlay(end?0:null,null)},
@@ -5377,12 +5408,12 @@ app.addEventListener('change',e=>{if(e.target.id!='bkfile'||!BK)return;const f=e
  try{const u=URL.createObjectURL(f),ck=new Audio();ck.preload='metadata';ck.onloadedmetadata=()=>{if(p.dur&&Math.abs(ck.duration-p.dur)>2)setTimeout(()=>toast(`この会話（${p.src}）の音声ではないかもしれません`,'var(--t1)'),900);URL.revokeObjectURL(u)};ck.src=u}catch(x){}
  bkPut(p.id,f).then(()=>{bkSet(p,f);BK.has=true;toast('音声を保存しました','var(--t3)');render()}).catch(()=>{bkSet(p,f);BK.has=true;toast('保存できなかったので、今回だけ再生できます','var(--t1)');render()})});
 try{indexedDB.deleteDatabase('huayu-mine')}catch(e){}
-function render(){app.innerHTML=({lis,lisplay,bkplay,bkles,monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();if(S.v=='bkplay'&&BK&&bkTimed(BK.p)){bkBtn();BK.mi=null;bkUI()}}
+function render(){app.innerHTML=({lis,lisplay,bkplay,bkles,errs,monhome,monplay,monres,mondex,srch,cover,toc,pron,cats,cat,base,combos,basics,learn,quiz,result,zhu,zlist,zq,zres,zw:zwView,weak,sandhi:sandhiView,my,tares})[S.v]()+(sheet?setSheet():'');if(S.v=='zw')zwInit();if(S.v=='srch')srInit();if(S.v=='bkplay'&&BK&&bkTimed(BK.p)){bkBtn();BK.mi=null;bkUI()}}
 function go(v,o={}){if(v!=='bkplay'&&!BA.paused)BA.pause();if(SEQ.on){listPlaying=false;stopSeq();bgmDuck(false)}S={...S,...o,v};render();window.scrollTo(0,0)}
 function startQuiz(k){const set=k=='srch'?S.srSet:k=='weak'||k=='weakall'?weakSet(k=='weakall'):k=='today'?todaySet():k=='ta'?taSet():findSet(k);if(!set.w.length){go(k.startsWith('weak')?'weak':S.v);return}if(S.set!==set)S.lf=set.levels?0:-1;const w=curList(set).slice().sort(()=>Math.random()-.5).slice(0,set.ta?200:10);go('quiz',{set,q:w,i:0,p:[],sc:0,miss:[],combo:0});if(set.ta)taStart();setTimeout(()=>sayW(S.q[0]),250)}
 function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:var(--t${i%4+1});animation-delay:${Math.random()*.3}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),1600)}
 function pick(t){const w=S.q[S.i];if(S.p.length>=w.sy.length)return;S.p.push(t);hum([t]);
- if(S.p.length==w.sy.length){const ok=w.sy.every((s,k)=>S.p[k]==s.t);if(ok){S.sc++;award(10);if(!S.set.ta)confetti();if(S.set.weak)weakHit(w)}else{S.miss.push(w);if(!S.set.sandhi)weakAdd(w)}if(S.set.ta){S.combo=ok?(S.combo||0)+1:0;const i0=S.i;setTimeout(()=>{if(S.v=='quiz'&&S.set.ta&&S.i==i0&&Date.now()<S.taEnd){S.i++;S.p=[];render()}},ok?380:1100)}else setTimeout(()=>sayW(w),350)}render()}
+ if(S.p.length==w.sy.length){if(!S.set.sandhi)esRec(w,S.p);const ok=w.sy.every((s,k)=>S.p[k]==s.t);if(ok){S.sc++;award(10);if(!S.set.ta)confetti();if(S.set.weak)weakHit(w)}else{S.miss.push(w);if(!S.set.sandhi)weakAdd(w)}if(S.set.ta){S.combo=ok?(S.combo||0)+1:0;const i0=S.i;setTimeout(()=>{if(S.v=='quiz'&&S.set.ta&&S.i==i0&&Date.now()<S.taEnd){S.i++;S.p=[];render()}},ok?380:1100)}else setTimeout(()=>sayW(w),350)}render()}
 function next(){if(S.i+1<S.q.length){S.i++;S.p=[];render();setTimeout(()=>sayW(S.q[S.i]),200)}else{const k=qkey(S.set),r=S.sc/S.q.length,st=r>=.9?3:r>=.7?2:r>=.5?1:0;
  ST.best=ST.best||{};const b=ST.best[k]||{s:0,sc:0};ST.best[k]={s:Math.max(b.s,st),sc:Math.max(b.sc,S.sc)};if(st==3&&!S.set.weak)s3add(k);if(k!==S.set.k){const b2=ST.best[S.set.k]||{s:0,sc:0};ST.best[S.set.k]={s:Math.max(b2.s,st),sc:b2.sc}}save();go('result')}}
 
