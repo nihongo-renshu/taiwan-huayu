@@ -3893,8 +3893,7 @@ ${ST.zy||done?`<div class="zy ${done?'c'+s.t:''}">${zy(s.b,done?s.t:1)}</div>`:'
 ${done&&!res[k]?`<div class="fix yr" aria-label="あなたの答え ${TN[p]}"><s>${TN[p]}</s></div>`:''}</div>`}).join('')}</div>
 <div class="mean">${esc(w.j)}</div>${done&&noteOf(w)?`<div class="dn">${noteOf(w)}</div>`:''}
 <div class="plays"><button class="pb" data-a="play">${ic.spk}もう一度</button><button class="pb alt" data-a="slow">${ST.slow?'ゆっくり ON':'ゆっくり OFF'}</button><button class="pb alt" data-a="humq" aria-label="トーン音">${ic.wave}</button></div></div>
-${done&&z.ta?`<div class="fb ${allOk?'t3':'t1'}" style="color:${allOk?'#2b2140':'#fff'}">${allOk?'正解！':'残念…'}</div>`:done?`<div class="fb ${allOk?'t3':'t1'}" style="color:${allOk?'#2b2140':'#fff'}">${allOk?'正解！ 好棒！':'おしい！ 正しい声調を聞いてみよう'}</div>
-<div class="row" style="padding-top:0"><button class="btn go" style="background:var(--t4)" data-a="next">${S.i+1<S.q.length?'次へ ▶':'結果を見る ▶'}</button></div>`:
+${done&&z.ta?'':done?`<div class="row"><button class="btn go" style="background:var(--t4)" data-a="next">${S.i+1<S.q.length?'次へ ▶':'結果を見る ▶'}</button></div>`:
 `<div class="pad ${z.neu?'five':''}">${[1,2,3,4].concat(z.neu?[5]:[]).map(t=>`<button class="tb t${t}" data-a="pick" data-t="${t}" aria-label="${TN[t]}">${cv(t,40,26,4,t==2||t==3?'#2b2140':'#fff')}${TN[t]}<small>${t==1?'&nbsp;':MKS[t]}</small></button>`).join('')}</div>
 <div class="row"><button class="btn" data-a="undo" ${S.p.length?'':'disabled'}>1つ消す</button></div>`}`}
 
