@@ -954,6 +954,26 @@ const EX2=`草莓|cao3 mei2|いちご
 後樂園|hou4 le4 yuan2|後楽園
 大手町|da4 shou3 ding1|大手町
 霞關|xia2 guan1|霞ケ関
+總武線|zong3 wu3 xian4|総武線
+錦糸町|jin3 si1 ding1|錦糸町
+兩國|liang3 guo2|両国
+淺草橋|qian3 cao3 qiao2|浅草橋
+水道橋|shui3 dao4 qiao2|水道橋
+飯田橋|fan4 tian2 qiao2|飯田橋
+市谷|shi4 gu3|市ケ谷
+千駄谷|qian1 tuo2 gu3|千駄ケ谷
+龜戶|gui1 hu4|亀戸
+船橋|chuan2 qiao2|船橋
+西武新宿線|xi1 wu3 xin1 su4 xian4|西武新宿線
+西武新宿|xi1 wu3 xin1 su4|西武新宿
+鷺之宮|lu4 zhi1 gong1|鷺ノ宮
+上石神井|shang4 shi2 shen2 jing3|上石神井
+田無|tian2 wu2|田無
+小平|xiao3 ping2|小平
+東村山|dong1 cun1 shan1|東村山
+所澤|suo3 ze2|所沢
+川越|chuan1 yue4|川越
+本川越|ben3 chuan1 yue4|本川越
 中國|zhong1 guo2|中国
 韓國|han2 guo2|韓国
 英國|ying1 guo2|イギリス
@@ -1159,16 +1179,19 @@ const CAT=[
  ['sweet','スイーツ・おやつ','芒果冰 剉冰 豆花 芋圓 蛋糕 雞蛋糕 布丁 餅乾 糖果 甜點 巧克力 冰淇淋 鳳梨酥 太陽餅']]},
 {k:'trans',n:'交通・乗り物',s:'捷運・機車・高鐵など',ic:'車',col:'var(--t4)',g:[
  ['trans','交通・乗り物','捷運 捷運站 高鐵 火車 火車站 公車 公車站 客運 遊覽車 計程車 機車 腳踏車 汽車 飛機 機場 船 車站 車票 悠遊卡 坐車 開車 騎車 塞車 馬路 紅綠燈 斑馬線 停車場 加油站 安全帽']]},
-{k:'place',n:'地名・国名',s:'台湾・日本・東京・路線・世界の国',ic:'地',col:'var(--t3)',g:[
+{k:'place',n:'地名・国名',s:'台湾・日本・東京・世界の国',ic:'地',col:'var(--t3)',g:[
  ['tw','台湾の地名','臺北 新北 基隆 桃園 新竹 苗栗 臺中 彰化 南投 雲林 嘉義 臺南 高雄 屏東 宜蘭 花蓮 臺東 澎湖 金門 馬祖 墾丁 九份 淡水 日月潭 阿里山 太魯閣 西門町 士林 信義'],
  ['jp','日本の都道府県','北海道 青森 岩手 宮城 秋田 山形 福島 茨城 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 靜岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 廣島 山口 德島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿兒島 沖繩','栃木は中国語での読み方が定まっていないため入れていません。'],
  ['tokyo','東京の地名','新宿 澀谷 池袋 上野 淺草 銀座 秋葉原 原宿 六本木 品川 台場 吉祥寺 表參道 築地 新橋 皇居 晴空塔 東京鐵塔 東京車站 羽田機場 成田機場'],
+ ['country','世界の国','臺灣 日本 中國 韓國 香港 美國 加拿大 墨西哥 巴西 英國 法國 德國 義大利 西班牙 荷蘭 瑞士 俄羅斯 澳洲 紐西蘭 泰國 越南 新加坡 馬來西亞 印尼 菲律賓 印度']]},
+{k:'rail',n:'東京の路線',s:'山手線・中央線・総武線など',ic:'線',col:'var(--t4)',g:[
  ['ymt','山手線','山手線 東京 有樂町 新橋 濱松町 田町 品川 大崎 五反田 目黑 惠比壽 澀谷 原宿 代代木 新宿 新大久保 高田馬場 目白 池袋 大塚 巢鴨 田端 日暮里 上野 御徒町 秋葉原 神田'],
  ['chuo','中央線','中央線 東京 神田 御茶之水 四谷 新宿 中野 高圓寺 荻窪 吉祥寺 三鷹 國分寺 立川 八王子 高尾山'],
+ ['sobu','総武線','總武線 千葉 船橋 錦糸町 兩國 淺草橋 秋葉原 御茶之水 水道橋 飯田橋 市谷 四谷 千駄谷 代代木 新宿 中野'],
  ['keio','京王線・小田急線','京王線 新宿 明大前 調布 府中 高尾山 井之頭公園 吉祥寺 小田急線 代代木上原 下北澤 町田 小田原 箱根'],
  ['tokyu','東急線','東橫線 澀谷 代官山 中目黑 自由之丘 武藏小杉 橫濱 田園都市線 三軒茶屋 二子玉川'],
  ['metro','東京メトロ（銀座線・丸ノ内線）','銀座線 淺草 上野 神田 日本橋 銀座 新橋 虎之門 赤坂 表參道 澀谷 丸之內線 池袋 後樂園 御茶之水 大手町 東京 霞關 新宿 荻窪'],
- ['country','世界の国','臺灣 日本 中國 韓國 香港 美國 加拿大 墨西哥 巴西 英國 法國 德國 義大利 西班牙 荷蘭 瑞士 俄羅斯 澳洲 紐西蘭 泰國 越南 新加坡 馬來西亞 印尼 菲律賓 印度']]},
+ ['seibu','西武新宿線','西武新宿線 西武新宿 高田馬場 鷺之宮 上石神井 田無 小平 東村山 所澤 川越 本川越']]},
 {k:'people',n:'人間関係',s:'家族・友だち・学校や職場',ic:'人',col:'var(--t2)',g:[
  ['family','家族','爸爸 媽媽 哥哥 姊姊 弟弟 妹妹 兒子 女兒 孩子 小孩 寶寶 爺爺 奶奶 外公 外婆 叔叔 伯伯 舅舅 姑姑 阿姨 父母 兄弟 姊妹 孫子 家人 先生 太太 老公 老婆'],
  ['friend','友だち・身近な人','朋友 好朋友 男朋友 女朋友 情人 夫妻 室友 網友 鄰居 客人 大家 我們 你們 他們'],
@@ -3685,7 +3708,7 @@ function hum(tones){try{ac=ac||new(window.AudioContext||window.webkitAudioContex
   o.frequency.setValueAtTime(fq(pts[0]),t0);pts.slice(1).forEach((l,j)=>o.frequency.linearRampToValueAtTime(fq(l),t0+dur*(j+1)/(pts.length-1)));
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.3,t0+.03);g.gain.setValueAtTime(.3,t0+dur-.06);g.gain.linearRampToValueAtTime(0,t0+dur);
   o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02);t0+=dur+.1})}catch(e){}}
-const TTSFIX={"町ding1": "丁", "藏zang4": "葬", "覺jue2": "決", "會kuai4": "快", "假jia3": "甲", "興xing1": "星", "擔dan4": "淡", "和huo2": "活", "答da1": "搭", "秘bi4": "必", "仔zi3": "子", "樂yue4": "月", "的di4": "地", "都du1": "督", "暫zhan4": "站", "傍bang1": "幫", "績ji1": "積", "蔔bo2": "伯", "分fen4": "份", "係xi4": "細", "當dang4": "蕩", "為wei4": "位", "行hang2": "航", "重chong2": "蟲", "長zhang3": "掌", "種zhong4": "眾", "中zhong4": "眾", "的di2": "敵", "處chu3": "楚", "數shu3": "暑", "更geng1": "耕", "調tiao2": "條", "調diao4": "掉", "樂le4": "勒", "覺jiao4": "叫", "差cha1": "插", "差chai1": "拆", "好hao4": "號", "空kong4": "控", "量liang2": "糧", "塞se4": "色", "還huan2": "環", "相xiang4": "向", "興xing4": "杏", "正zheng1": "征", "倒dao4": "到", "供gong4": "共", "盛cheng2": "承", "角jue2": "決", "應ying4": "映", "血xie3": "寫", "給ji3": "己", "將jiang4": "匠", "切qie4": "竊", "教jiao1": "交", "假jia4": "架", "傳zhuan4": "賺", "間jian4": "見", "背bei1": "杯", "少shao4": "紹", "降xiang2": "祥", "散san3": "傘", "載zai3": "宰", "了liao3": "瞭", "似shi4": "是", "得de2": "德", "累lei3": "壘", "便pian2": "駢", "卡qia3": "恰", "強qiang3": "搶", "乾qian2": "錢", "華hua4": "化", "薄bao2": "雹", "鮮xian3": "顯", "佛fu2": "服", "率lv4": "律", "露lou4": "漏", "炮pao2": "袍", "吐tu4": "兔", "奇ji1": "機"};
+const TTSFIX={"糸si1": "絲", "駄tuo2": "馱", "町ding1": "丁", "藏zang4": "葬", "覺jue2": "決", "會kuai4": "快", "假jia3": "甲", "興xing1": "星", "擔dan4": "淡", "和huo2": "活", "答da1": "搭", "秘bi4": "必", "仔zi3": "子", "樂yue4": "月", "的di4": "地", "都du1": "督", "暫zhan4": "站", "傍bang1": "幫", "績ji1": "積", "蔔bo2": "伯", "分fen4": "份", "係xi4": "細", "當dang4": "蕩", "為wei4": "位", "行hang2": "航", "重chong2": "蟲", "長zhang3": "掌", "種zhong4": "眾", "中zhong4": "眾", "的di2": "敵", "處chu3": "楚", "數shu3": "暑", "更geng1": "耕", "調tiao2": "條", "調diao4": "掉", "樂le4": "勒", "覺jiao4": "叫", "差cha1": "插", "差chai1": "拆", "好hao4": "號", "空kong4": "控", "量liang2": "糧", "塞se4": "色", "還huan2": "環", "相xiang4": "向", "興xing4": "杏", "正zheng1": "征", "倒dao4": "到", "供gong4": "共", "盛cheng2": "承", "角jue2": "決", "應ying4": "映", "血xie3": "寫", "給ji3": "己", "將jiang4": "匠", "切qie4": "竊", "教jiao1": "交", "假jia4": "架", "傳zhuan4": "賺", "間jian4": "見", "背bei1": "杯", "少shao4": "紹", "降xiang2": "祥", "散san3": "傘", "載zai3": "宰", "了liao3": "瞭", "似shi4": "是", "得de2": "德", "累lei3": "壘", "便pian2": "駢", "卡qia3": "恰", "強qiang3": "搶", "乾qian2": "錢", "華hua4": "化", "薄bao2": "雹", "鮮xian3": "顯", "佛fu2": "服", "率lv4": "律", "露lou4": "漏", "炮pao2": "袍", "吐tu4": "兔", "奇ji1": "機"};
 const ttsText=w=>{let k=0;return Array.from(w.h).map(c=>{if(!isH(c))return c;const s=w.sy[k++];if(!s)return c;const o=s.o!=null?s.o:s.t;return TTSFIX[c+s.b.replace('ü','v')+s.t]||TTSFIX[c+s.b.replace('ü','v')+o]||c}).join('')};
 const sayW=w=>speak(ttsText(w),w.sy.map(s=>s.t));
 
@@ -3763,7 +3786,7 @@ stairs:I('<path d="M6 40V32h10v-8h10v-8h10V8h6v32z"/>'),
 combo:I('<rect x="4" y="8" width="40" height="32" rx="6"/><path d="M10 30l9-12M27 18c3 8 8 8 11-4" fill="none" stroke-width="3.4"/>'),
 tone:I('<rect x="4" y="8" width="40" height="32" rx="6"/><path d="M11 30c4 7 9 7 13-6M29 16l9 14" fill="none" stroke-width="3.4"/>'),
 food:I('<path d="M6 24h36a18 18 0 0 1-36 0z"/><path d="M28 6L40 20M33 5L42 17" fill="none"/><path d="M17 18c-2-3 2-5 0-8M24 18c-2-3 2-5 0-8" fill="none"/>'),
-bus:I('<rect x="9" y="5" width="30" height="34" rx="6"/><rect x="13" y="10" width="22" height="12" rx="2" fill="#bfe0ff"/><circle cx="16" cy="31" r="2.5" fill="#2b2140"/><circle cx="32" cy="31" r="2.5" fill="#2b2140"/><path d="M14 39v4M34 39v4" fill="none"/>'),
+train:I('<rect x="10" y="4" width="28" height="32" rx="9"/><rect x="14" y="10" width="9" height="10" rx="2" fill="#bfe0ff"/><rect x="25" y="10" width="9" height="10" rx="2" fill="#bfe0ff"/><circle cx="17" cy="28" r="2.5" fill="#2b2140"/><circle cx="31" cy="28" r="2.5" fill="#2b2140"/><path d="M16 36l-5 8M32 36l5 8M13 41h22" fill="none"/>'),bus:I('<rect x="9" y="5" width="30" height="34" rx="6"/><rect x="13" y="10" width="22" height="12" rx="2" fill="#bfe0ff"/><circle cx="16" cy="31" r="2.5" fill="#2b2140"/><circle cx="32" cy="31" r="2.5" fill="#2b2140"/><path d="M14 39v4M34 39v4" fill="none"/>'),
 pin:I('<path d="M24 44S10 29 10 19a14 14 0 0 1 28 0c0 10-14 25-14 25z"/><circle cx="24" cy="19" r="5" fill="#ffd23f"/>'),
 people:I('<circle cx="17" cy="15" r="7"/><circle cx="32" cy="17" r="6" fill="#ffd23f"/><path d="M4 40c0-9 6-14 13-14s13 5 13 14z"/><path d="M28 40c0-6 2-10 4-11 6 0 12 4 12 11z" fill="#ffd23f"/>'),
 spark:I('<path d="M24 4l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>'),
@@ -3794,7 +3817,7 @@ function toc(){const bl=(h,py,a)=>{const sy=py.split(' ');return`<button class="
 function pron(){return top('発音','toc')+mn('data-a="nav" data-v="sandhi"','<span class="bt" style="font-size:14px;padding:4px 6px">3→2</span>','var(--t1)','声調の変化','')+mn('data-a="nav" data-v="basics"',IC.tone,'var(--t2)','四聲のきほん','')+mn('data-a="nav" data-v="base"',IC.stairs,'var(--t3)','レベル練習','')+mn('data-a="nav" data-v="combos"',IC.combo,'var(--t4)','声調の組み合わせ','')}
 
 const PAL=['var(--t1)','var(--t2)','var(--t3)','var(--t4)','#ff8a5b'];
-const CIC={measure:'grid',travel:'plane',culture:'lantern',taste:'bowl2',tech:'phone',earth:'mountain',words:'q',num:'clock',nature:'sun',body:'heart',life:'house',town:'building',hobby:'ball',school:'book',shop:'wallet',food:'food',trans:'bus',place:'pin',people:'people',verb:'spark',sent:'doc',talk:'talk'};
+const CIC={measure:'grid',travel:'plane',culture:'lantern',taste:'bowl2',tech:'phone',earth:'mountain',words:'q',num:'clock',nature:'sun',body:'heart',life:'house',town:'building',hobby:'ball',school:'book',shop:'wallet',food:'food',trans:'bus',place:'pin',rail:'train',people:'people',verb:'spark',sent:'doc',talk:'talk'};
 function cats(){return top('単語','toc')+CAT.filter(c=>!c.sent&&!c.talk).map(c=>mn(`data-a="cat" data-c="${c.k}"`,IC[CIC[c.k]],c.col,c.n,'',c.tag?'<span class="tag">試作</span>':'')).join('')}
 
 function cat(){const c=S.cat;return top(c.n,c.sent||c.talk?'toc':'cats')+c.sets.map((z,i)=>{const col=c.talk?'#ff8a5b':c.col;return`<div class="lv"><div class="lvh"><span class="badge" style="background:${col}">${IC[CIC[c.k]]}</span><div><b>${z.t}</b></div><span class="stars" aria-label="ベスト星${bestS(z.k)}">${stars(bestS(z.k))}</span></div>
@@ -4118,7 +4141,7 @@ function restore(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(cod
 const findSet=k=>(k.startsWith('esp')?esPairSet(k.slice(3)):null)||LV.find(l=>l.k==k)||GS.find(c=>c.k==k)||Object.values(CB).find(c=>c.k==k);
 [...LV,...GS,...Object.values(CB)].forEach(z=>z.neu=z.w.some(w=>w.sy.some(s=>s.t==5)));
 const tcmp=(a,b)=>a.sy.length-b.sy.length||a.sy.map(x=>x.t).join('').localeCompare(b.sy.map(x=>x.t).join(''));
-[...LV.slice(1),...GS.filter(z=>!z.sent&&!z.sandhi&&!['g_ymt','g_chuo','g_keio','g_tokyu','g_metro'].includes(z.k))].forEach(z=>{z.w=z.w.slice().sort(tcmp);if(z.levels)z.levels=z.levels.map(a=>a.slice().sort(tcmp))});
+[...LV.slice(1),...GS.filter(z=>!z.sent&&!z.sandhi&&!['g_ymt','g_chuo','g_sobu','g_keio','g_tokyu','g_metro','g_seibu'].includes(z.k))].forEach(z=>{z.w=z.w.slice().sort(tcmp);if(z.levels)z.levels=z.levels.map(a=>a.slice().sort(tcmp))});
 /* --- 検索 --- */
 const JTW=(()=>{const m={};`亜亞 悪惡 圧壓 囲圍 医醫 壱壹 隠隱 栄榮 営營 駅驛 円圓 塩鹽 応應 欧歐 殴毆 桜櫻 奥奧 横橫 温溫 穏穩 仮假 価價 画畫 会會 壊壞 懐懷 絵繪 拡擴 殻殼 覚覺 学學 岳嶽 楽樂 渇渴 巻卷 陥陷 寛寬 歓歡 勧勸 観觀 関關 缶罐 気氣 帰歸 亀龜 戯戲 犠犧 旧舊 拠據 挙舉 峡峽 狭狹 暁曉 区區 駆驅 径徑 茎莖 恵惠 渓溪 経經 継繼 蛍螢 軽輕 鶏雞 芸藝 撃擊 欠缺 県縣 倹儉 剣劍 険險 圏圈 検檢 権權 献獻 験驗 厳嚴 広廣 効效 恒恆 黄黃 鉱礦 号號 国國 黒黑 済濟 砕碎 斎齋 剤劑 歳歲 雑雜 参參 桟棧 蚕蠶 惨慘 賛贊 残殘 糸絲 歯齒 児兒 辞辭 湿濕 実實 写寫 釈釋 寿壽 収收 衆眾 従從 渋澀 獣獸 縦縱 粛肅 処處 叙敘 奨獎 将將 焼燒 称稱 証證 乗乘 浄淨 剰剩 条條 状狀 畳疊 嬢孃 譲讓 醸釀 触觸 嘱囑 寝寢 尽盡 図圖 粋粹 酔醉 随隨 髄髓 数數 枢樞 瀬瀨 声聲 斉齊 静靜 窃竊 摂攝 専專 浅淺 戦戰 践踐 銭錢 潜潛 繊纖 禅禪 双雙 壮壯 争爭 荘莊 捜搜 挿插 巣巢 装裝 総總 騒騷 増增 層層 蔵藏 臓臟 属屬 続續 堕墮 対對 体體 帯帶 滞滯 台臺 滝瀧 択擇 沢澤 担擔 単單 胆膽 団團 断斷 弾彈 遅遲 痴癡 昼晝 虫蟲 鋳鑄 庁廳 聴聽 逓遞 鉄鐵 転轉 点點 伝傳 灯燈 当當 党黨 盗盜 稲稻 闘鬥 徳德 独獨 読讀 届屆 弐貳 悩惱 脳腦 覇霸 廃廢 売賣 麦麥 発發 髪髮 抜拔 蛮蠻 秘祕 浜濱 払拂 仏佛 辺邊 変變 弁辦辯瓣 舗鋪 歩步 宝寶 豊豐 没沒 万萬 満滿 黙默 薬藥 訳譯 予預 余餘 与與 誉譽 揺搖 様樣 謡謠 来來 頼賴 乱亂 覧覽 竜龍 両兩 猟獵 緑綠 塁壘 涙淚 励勵 礼禮 霊靈 齢齡 恋戀 炉爐 労勞 楼樓 録錄 湾灣 毎每 着著 説說 税稅 鋭銳 脱脫 閲閱 悦悅 内內 呉吳 娯娛 晩晚 戻戾 姫姬 隣鄰 郷鄉 曽曾 掲揭 渉涉 歴歷 暦曆 顔顏 産產 嘆歎 麺麵 携攜 縄繩 弥彌 即卽 既旣 概槪 器器 突突 臭臭 類類 黒黑 都都 塚塚 祝祝 神神 福福 練練 謹謹 勤勤 難難 漢漢 館館 飲飲 飯飯 們們 们們 这這 么麼 个個 说說 话話 时時 间間 问問 门門 见見 东東 车車 长長 书書 买買 卖賣 钱錢 电電 认認 识識 谢謝 请請 语語 习習 欢歡 饭飯 吗嗎 过過 还還 边邊 对對 开開 关關 发發 后後 业業 华華 爱愛 红紅 绿綠 蓝藍 鸡雞 鱼魚 鸟鳥 马馬 龙龍 头頭 脑腦 药藥 场場 厅廳 园園 视視 听聽 读讀 写寫 气氣 热熱 风風 云雲 节節 乐樂 运運 动動 产產 实實 现現 给給 让讓 应應 该該 觉覺 点點 两兩 几幾 岁歲 亿億 体體 报報 纸紙 杂雜 网網 脸臉 难難 机機 飞飛 铁鐵 号號 钟鐘 级級 师師 爷爺 妈媽 儿兒 孙孫 亲親 东東 汤湯 菜菜 面麵 饺餃 饮飲 馆館 铺鋪 鞋鞋 衣衣 帮幫 带帶 进進 远遠 近近 选選 错錯 问問 题題 词詞 汉漢 字字 课課 试試 纪紀 线線 结結 经經 给給 绍紹 细細 终終 总總 讲講 记記 论論 设設 许許 诉訴 诗詩 调調 谈談 谁誰 课課 贵貴 费費 资資 赛賽 输輸 赢贏 轻輕 较較 辆輛 运運 选選 钥鑰 银銀 错錯 长長 闹鬧 阳陽 阴陰 际際 难難 页頁 顶頂 顾顧 领領 颜顏 风風 饿餓 饱飽 馒饅`.split(/\s+/).forEach(t=>{const a=Array.from(t);if(a.length>1)m[a[0]]=(m[a[0]]||'')+a.slice(1).join('')});return m})();
 const kata2hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
